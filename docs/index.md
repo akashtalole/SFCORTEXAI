@@ -82,7 +82,7 @@
 
     ---
 
-    10 production-shaped blueprints with code, controls and KPIs.
+    11 production-shaped blueprints with code, controls and KPIs.
 
     [:octicons-arrow-right-24: Read blueprints](use-cases/index.md)
 

@@ -433,7 +433,7 @@ def write_boards(industries, functions, products, pmap, qs):
                     "url": f"../{folder}/{d['slug']}/#{uc['id']}",
                     "qs": [{"t": qs[k]["title"], "u": qs[k]["url"]} for k in uc.get("quickstarts", []) if k in qs],
                 })
-            boards.append({"slug": d["slug"], "name": d["name"], "kind": kind, "intro": d.get("intro", ""),
+            boards.append({"slug": d["slug"], "name": d["name"], "kind": kind, "intro": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", d.get("intro", "")),
                            "icon": d.get("icon", ""), "page": f"../{folder}/{d['slug']}/", "ucs": ucs})
     prods = {p["slug"]: {"name": p["name"], "cat": PRODUCT_CATEGORY.get(p["slug"], p["name"]),
                          "group": p["group"], "summary": p["summary"],

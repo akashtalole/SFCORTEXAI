@@ -4,9 +4,9 @@ RBAC, masking, row access, tags, lineage and classification.
 
 [:octicons-book-24: Learn more](../security/index.md) · [:material-filter: Open in explorer](../explorer.md#product=horizon)
 
-**40 use cases** use Horizon Governance.
+**45 use cases** use Horizon Governance.
 
-## Industry use cases (9)
+## Industry use cases (13)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -15,6 +15,10 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Wealth advisor co-pilot](../industries/financial-services.md#wealth-advisor) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Clinical documentation summarization](../industries/healthcare-life-sciences.md#provider-documentation) | Healthcare & Life Sciences | Cortex Search, AI Functions, Openflow, Agents REST API, Cortex AI Guardrails |
 | [Payer contact-center agent](../industries/healthcare-life-sciences.md#payer-contact-center) | Healthcare & Life Sciences | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [Agent onboarding, contracting & licensing automation](../industries/insurance-distribution.md#contracting-licensing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Streamlit in Snowflake, Managed MCP Servers |
+| [Annuity suitability & best-interest case review](../industries/insurance-distribution.md#suitability-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, AI Functions, Streamlit in Snowflake, Cortex AI Guardrails |
+| [Book-of-business persistency & cross-sell](../industries/insurance-distribution.md#book-persistency) | Insurance Distribution (IMO / FMO / Agencies) | AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Agents REST API |
+| [Upline & agency production analytics](../industries/insurance-distribution.md#upline-analytics) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, AI Functions, Snowflake ML, Openflow, Streamlit in Snowflake |
 | [FOIA / public-records request processing](../industries/public-sector.md#foia-records) | Public Sector | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake |
 | [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
@@ -51,7 +55,7 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Build cost attribution by team and app](../coco/performance-cost.md#coco-cost-attribution) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, Streamlit in Snowflake |
 | [User and service-account lifecycle](../coco/platform-admin.md#coco-user-onboarding) | CoCo · Platform administration | Snowflake CoCo, Cortex AI Gateway |
 
-## Blueprint use cases (10)
+## Blueprint use cases (11)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -64,4 +68,5 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Cross-platform enterprise copilot](../use-cases/cross-platform-copilot.md) | Cross-industry | Cortex Agents, Managed MCP Servers |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Snowflake CoCo, Cortex Search, dbt Projects on Snowflake, Cortex AI Gateway |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Cortex AI Guardrails |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Agents REST API |

@@ -4,13 +4,15 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 
 [:octicons-book-24: Learn more](../gateway/mcp-gateway.md) · [:material-filter: Open in explorer](../explorer.md#product=mcp-gateway)
 
-**17 use cases** use MCP Gateway.
+**20 use cases** use MCP Gateway.
 
-## Industry use cases (7)
+## Industry use cases (9)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [AML / fraud alert investigation co-pilot](../industries/financial-services.md#aml-alert-triage) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [Agent onboarding, contracting & licensing automation](../industries/insurance-distribution.md#contracting-licensing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Streamlit in Snowflake, Managed MCP Servers |
+| [New-business case status & NIGO resolution agent](../industries/insurance-distribution.md#case-status-nigo) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Dynamic Tables, Managed MCP Servers |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Supplier risk & disruption response](../industries/manufacturing.md#supply-disruption) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, Managed MCP Servers |
@@ -29,7 +31,7 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 | [SOC threat-hunting co-pilot](../functions/it-security.md#soc-copilot) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowpipe Streaming |
 | [Vulnerability prioritization agent](../functions/it-security.md#vuln-prioritization) | IT, Security & SOC | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
 
-## Blueprint use cases (4)
+## Blueprint use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -37,3 +39,4 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, Cortex AI Guardrails |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

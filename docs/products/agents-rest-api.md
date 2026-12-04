@@ -4,9 +4,9 @@ Run agents from your own apps with streaming, threads and background runs.
 
 [:octicons-book-24: Learn more](../agents/rest-api.md) · [:material-filter: Open in explorer](../explorer.md#product=agents-rest-api)
 
-**26 use cases** use Agents REST API.
+**36 use cases** use Agents REST API.
 
-## Industry use cases (21)
+## Industry use cases (30)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -20,6 +20,15 @@ Run agents from your own apps with streaming, threads and background runs.
 | [Clinical documentation summarization](../industries/healthcare-life-sciences.md#provider-documentation) | Healthcare & Life Sciences | Cortex Search, AI Functions, Openflow, Cortex AI Guardrails, Horizon Governance |
 | [Payer contact-center agent](../industries/healthcare-life-sciences.md#payer-contact-center) | Healthcare & Life Sciences | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Policyholder service assistant](../industries/insurance.md#policy-servicing) | Insurance | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, AI Functions, Snowflake ML, Openflow |
+| [Agent service desk agent (commissions, contracting, cases)](../industries/insurance-distribution.md#agent-service-desk) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, Openflow, Cortex AI Guardrails |
+| [Book-of-business persistency & cross-sell](../industries/insurance-distribution.md#book-persistency) | Insurance Distribution (IMO / FMO / Agencies) | AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Horizon Governance |
+| [Commission statement ingestion & reconciliation](../industries/insurance-distribution.md#commission-reconciliation) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
+| [Lead scoring & licensed-agent routing](../industries/insurance-distribution.md#lead-routing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Marketing material generation & compliance pre-review](../industries/insurance-distribution.md#marketing-content-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Search, AI Functions, Streamlit in Snowflake, Cortex AI Guardrails |
+| [New-business case status & NIGO resolution agent](../industries/insurance-distribution.md#case-status-nigo) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Dynamic Tables, Managed MCP Servers |
+| [Producer sales co-pilot (products, underwriting, quoting)](../industries/insurance-distribution.md#producer-copilot) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Upline & agency production analytics](../industries/insurance-distribution.md#upline-analytics) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowflake ML, Snowpipe Streaming, Dynamic Tables, Marketplace, Sharing & Clean Rooms |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
@@ -45,9 +54,10 @@ Run agents from your own apps with streaming, threads and background runs.
 |---|---|---|
 | [Generate a Streamlit app on top of an agent or semantic view](../coco/ai-apps-agents.md#coco-streamlit-app) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Streamlit in Snowflake |
 
-## Blueprint use cases (2)
+## Blueprint use cases (3)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Horizon Governance |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Horizon Governance |

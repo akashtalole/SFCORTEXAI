@@ -4,9 +4,9 @@ Low-latency row ingestion for events and IoT.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/streaming.md) · [:material-filter: Open in explorer](../explorer.md#product=snowpipe-streaming)
 
-**38 use cases** use Snowpipe Streaming.
+**41 use cases** use Snowpipe Streaming.
 
-## Industry use cases (32)
+## Industry use cases (34)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -22,6 +22,8 @@ Low-latency row ingestion for events and IoT.
 | [Player chat toxicity moderation](../industries/gaming.md#toxicity-moderation) | Gaming & Interactive Entertainment | AI Functions, Streamlit in Snowflake, Agents REST API |
 | [Player feedback & sentiment intelligence](../industries/gaming.md#player-feedback) | Gaming & Interactive Entertainment | AI Functions, Openflow, Managed MCP Servers |
 | [Pharmacovigilance adverse-event extraction](../industries/healthcare-life-sciences.md#pharmacovigilance) | Healthcare & Life Sciences | Cortex Search, AI Functions, Openflow |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, AI Functions, Snowflake ML, Openflow |
+| [Lead scoring & licensed-agent routing](../industries/insurance-distribution.md#lead-routing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Snowflake ML, Openflow, Dynamic Tables |
 | [Fleet maintenance & driver safety insights](../industries/logistics-transportation.md#fleet-maintenance) | Logistics & Transportation | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML |
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowflake ML, Dynamic Tables, Marketplace, Sharing & Clean Rooms, Agents REST API |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Dynamic Tables |
@@ -58,3 +60,9 @@ Low-latency row ingestion for events and IoT.
 |---|---|---|
 | [Build a Snowpipe Streaming pipeline](../coco/data-engineering.md#coco-streaming-pipeline) | CoCo · Data engineering | Snowflake CoCo, Dynamic Tables |
 | [Build an ingestion pipeline from a source description](../coco/data-engineering.md#coco-ingest-pipeline) | CoCo · Data engineering | Snowflake CoCo, Dynamic Tables |
+
+## Blueprint use cases (1)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

@@ -23,6 +23,7 @@ guardrails, observability and cost controls. Each is a production-shaped bluepri
 | 8 | [Enterprise AI control tower](ai-control-tower.md) | Platform / CISO / FinOps | Agents that govern agents | Gateway + MCP gateway telemetry | Detect → recommend → enforce |
 | 9 | [Cross-platform enterprise copilot](cross-platform-copilot.md) | Microsoft-centric enterprises | Foundry / M365 Copilot orchestrator → Snowflake agents through MCP | Managed MCP + per-user OAuth | Read + light actions |
 | 10 | [Agent products in the Marketplace](marketplace-agents.md) | Data providers | Native App packaging agents + MCP servers | Consumer-side gateway | Read-only |
+| 11 | [Insurance distribution (IMO / FMO) agent network](insurance-distribution.md) | Insurance distribution | Six specialist agents for independent agents at national scale | Signed agent context · hierarchy row access · deterministic routing | L1–L3 |
 
 ## Common building blocks
 

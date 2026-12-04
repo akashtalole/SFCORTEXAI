@@ -4,9 +4,9 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/docintel.md) · [:material-filter: Open in explorer](../explorer.md#product=ai-functions)
 
-**98 use cases** use AI Functions.
+**109 use cases** use AI Functions.
 
-## Industry use cases (64)
+## Industry use cases (74)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -41,6 +41,16 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Commercial underwriting submission triage](../industries/insurance.md#underwriting-triage) | Insurance | Cortex Agents, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Policyholder service assistant](../industries/insurance.md#policy-servicing) | Insurance | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Subrogation opportunity detection](../industries/insurance.md#subrogation-recovery) | Insurance | Snowflake ML, Openflow, Streamlit in Snowflake |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Agent onboarding, contracting & licensing automation](../industries/insurance-distribution.md#contracting-licensing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Openflow, Streamlit in Snowflake, Managed MCP Servers, MCP Gateway |
+| [Annuity suitability & best-interest case review](../industries/insurance-distribution.md#suitability-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, Streamlit in Snowflake, Cortex AI Guardrails, Horizon Governance |
+| [Book-of-business persistency & cross-sell](../industries/insurance-distribution.md#book-persistency) | Insurance Distribution (IMO / FMO / Agencies) | Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Agents REST API, Horizon Governance |
+| [Commission statement ingestion & reconciliation](../industries/insurance-distribution.md#commission-reconciliation) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Dynamic Tables |
+| [Lead scoring & licensed-agent routing](../industries/insurance-distribution.md#lead-routing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Snowflake ML, Openflow, Snowpipe Streaming, Dynamic Tables |
+| [Marketing material generation & compliance pre-review](../industries/insurance-distribution.md#marketing-content-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Search, Streamlit in Snowflake, Agents REST API, Cortex AI Guardrails |
+| [New-business case status & NIGO resolution agent](../industries/insurance-distribution.md#case-status-nigo) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Openflow, Dynamic Tables, Managed MCP Servers, Agents REST API |
+| [Producer sales co-pilot (products, underwriting, quoting)](../industries/insurance-distribution.md#producer-copilot) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [Sales call compliance (Medicare, TCPA, suitability)](../industries/insurance-distribution.md#sales-call-compliance) | Insurance Distribution (IMO / FMO / Agencies) | Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow, Streamlit in Snowflake |
 | [Customs HS-code classification](../industries/logistics-transportation.md#customs-classification) | Logistics & Transportation | Cortex Search, Openflow, Streamlit in Snowflake |
 | [Fleet maintenance & driver safety insights](../industries/logistics-transportation.md#fleet-maintenance) | Logistics & Transportation | Snowflake CoWork, Cortex Search, Snowflake ML, Snowpipe Streaming |
 | [Freight document processing (BOL, customs, invoices)](../industries/logistics-transportation.md#freight-docs) | Logistics & Transportation | Openflow |
@@ -115,7 +125,7 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, Cortex AI Gateway, Cortex AI Guardrails |
 | [Find PII leaking into AI prompts and logs](../coco/governance-security.md#coco-pii-in-prompts) | CoCo · Governance & security | Snowflake CoCo, AI Observability & Evals, Horizon Governance |
 
-## Blueprint use cases (4)
+## Blueprint use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -123,3 +133,4 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, Openflow, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, Cortex AI Guardrails, Horizon Governance |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |

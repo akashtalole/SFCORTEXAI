@@ -4,9 +4,9 @@ Exposes Search, Analyst, Agents, SQL and UDFs to MCP clients.
 
 [:octicons-book-24: Learn more](../orchestration/mcp.md) · [:material-filter: Open in explorer](../explorer.md#product=managed-mcp)
 
-**39 use cases** use Managed MCP Servers.
+**41 use cases** use Managed MCP Servers.
 
-## Industry use cases (20)
+## Industry use cases (22)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -17,6 +17,8 @@ Exposes Search, Analyst, Agents, SQL and UDFs to MCP clients.
 | [Wealth advisor co-pilot](../industries/financial-services.md#wealth-advisor) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Player feedback & sentiment intelligence](../industries/gaming.md#player-feedback) | Gaming & Interactive Entertainment | AI Functions, Openflow, Snowpipe Streaming |
 | [Commercial underwriting submission triage](../industries/insurance.md#underwriting-triage) | Insurance | Cortex Agents, AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
+| [Agent onboarding, contracting & licensing automation](../industries/insurance-distribution.md#contracting-licensing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Streamlit in Snowflake, MCP Gateway |
+| [New-business case status & NIGO resolution agent](../industries/insurance-distribution.md#case-status-nigo) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Dynamic Tables, Agents REST API |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
 | [Supplier risk & disruption response](../industries/manufacturing.md#supply-disruption) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms |

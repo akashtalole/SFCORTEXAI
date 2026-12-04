@@ -4,9 +4,9 @@ Natural language → SQL over semantic views.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/text2sql.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-analyst)
 
-**85 use cases** use Cortex Analyst.
+**91 use cases** use Cortex Analyst.
 
-## Industry use cases (52)
+## Industry use cases (57)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -35,6 +35,11 @@ Natural language → SQL over semantic views.
 | [Catastrophe exposure & event response](../industries/insurance.md#cat-exposure) | Insurance | Cortex Agents, Snowflake CoWork, Semantic Views, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Claims intake & adjudication agent](../industries/insurance.md#claims-agent) | Insurance | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, AI Functions |
 | [Policyholder service assistant](../industries/insurance.md#policy-servicing) | Insurance | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Openflow |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Semantic Views, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Commission statement ingestion & reconciliation](../industries/insurance-distribution.md#commission-reconciliation) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Semantic Views, AI Functions, Openflow, Dynamic Tables |
+| [Producer sales co-pilot (products, underwriting, quoting)](../industries/insurance-distribution.md#producer-copilot) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Openflow |
+| [Sales call compliance (Medicare, TCPA, suitability)](../industries/insurance-distribution.md#sales-call-compliance) | Insurance Distribution (IMO / FMO / Agencies) | Snowflake CoWork, Semantic Views, AI Functions, Openflow, Streamlit in Snowflake |
+| [Upline & agency production analytics](../industries/insurance-distribution.md#upline-analytics) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Snowflake CoWork, Semantic Views, Openflow, Agents REST API |
 | [Golden batch & process optimization](../industries/manufacturing.md#golden-batch) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Semantic Views, Cortex Search, Snowflake ML, Openflow |
 | [Warranty & field-quality text mining](../industries/manufacturing.md#warranty-quality) | Manufacturing & Industrial | Snowflake CoWork, Semantic Views, AI Functions, Openflow, Marketplace, Sharing & Clean Rooms |
@@ -100,7 +105,7 @@ Natural language → SQL over semantic views.
 | [Tune a semantic view from Cortex Analyst failures](../coco/analytics-engineering.md#coco-semantic-view-tuning) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Semantic Views, AI Observability & Evals |
 | [Migrate BI semantic layers to semantic views](../coco/migration.md#coco-bi-migration) | CoCo · Migration & modernization | Snowflake CoCo, Semantic Views |
 
-## Blueprint use cases (6)
+## Blueprint use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -109,4 +114,5 @@ Natural language → SQL over semantic views.
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, MCP Gateway |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Cortex AI Gateway |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Openflow |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Snowflake ML |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Semantic Views, Agents REST API, Horizon Governance |
