@@ -3,20 +3,22 @@
 Retailers and CPG brands use Cortex AI to turn reviews, catalogs and transactions into decisions on merchandising, marketing and supply, and increasingly to power agentic commerce.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [Retail intelligence agent for business users](#retail-intelligence-agent) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L0 · Inform | [Retail Snowflake CoWork with Cortex Agents](https://snowflake.com/en/developers/guides/retail-snowflake-intelligence) |
-| [Voice-of-customer & review intelligence](#voc-reviews) | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) | L0 · Inform | [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/) |
-| [Real-time recommendations & agentic commerce](#realtime-reco) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L3 · Act within limits | [Build Real-Time Product Recommendations for Retail](https://www.snowflake.com/en/developers/guides/retail-realtime-recommendations/) |
-| [Product catalog search & enrichment](#catalog-enrichment) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L2 · Act with approval | [Multi-Index Cortex Search: Build a Retail Catalog Search App](https://www.snowflake.com/en/developers/guides/multi-index-cortex-search-build-a-retail-catalog-search-app/) |
-| [Demand forecasting with explainable narratives](#demand-forecast) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html) |
+| [Retail intelligence agent for business users](#retail-intelligence-agent) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Voice-of-customer & review intelligence](#voc-reviews) | [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`AI Functions`](../products/ai-functions.md) |
+| [Real-time recommendations & agentic commerce](#realtime-reco) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L3 · Act within limits | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Product catalog search & enrichment](#catalog-enrichment) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L2 · Act with approval | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Demand forecasting with explainable narratives](#demand-forecast) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Store operations assistant](#store-ops-assistant) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
 
 ## Retail intelligence agent for business users { #retail-intelligence-agent }
 
@@ -48,6 +50,7 @@ flowchart LR
 |---|---|
 | Patterns | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Managed MCP Servers`](../products/managed-mcp.md) |
 | Cortex AI & ML | Semantic view - sales and promo · Cortex Search - promo briefs · Cortex Agent |
 | KPIs | Self-service rate · Time to insight · Promo ROI |
 
@@ -85,8 +88,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) |
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
 | Cortex AI & ML | AI_SENTIMENT · AI_CLASSIFY - themes · AI_FILTER · AI_AGG - insights per product |
 | KPIs | Return-rate reduction · Issue detection lead time · CSAT |
 
@@ -125,6 +129,7 @@ flowchart LR
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L3 · Act within limits |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`Snowpark Container Services`](../products/spcs.md) |
 | Cortex AI & ML | Snowflake ML - propensity and ranking · Model Registry · Cortex Search - catalog · Cortex Agent - shopping assistant |
 | KPIs | Conversion · Average order value · Latency p95 |
 
@@ -162,8 +167,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) |
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) |
 | Autonomy | L2 · Act with approval |
+| Products | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) |
 | Cortex AI & ML | AI_CLASSIFY - taxonomy · AI_EXTRACT - attributes · AI_COMPLETE multimodal - image tags · AI_EMBED · Cortex Search multi-index |
 | KPIs | Attribute completeness · Search conversion · Duplicate rate |
 
@@ -202,6 +208,7 @@ flowchart LR
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
 | Cortex AI & ML | Snowflake ML FORECAST · ANOMALY_DETECTION · Semantic view - forecast vs actual · Cortex Agent - planner assistant |
 | KPIs | Forecast accuracy (WAPE) · Planner hours · Stockouts |
 
@@ -209,3 +216,42 @@ flowchart LR
 
 - [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
 - [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+
+## Store operations assistant { #store-ops-assistant }
+
+**Problem.** Store managers juggle SOPs, staffing and stock issues.
+
+**Value.** A mobile assistant answering SOP questions and showing store KPIs and actions.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• SOP documents<br/>• Store KPIs<br/>• Workforce schedules"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Stage"]
+  STO["<b>③ Store & transform</b><br/>• Store marts<br/>• Stage - SOPs"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Cortex Search - SOPs<br/>• Semantic view - store KPIs<br/>• Cortex Agent"]
+  SRV["<b>⑤ Serve</b><br/>• Mobile app via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Store managers"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | Cortex Search - SOPs · Semantic view - store KPIs · Cortex Agent |
+| KPIs | Shrink · Labor efficiency |
+
+**Related quickstarts**
+
+- [Snowflake for Retail & Consumer Goods: AI & Data Engineering Guides](https://www.snowflake.com/en/developers/guides/retail/)
+- [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)

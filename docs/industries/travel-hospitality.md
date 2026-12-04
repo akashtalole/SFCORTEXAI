@@ -3,18 +3,19 @@
 Airlines, hotels and OTAs work with guest feedback, dynamic pricing and disruptions. Cortex AI improves guest experience and revenue decisions.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [Guest review & feedback intelligence](#guest-feedback) | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) | L0 · Inform | [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/) |
-| [Revenue management co-pilot](#revenue-copilot) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html) |
-| [Disruption re-accommodation agent](#disruption-reaccommodation) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L3 · Act within limits | [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/) |
+| [Guest review & feedback intelligence](#guest-feedback) | [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`AI Functions`](../products/ai-functions.md) |
+| [Revenue management co-pilot](#revenue-copilot) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Disruption re-accommodation agent](#disruption-reaccommodation) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L3 · Act within limits | [`Cortex Agents`](../products/cortex-agents.md) |
 
 ## Guest review & feedback intelligence { #guest-feedback }
 
@@ -44,8 +45,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) |
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
 | Cortex AI & ML | AI_TRANSLATE · AI_SENTIMENT · AI_CLASSIFY · AI_AGG |
 | KPIs | Review score · Issue resolution time |
 
@@ -84,6 +86,7 @@ flowchart LR
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
 | Cortex AI & ML | Snowflake ML FORECAST · Semantic view - RevPAR and pricing · Cortex Agent |
 | KPIs | RevPAR · Forecast accuracy |
 
@@ -122,6 +125,7 @@ flowchart LR
 |---|---|
 | Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
 | Autonomy | L3 · Act within limits |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`MCP Gateway`](../products/mcp-gateway.md) |
 | Cortex AI & ML | Cortex Agent - re-accommodation · Code sandbox - optimization · Policy SP - entitlements |
 | KPIs | Re-accommodation time · Compensation cost · NPS |
 

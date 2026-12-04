@@ -3,18 +3,19 @@
 Agencies need sovereign, auditable AI. Patterns here favour region-pinned models, strict RBAC, full audit trails and read-only or approval-gated agents.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [Constituent services assistant](#constituent-services) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/) |
-| [Grants & procurement document review](#grants-procurement) | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [Build an Agentic Application in Snowflake](https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html) |
-| [Policy research & legislative analysis agent](#policy-research) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/) |
+| [Constituent services assistant](#constituent-services) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
+| [Grants & procurement document review](#grants-procurement) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Policy research & legislative analysis agent](#policy-research) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Constituent services assistant { #constituent-services }
 
@@ -46,6 +47,7 @@ flowchart LR
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Agents REST API`](../products/agents-rest-api.md) [`Cortex AI Guardrails`](../products/guardrails.md) |
 | Cortex AI & ML | Cortex Search - rules · Semantic view - cases · Cortex Agent · Cortex AI Guardrails |
 | KPIs | Call volume deflected · Case processing time |
 
@@ -83,8 +85,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | Cortex AI & ML | AI_PARSE_DOCUMENT · AI_EXTRACT · Cortex Search - criteria · Cortex Agent - compliance checker |
 | KPIs | Review time per submission · Compliance defects |
 
@@ -122,6 +125,7 @@ flowchart LR
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
 | Cortex AI & ML | Cortex Search · Semantic view - programs · Cortex Agent - research |
 | KPIs | Brief turnaround · Citation accuracy |
 

@@ -3,20 +3,22 @@
 Banks, asset managers and capital-markets firms combine highly regulated structured data (ledgers, transactions, positions) with huge volumes of unstructured content (research, filings, call transcripts, KYC files). Cortex AI lets them apply LLMs to both without moving data out of the governed perimeter.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [AML / fraud alert investigation co-pilot](#aml-alert-triage) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/) |
-| [Research, filings & earnings-call intelligence](#research-intelligence) | [RAG over documents](../reference-architectures/patterns/rag.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/) |
-| [Wealth advisor co-pilot](#wealth-advisor) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [Getting Started with Cortex Agents API and React](https://www.snowflake.com/en/developers/guides/getting-started-with-snowflake-agents-api-and-react/) |
-| [Liquidity, risk & regulatory reporting assistant](#liquidity-regulatory) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/) |
-| [Commercial credit memo generation](#credit-memo) | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [Build an Agentic Application in Snowflake](https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html) |
+| [AML / fraud alert investigation co-pilot](#aml-alert-triage) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Research, filings & earnings-call intelligence](#research-intelligence) | [RAG over documents](../reference-architectures/patterns/rag.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Wealth advisor co-pilot](#wealth-advisor) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Liquidity, risk & regulatory reporting assistant](#liquidity-regulatory) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Commercial credit memo generation](#credit-memo) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
+| [Complaints & conduct-risk analytics](#complaints-conduct) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## AML / fraud alert investigation co-pilot { #aml-alert-triage }
 
@@ -48,6 +50,7 @@ flowchart LR
 |---|---|
 | Patterns | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Iceberg Tables`](../products/iceberg.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`MCP Gateway`](../products/mcp-gateway.md) |
 | Cortex AI & ML | AI_PARSE_DOCUMENT + AI_EXTRACT on KYC · Cortex Search - KYC and prior cases · Semantic view - transactions · Cortex Agent - investigation lead · Code sandbox - graph features |
 | KPIs | Minutes per alert · True-positive recall vs baseline · SAR QA defects |
 
@@ -90,6 +93,7 @@ flowchart LR
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
 | Cortex AI & ML | AI_TRANSCRIBE - calls · AI_PARSE_DOCUMENT · AI_SENTIMENT / AI_CLASSIFY · Cortex Search · Semantic view - fundamentals · Cortex Agent |
 | KPIs | Hours saved per earnings season · Coverage breadth · Citation accuracy |
 
@@ -129,6 +133,7 @@ flowchart LR
 |---|---|
 | Patterns | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`Agents REST API`](../products/agents-rest-api.md) [`Horizon Governance`](../products/horizon.md) |
 | Cortex AI & ML | Semantic view - client portfolio · Cortex Search - research and notes · Cortex Agent - advisor brief · AI_COMPLETE - email draft |
 | KPIs | Meeting prep time · Advisor NPS · Suitability exceptions |
 
@@ -168,6 +173,7 @@ flowchart LR
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
 | Cortex AI & ML | Semantic view - risk metrics with verified queries · Cortex Search - rulebooks and policies · Snowflake ML forecasting - LCR · Cortex Agent |
 | KPIs | Time to answer regulator queries · Metric consistency · Forecast error |
 
@@ -205,8 +211,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
 | Cortex AI & ML | AI_PARSE_DOCUMENT · AI_EXTRACT - spreads · Code sandbox - ratios · Cortex Agent - memo drafter |
 | KPIs | Memo cycle time · Spreading accuracy · Rework rate |
 
@@ -214,3 +221,42 @@ flowchart LR
 
 - [Build an Agentic Application in Snowflake](https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html)
 - [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/)
+
+## Complaints & conduct-risk analytics { #complaints-conduct }
+
+**Problem.** Complaint root causes and conduct risks are hidden in free text.
+
+**Value.** Classify complaints, detect vulnerable-customer and conduct signals, and report trends to risk committees.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Complaints<br/>• Call transcripts<br/>• Product data"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Stage - audio"]
+  STO["<b>③ Store & transform</b><br/>• Complaints marts"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_TRANSCRIBE<br/>• AI_CLASSIFY - root cause<br/>• AI_FILTER - vulnerability cues<br/>• Semantic view - complaints"]
+  SRV["<b>⑤ Serve</b><br/>• Risk dashboards<br/>• CoWork"]
+  CON["<b>⑥ Consume</b><br/>• Conduct risk<br/>• Customer ops"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) |
+| Cortex AI & ML | AI_TRANSCRIBE · AI_CLASSIFY - root cause · AI_FILTER - vulnerability cues · Semantic view - complaints |
+| KPIs | Complaint resolution time · Regulatory breaches |
+
+**Related quickstarts**
+
+- [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/)
+- [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/)

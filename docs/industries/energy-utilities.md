@@ -3,18 +3,19 @@
 Utilities combine grid sensor data, asset records, inspection imagery and regulatory obligations. Cortex AI supports predictive maintenance, outage response and reporting.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [Predictive grid maintenance](#grid-maintenance) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L1 · Recommend | [AI-Powered Energy Utilities Predictive Grid Maintenance](https://www.snowflake.com/en/developers/guides/ai-powered-predictive-grid-maintenance/) |
-| [Outage response & customer communications](#outage-comms) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/) |
-| [Regulatory filings & ESG reporting assistant](#regulatory-esg) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/) |
+| [Predictive grid maintenance](#grid-maintenance) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Outage response & customer communications](#outage-comms) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
+| [Regulatory filings & ESG reporting assistant](#regulatory-esg) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Predictive grid maintenance { #grid-maintenance }
 
@@ -46,6 +47,7 @@ flowchart LR
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) |
 | Cortex AI & ML | Snowflake ML - failure risk · AI_COMPLETE multimodal - inspection images · Cortex Search - standards · Cortex Agent |
 | KPIs | SAIDI / SAIFI · Failures avoided · Inspection cost |
 
@@ -84,6 +86,7 @@ flowchart LR
 |---|---|
 | Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L2 · Act with approval |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Managed MCP Servers`](../products/managed-mcp.md) |
 | Cortex AI & ML | Cortex Agent - outage analyst · AI_COMPLETE - message drafts |
 | KPIs | Call deflection · Message latency · Customer satisfaction |
 
@@ -122,6 +125,7 @@ flowchart LR
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
 | Cortex AI & ML | Semantic view - ESG metrics · Cortex Search - prior filings and frameworks · Cortex Agent |
 | KPIs | Report preparation time · Restatements |
 

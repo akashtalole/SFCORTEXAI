@@ -85,6 +85,20 @@
       consume: [Credit analysts, Credit committee]
       quickstarts: [agentic_app, fsi_aisql]
       kpis: [Memo cycle time, Spreading accuracy, Rework rate]
+    - id: complaints-conduct
+      title: Complaints & conduct-risk analytics
+      problem: Complaint root causes and conduct risks are hidden in free text.
+      value: Classify complaints, detect vulnerable-customer and conduct signals, and report trends to risk committees.
+      patterns: [docintel, text2sql]
+      autonomy: L0
+      sources: [Complaints, Call transcripts, Product data]
+      ingest: [Openflow, Stage - audio]
+      store: [Complaints marts]
+      ai: [AI_TRANSCRIBE, AI_CLASSIFY - root cause, AI_FILTER - vulnerability cues, Semantic view - complaints]
+      serve: [Risk dashboards, CoWork]
+      consume: [Conduct risk, Customer ops]
+      quickstarts: [fsi_aisql, review_hex]
+      kpis: [Complaint resolution time, Regulatory breaches]
 
 - slug: insurance
   name: Insurance
@@ -136,6 +150,20 @@
       consume: [Service reps, QA team]
       quickstarts: [health_payer, coco_rag]
       kpis: [Average handle time, First-contact resolution, QA coverage]
+    - id: fraud-siu
+      title: Claims fraud detection & SIU referral
+      problem: Fraud rings and padded claims slip through rules-based detection.
+      value: ML fraud scores plus agent-written referral narratives that cite claim notes and network links.
+      patterns: [predictive, agentic, docintel]
+      autonomy: L1
+      sources: [Claims, Adjuster notes, Third-party data]
+      ingest: [Openflow CDC, Marketplace data]
+      store: [Claims features]
+      ai: [Snowflake ML - fraud score, AI_EXTRACT - entities from notes, Cortex Agent - SIU referral, Code sandbox - network analysis]
+      serve: [SIU queue app]
+      consume: [SIU investigators]
+      quickstarts: [insurance_claims, ml_forecast]
+      kpis: [Fraud detection rate, False positives]
 
 - slug: healthcare-life-sciences
   name: Healthcare & Life Sciences
@@ -201,6 +229,20 @@
       consume: [Drug safety scientists]
       quickstarts: [review_hex, zero]
       kpis: [Time to case intake, Recall of serious AEs, Reviewer throughput]
+    - id: provider-documentation
+      title: Clinical documentation summarization
+      problem: Clinicians spend hours on documentation and chart review.
+      value: Summarize patient histories and encounters for clinicians, with source citations and PHI controls.
+      patterns: [docintel, rag]
+      autonomy: L1
+      sources: [EHR notes, Discharge summaries, Lab results]
+      ingest: [Openflow - FHIR]
+      store: [Clinical notes with masking]
+      ai: [AI_SUMMARIZE, Cortex Search - patient notes, Cortex AI Guardrails]
+      serve: [EHR-embedded app via REST API]
+      consume: [Clinicians]
+      quickstarts: [health_payer]
+      kpis: [Chart review time, Clinician satisfaction]
 
 - slug: retail-cpg
   name: Retail & Consumer Goods
@@ -279,6 +321,20 @@
       consume: [Demand planners, Supply chain]
       quickstarts: [ml_forecast, agents]
       kpis: [Forecast accuracy (WAPE), Planner hours, Stockouts]
+    - id: store-ops-assistant
+      title: Store operations assistant
+      problem: Store managers juggle SOPs, staffing and stock issues.
+      value: A mobile assistant answering SOP questions and showing store KPIs and actions.
+      patterns: [rag, text2sql]
+      autonomy: L0
+      sources: [SOP documents, Store KPIs, Workforce schedules]
+      ingest: [Openflow, Stage]
+      store: [Store marts, Stage - SOPs]
+      ai: [Cortex Search - SOPs, Semantic view - store KPIs, Cortex Agent]
+      serve: [Mobile app via REST API]
+      consume: [Store managers]
+      quickstarts: [retail_hub, coco_rag]
+      kpis: [Shrink, Labor efficiency]
 
 - slug: manufacturing
   name: Manufacturing & Industrial
@@ -344,6 +400,20 @@
       quickstarts: [agents, prefect]
       kpis: [Time to impact assessment, Revenue at risk recovered]
       deep_dive: ../use-cases/supply-chain.md
+    - id: engineering-knowledge
+      title: Engineering knowledge & design-spec search
+      problem: Engineers re-solve problems documented in specs, CAD notes and test reports.
+      value: Search across specifications and test reports, and compare requirements to test results.
+      patterns: [rag, docintel]
+      autonomy: L0
+      sources: [Specifications, Test reports, Change requests]
+      ingest: [Openflow - PLM]
+      store: [Stage - engineering docs]
+      ai: [AI_PARSE_DOCUMENT, Cortex Search - specs, AI_EXTRACT - requirements]
+      serve: [CoWork]
+      consume: [Design engineers]
+      quickstarts: [coco_rag]
+      kpis: [Engineering hours saved, Rework]
 
 - slug: telecom
   name: Telecommunications
@@ -394,6 +464,20 @@
       consume: [Field technicians]
       quickstarts: [rag_equipment, agents_react]
       kpis: [Truck rolls, First-time fix rate]
+    - id: telco-billing-disputes
+      title: Billing dispute resolution assistant
+      problem: Bill-shock calls are expensive and repetitive.
+      value: Explain bill changes line by line from usage and plan data, and issue policy-bound adjustments.
+      patterns: [text2sql, agentic]
+      autonomy: L3
+      sources: [Billing, CDRs, Plans]
+      ingest: [Openflow, Snowpipe Streaming]
+      store: [Billing marts]
+      ai: [Semantic view - bills and usage, Cortex Agent - bill explainer, Policy SP - adjustments]
+      serve: [Care desktop via REST API, Self-service app]
+      consume: [Care agents, Customers]
+      quickstarts: [telco_aisql]
+      kpis: [Dispute AHT, Repeat calls]
 
 - slug: media-advertising
   name: Media, Advertising & Entertainment
@@ -653,10 +737,230 @@
       autonomy: L2
       sources: [AI Gateway usage, Agent usage, Observability events, MCP gateway audit]
       ingest: [ACCOUNT_USAGE views]
-      store: [Dynamic Tables - ai_ops]
+      store: [Dynamic Tables - ai-ops]
       ai: [Semantic view - AI ops, Cortex Agents - FinOps / Security / Quality]
       serve: [CoWork, Admin app]
       consume: [Platform owners, CISO, FinOps]
       quickstarts: [ai_cost, guardrails]
       kpis: [AI spend per outcome, Unmanaged agents, Policy violations]
       deep_dive: ../use-cases/ai-control-tower.md
+
+- slug: logistics-transportation
+  name: Logistics & Transportation
+  icon: truck-fast
+  intro: >
+    Carriers, 3PLs and shippers run on events (scans, telematics, ETAs) and documents (bills of lading,
+    customs forms, invoices). AI turns both into proactive exception management.
+  use_cases:
+    - id: shipment-exceptions
+      title: Shipment exception management agent
+      problem: Delays and exceptions are discovered late, and customers call for status.
+      value: Predict late shipments, explain causes, and proactively notify customers with options.
+      patterns: [streaming, predictive, agentic]
+      autonomy: L2
+      sources: [Telematics, Carrier scan events, Orders]
+      ingest: [Snowpipe Streaming, Openflow]
+      store: [Shipment Dynamic Tables]
+      ai: [Snowflake ML - ETA prediction, Cortex Agent - exception analyst, AI_COMPLETE - customer messages]
+      serve: [Control-tower Streamlit app, Notifications via MCP gateway]
+      consume: [Logistics coordinators, Customers]
+      quickstarts: [agents, ml_forecast]
+      kpis: [On-time delivery, Proactive notification rate, WISMO calls]
+    - id: freight-docs
+      title: Freight document processing (BOL, customs, invoices)
+      problem: Manual keying of freight documents delays billing and customs clearance.
+      value: Extract and validate fields, reconcile them against shipments, and route discrepancies.
+      patterns: [docintel]
+      autonomy: L2
+      sources: [Bills of lading, Customs declarations, Carrier invoices]
+      ingest: [Stage uploads, Openflow - email]
+      store: [Extracted document tables]
+      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT, AI_CLASSIFY - document type]
+      serve: [Exception queue app]
+      consume: [Billing team, Customs brokers]
+      quickstarts: [agentic_app]
+      kpis: [Billing cycle time, Touchless rate]
+    - id: fleet-maintenance
+      title: Fleet maintenance & driver safety insights
+      problem: Breakdowns and unsafe driving events are costly.
+      value: Risk scores from telematics, with technician RAG over manuals and coaching summaries for drivers.
+      patterns: [predictive, rag]
+      autonomy: L1
+      sources: [Telematics, Maintenance logs, Manuals]
+      ingest: [Snowpipe Streaming]
+      store: [Vehicle time series]
+      ai: [Snowflake ML - failure risk, Cortex Search - manuals, AI_SUMMARIZE - coaching notes]
+      serve: [Fleet app, CoWork]
+      consume: [Fleet managers, Technicians]
+      quickstarts: [pdm, rag_equipment]
+      kpis: [Breakdowns, Safety incidents]
+
+- slug: education
+  name: Education
+  icon: school
+  intro: >
+    Universities and edtech providers support students, faculty and administrators. Use cases emphasize
+    student privacy (FERPA) and grounded answers.
+  use_cases:
+    - id: student-success
+      title: Student success & early-alert agent
+      problem: At-risk students are identified too late to intervene.
+      value: Risk models from LMS engagement and grades, with advisor briefs and suggested interventions.
+      patterns: [predictive, agentic, text2sql]
+      autonomy: L1
+      sources: [LMS activity, SIS grades, Advising notes]
+      ingest: [Openflow]
+      store: [Student 360 with row access by advisor]
+      ai: [Snowflake ML - risk, Semantic view - student success, Cortex Agent - advisor brief]
+      serve: [Advisor app, CoWork]
+      consume: [Academic advisors]
+      quickstarts: [agents, ml_forecast]
+      kpis: [Retention, Time to intervention]
+    - id: campus-assistant
+      title: Campus services assistant
+      problem: Students struggle to find answers on policies, financial aid and deadlines.
+      value: A RAG assistant over catalogs and policies, with personalized deadlines.
+      patterns: [rag, text2sql]
+      autonomy: L0
+      sources: [Course catalog, Policies, Financial aid status]
+      ingest: [Openflow, Stage]
+      store: [Stage - documents]
+      ai: [Cortex Search - catalog and policies, Semantic view - student records, Cortex AI Guardrails]
+      serve: [Web chat via REST API]
+      consume: [Students]
+      quickstarts: [coco_rag, agents_react]
+      kpis: [Ticket deflection, Student satisfaction]
+    - id: research-admin
+      title: Research grants & publications intelligence
+      problem: Research offices track grants, compliance and outputs manually.
+      value: Extract grant terms, link them to publications and spend, and answer portfolio questions.
+      patterns: [docintel, text2sql]
+      autonomy: L0
+      sources: [Grant agreements, Publications, Financials]
+      ingest: [Stage uploads, Marketplace data]
+      store: [Research marts]
+      ai: [AI_EXTRACT - grant terms, Semantic view - research portfolio]
+      serve: [CoWork]
+      consume: [Research office]
+      quickstarts: [analyst]
+      kpis: [Compliance findings, Reporting time]
+
+- slug: automotive-mobility
+  name: Automotive & Mobility
+  icon: car
+  intro: >
+    OEMs, suppliers and mobility providers combine connected-vehicle data with warranty, service and
+    customer data.
+  use_cases:
+    - id: connected-vehicle
+      title: Connected-vehicle diagnostics assistant
+      problem: Engineers sift through vehicle signals and DTCs to find field issues.
+      value: Natural-language questions over vehicle telemetry, with anomaly detection and links to service manuals.
+      patterns: [streaming, predictive, text2sql, rag]
+      autonomy: L0
+      sources: [Vehicle telemetry, DTC codes, Service manuals]
+      ingest: [Snowpipe Streaming, Iceberg]
+      store: [Telemetry Iceberg tables]
+      ai: [ANOMALY_DETECTION, Semantic view - fleet signals, Cortex Search - service manuals, Cortex Agent]
+      serve: [Engineering app, CoWork]
+      consume: [Quality engineers]
+      quickstarts: [pdm, analyst]
+      kpis: [Issue detection lead time, Field fix rate]
+    - id: dealer-service
+      title: Dealer service advisor co-pilot
+      problem: Service advisors lack vehicle history and repair guidance at the counter.
+      value: VIN-based history, recall checks and repair procedure answers.
+      patterns: [rag, text2sql]
+      autonomy: L0
+      sources: [Service history, Recalls, Repair procedures]
+      ingest: [Openflow, Secure data sharing - dealers]
+      store: [Vehicle 360]
+      ai: [Cortex Search - procedures, Semantic view - vehicle history, Cortex Agent]
+      serve: [Dealer portal via REST API]
+      consume: [Service advisors, Technicians]
+      quickstarts: [rag_equipment]
+      kpis: [Repair time, Comebacks]
+    - id: warranty-analytics-auto
+      title: Warranty claim fraud & quality analytics
+      problem: Warranty costs include fraudulent or misclassified claims.
+      value: Classify failure modes from technician narratives and score claims for anomalies.
+      patterns: [docintel, predictive]
+      autonomy: L1
+      sources: [Warranty claims, Technician narratives]
+      ingest: [Openflow]
+      store: [Warranty marts]
+      ai: [AI_CLASSIFY - failure mode, Snowflake ML - claim anomaly]
+      serve: [Warranty review app]
+      consume: [Warranty auditors]
+      quickstarts: [review_hex, ml_forecast]
+      kpis: [Warranty cost per unit, Fraud recovery]
+
+- slug: agriculture-food
+  name: Agriculture & Food
+  icon: sprout
+  intro: >
+    Growers, processors and food companies combine weather, yield, quality and traceability data.
+  use_cases:
+    - id: yield-advisor
+      title: Agronomy & yield advisor
+      problem: Agronomists combine weather, soil and field data manually.
+      value: Yield forecasts with an advisor agent that explains drivers and grounds its advice in agronomy guides.
+      patterns: [predictive, rag, agentic]
+      autonomy: L0
+      sources: [Field sensors, Weather data, Agronomy guides]
+      ingest: [Snowpipe Streaming, Marketplace data - weather]
+      store: [Field time series]
+      ai: [Snowflake ML - yield forecast, Cortex Search - agronomy guides, Cortex Agent]
+      serve: [Mobile app via REST API]
+      consume: [Agronomists, Growers]
+      quickstarts: [ml_forecast, coco_rag]
+      kpis: [Yield, Input cost per acre]
+    - id: food-safety-trace
+      title: Food safety & traceability investigations
+      problem: Recalls need fast lot tracing across suppliers and plants.
+      value: The agent traces lots across the supply chain and summarizes lab and inspection reports.
+      patterns: [text2sql, docintel, agentic]
+      autonomy: L1
+      sources: [Lot genealogy, Lab results, Inspection reports]
+      ingest: [Secure data sharing - suppliers, Stage uploads]
+      store: [Traceability graph tables]
+      ai: [Semantic view - traceability, AI_EXTRACT - lab reports, Cortex Agent - recall investigator]
+      serve: [CoWork, Quality app]
+      consume: [Food safety teams]
+      quickstarts: [agents]
+      kpis: [Trace time, Recall scope]
+
+- slug: gaming
+  name: Gaming & Interactive Entertainment
+  icon: gamepad-variant
+  intro: >
+    Studios analyze massive telemetry, player feedback and economies, often in real time.
+  use_cases:
+    - id: player-feedback
+      title: Player feedback & sentiment intelligence
+      problem: Reviews, forums and tickets surface issues faster than teams can read them.
+      value: Classify and cluster feedback by feature and build, and alert on sentiment drops after patches.
+      patterns: [docintel, streaming]
+      autonomy: L0
+      sources: [Store reviews, Forums, Support tickets]
+      ingest: [Openflow, Snowpipe Streaming]
+      store: [Feedback tables]
+      ai: [AI_SENTIMENT, AI_CLASSIFY - feature area, AI_AGG - patch insights]
+      serve: [Live-ops dashboards, Slack via MCP]
+      consume: [Live-ops, Community managers]
+      quickstarts: [review_hex]
+      kpis: [Time to detect regressions, Sentiment]
+    - id: liveops-analyst
+      title: Live-ops & economy analyst agent
+      problem: Designers wait on analysts for retention and economy questions.
+      value: Natural-language analytics over telemetry semantics, with anomaly detection on economy metrics.
+      patterns: [text2sql, predictive, agentic]
+      autonomy: L0
+      sources: [Game telemetry, Store transactions]
+      ingest: [Snowpipe Streaming]
+      store: [Telemetry marts]
+      ai: [Semantic view - player metrics, ANOMALY_DETECTION, Cortex Agent]
+      serve: [CoWork]
+      consume: [Game designers, Product managers]
+      quickstarts: [analyst]
+      kpis: [D7 retention, ARPDAU]

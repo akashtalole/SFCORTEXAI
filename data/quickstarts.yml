@@ -61,7 +61,7 @@ foundry:
 coco_sdk:
   title: Automating Cortex Code (CoCo) with the Python Agent SDK
   url: https://www.snowflake.com/en/developers/guides/automating-cortex-code-with-agent-sdk/
-  category: agents
+  category: coco
 ops_semantic:
   title: Multi-Domain Operations Agent with Semantic Views and Cortex Agents
   url: https://www.snowflake.com/en/developers/blog/operations-intelligence-agent-semantic-views/
@@ -174,3 +174,31 @@ network_ops:
   title: Optimizing Network Operations with Snowflake Cortex AI
   url: https://quickstarts.snowflake.com/guide/optimizing-network-operations-with-cortex-ai-call-transcripts-and-tower-data-analysis/index.html
   category: industry
+coco_foundations:
+  title: Snowflake CoCo Foundations (Snowsight, CLI, skills)
+  url: https://www.snowflake.com/en/developers/guides/coco-foundations/
+  category: coco
+coco_cli:
+  title: Getting Started with Cortex Code (CoCo) CLI
+  url: https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md
+  category: coco
+coco_ds_ml:
+  title: Getting Started with CoCo CLI for Data Science & ML
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-coco-cli-for-data-science-ml/
+  category: coco
+coco_skills_docs:
+  title: "Docs: CoCo CLI bundled skills"
+  url: https://docs.snowflake.com/en/user-guide/cortex-code/bundled-skills
+  category: coco
+coco_plugins_docs:
+  title: "Docs: CoCo CLI plugins"
+  url: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-plugins
+  category: coco
+coco_sdk_docs:
+  title: "Docs: Cortex Code Agent SDK quickstart"
+  url: https://docs.snowflake.com/en/user-guide/cortex-code-agent-sdk/quickstart
+  category: coco
+coco_overview_docs:
+  title: "Docs: Overview of Snowflake CoCo"
+  url: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+  category: coco

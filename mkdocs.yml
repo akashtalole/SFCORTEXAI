@@ -55,19 +55,81 @@ nav:
           - Predictive ML + GenAI: reference-architectures/patterns/predictive.md
           - Real-time / event-driven: reference-architectures/patterns/streaming.md
       - Quickstarts index: reference-architectures/quickstarts.md
+  - Explorer: explorer.md
+  - Products:
+      - products/index.md
+      - Agents & surfaces:
+          - Cortex Agents: products/cortex-agents.md
+          - Snowflake CoWork: products/cowork.md
+          - Snowflake CoCo: products/coco.md
+      - AI & ML:
+          - Cortex Analyst: products/cortex-analyst.md
+          - Semantic Views: products/semantic-views.md
+          - Cortex Search: products/cortex-search.md
+          - AI Functions: products/ai-functions.md
+          - Snowflake ML: products/snowflake-ml.md
+      - Data & ingestion:
+          - Openflow: products/openflow.md
+          - Snowpipe Streaming: products/snowpipe-streaming.md
+          - Dynamic Tables: products/dynamic-tables.md
+          - dbt Projects on Snowflake: products/dbt-projects.md
+          - Iceberg Tables: products/iceberg.md
+          - Marketplace, Sharing & Clean Rooms: products/marketplace-sharing.md
+      - Serving & apps:
+          - Streamlit in Snowflake: products/streamlit.md
+          - Managed MCP Servers: products/managed-mcp.md
+          - Agents REST API: products/agents-rest-api.md
+          - Native Apps: products/native-apps.md
+          - Snowpark Container Services: products/spcs.md
+      - Governance:
+          - Cortex AI Gateway: products/ai-gateway.md
+          - MCP Gateway: products/mcp-gateway.md
+          - Cortex AI Guardrails: products/guardrails.md
+          - AI Observability & Evals: products/ai-observability.md
+          - Horizon Governance: products/horizon.md
+  - CoCo:
+      - Overview: coco/overview.md
+      - Use-case catalog: coco/index.md
+      - Data engineering: coco/data-engineering.md
+      - Migration & modernization: coco/migration.md
+      - Analytics engineering & semantics: coco/analytics-engineering.md
+      - AI apps & agents: coco/ai-apps-agents.md
+      - Data science & ML: coco/data-science-ml.md
+      - Performance & cost (FinOps): coco/performance-cost.md
+      - Governance & security: coco/governance-security.md
+      - Operations & reliability: coco/operations-reliability.md
+      - DevOps & CI/CD automation: coco/devops-cicd.md
+      - Platform administration: coco/platform-admin.md
+      - Documentation & knowledge: coco/docs-knowledge.md
+      - Analyst & business productivity: coco/analyst-productivity.md
   - Industries:
       - industries/index.md
-      - Financial services: industries/financial-services.md
+      - Financial Services (Banking & Capital Markets): industries/financial-services.md
       - Insurance: industries/insurance.md
-      - Healthcare & life sciences: industries/healthcare-life-sciences.md
-      - Retail & consumer goods: industries/retail-cpg.md
-      - Manufacturing: industries/manufacturing.md
+      - Healthcare & Life Sciences: industries/healthcare-life-sciences.md
+      - Retail & Consumer Goods: industries/retail-cpg.md
+      - Manufacturing & Industrial: industries/manufacturing.md
       - Telecommunications: industries/telecom.md
-      - Media & advertising: industries/media-advertising.md
-      - Public sector: industries/public-sector.md
-      - Energy & utilities: industries/energy-utilities.md
-      - Travel & hospitality: industries/travel-hospitality.md
+      - Media, Advertising & Entertainment: industries/media-advertising.md
+      - Public Sector: industries/public-sector.md
+      - Energy & Utilities: industries/energy-utilities.md
+      - Travel & Hospitality: industries/travel-hospitality.md
       - Technology & SaaS: industries/technology-saas.md
+      - Logistics & Transportation: industries/logistics-transportation.md
+      - Education: industries/education.md
+      - Automotive & Mobility: industries/automotive-mobility.md
+      - Agriculture & Food: industries/agriculture-food.md
+      - Gaming & Interactive Entertainment: industries/gaming.md
+  - Functions:
+      - functions/index.md
+      - Finance & FP&A: functions/finance.md
+      - HR & People: functions/hr.md
+      - Sales & Marketing: functions/sales-marketing.md
+      - Customer Service & Support: functions/customer-service.md
+      - Legal, Risk & Compliance: functions/legal-compliance.md
+      - IT, Security & SOC: functions/it-security.md
+      - Supply Chain & Procurement: functions/supply-chain-ops.md
+      - Data & Analytics Platform: functions/data-platform.md
   - Use cases:
       - use-cases/index.md
       - 1. Financial close & variance: use-cases/financial-close.md
@@ -140,6 +202,9 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/explorer.js
 
 plugins:
   - search

@@ -1,0 +1,72 @@
+# Hand-written advanced blueprints (docs/use-cases/*.md), registered here so they appear in the
+# explorer and product pages.
+- title: Autonomous financial close & variance analysis
+  domain: Finance
+  md: use-cases/financial-close.md
+  summary: Router agent plus domain sub-agents produce flux analysis and commentary for controller approval.
+  products: [cortex-agents, cortex-analyst, semantic-views, cortex-search, cowork, ai-gateway, ai-observability]
+  patterns: [agentic, text2sql]
+  autonomy: L1
+- title: KYC / AML investigation co-pilot
+  domain: Financial services
+  md: use-cases/kyc-aml.md
+  summary: Fan-out evidence agents and narrative drafting, with model-risk controls.
+  products: [cortex-agents, cortex-search, semantic-views, cortex-analyst, ai-functions, guardrails, mcp-gateway, ai-observability, openflow]
+  patterns: [agentic, rag, text2sql]
+  autonomy: L1
+- title: Customer 360 resolution agent with actions
+  domain: Customer service
+  md: use-cases/customer-360-actions.md
+  summary: Tiered-autonomy actions in SaaS systems through the MCP gateway.
+  products: [cortex-agents, cortex-search, semantic-views, cortex-analyst, mcp-gateway, guardrails, cowork]
+  patterns: [agentic, rag]
+  autonomy: L3
+- title: Supply-chain disruption war room
+  domain: Manufacturing
+  md: use-cases/supply-chain.md
+  summary: Event-triggered background agents with optimization in the code sandbox.
+  products: [cortex-agents, openflow, cortex-search, semantic-views, ai-gateway, cowork]
+  patterns: [streaming, agentic, predictive]
+  autonomy: L2
+- title: Self-healing data pipelines
+  domain: Data platform
+  md: use-cases/self-healing-pipelines.md
+  summary: A reliability agent diagnoses failures and CoCo opens fix PRs.
+  products: [coco, cortex-agents, cortex-search, horizon, ai-gateway, dbt-projects]
+  patterns: [agentic]
+  autonomy: L2
+- title: Claims & clinical document intelligence
+  domain: Insurance / Healthcare
+  md: use-cases/claims-documents.md
+  summary: An AI Functions pipeline plus an exception-handling agent.
+  products: [ai-functions, cortex-search, cortex-agents, semantic-views, horizon, guardrails]
+  patterns: [docintel, agentic, rag]
+  autonomy: L2
+- title: Multi-tenant embedded analytics agent
+  domain: Technology & SaaS
+  md: use-cases/embedded-saas.md
+  summary: REST-based agent with row-access tenant isolation and per-tenant metering.
+  products: [cortex-agents, agents-rest-api, semantic-views, cortex-analyst, horizon]
+  patterns: [text2sql, agentic]
+  autonomy: L0
+- title: Enterprise AI control tower
+  domain: IT & security
+  md: use-cases/ai-control-tower.md
+  summary: Agents that monitor and govern agents using gateway and observability telemetry.
+  products: [ai-gateway, mcp-gateway, ai-observability, cortex-agents, dynamic-tables, guardrails, cowork]
+  patterns: [agentic, text2sql]
+  autonomy: L2
+- title: Cross-platform enterprise copilot
+  domain: Cross-industry
+  md: use-cases/cross-platform-copilot.md
+  summary: Microsoft Foundry / M365 Copilot orchestrating Snowflake agents through MCP.
+  products: [managed-mcp, cortex-agents, horizon]
+  patterns: [agentic]
+  autonomy: L0
+- title: Agent products in the Marketplace
+  domain: Data providers
+  md: use-cases/marketplace-agents.md
+  summary: Native Apps that package agents, MCP servers and semantic views.
+  products: [native-apps, cortex-agents, managed-mcp, semantic-views, cortex-search, marketplace-sharing, cowork]
+  patterns: [agentic, rag]
+  autonomy: L0

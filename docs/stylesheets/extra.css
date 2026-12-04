@@ -3,3 +3,28 @@
 .md-typeset .pp { background:#ef6c00; color:#fff; }
 .md-typeset .pr { background:#6a1b9a; color:#fff; }
 .md-typeset table:not([class]) th { white-space: nowrap; }
+
+/* ---- use-case explorer ---- */
+.uc-controls { display: grid; gap: .6rem; margin: 1rem 0; }
+.uc-search { width: 100%; padding: .55rem .7rem; font-size: .8rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.uc-selects { display: flex; flex-wrap: wrap; gap: .4rem; }
+.uc-selects select { padding: .3rem .4rem; font-size: .7rem; border-radius: .3rem; border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.uc-chips { display: grid; gap: .3rem; }
+.uc-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.uc-chip-group { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; min-width: 11rem; color: var(--md-default-fg-color--light); }
+.uc-chip, .uc-tag { cursor: pointer; border: 1px solid var(--md-primary-fg-color); color: var(--md-primary-fg-color); background: transparent; border-radius: 1rem; padding: .1rem .55rem; font-size: .65rem; }
+.uc-chip.on, .uc-tag.on { background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.uc-count { opacity: .7; font-size: .6rem; }
+.uc-reset { justify-self: start; font-size: .65rem !important; padding: .2rem .8rem !important; }
+.uc-summary { font-weight: 600; margin: .4rem 0 .8rem; font-size: .75rem; }
+.uc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .8rem; }
+.uc-card { border: 1px solid var(--md-default-fg-color--lightest); border-left: 4px solid var(--md-primary-fg-color); border-radius: .3rem; padding: .7rem .8rem; background: var(--md-default-bg-color); }
+.uc-card.kind-coco { border-left-color: #7e57c2; }
+.uc-card.kind-function { border-left-color: #00897b; }
+.uc-card.kind-blueprint { border-left-color: #f57c00; }
+.uc-meta { font-size: .6rem; text-transform: uppercase; letter-spacing: .03em; color: var(--md-default-fg-color--light); }
+.uc-title { display: block; font-weight: 700; font-size: .8rem; margin: .2rem 0; }
+.uc-desc { font-size: .7rem; margin: .2rem 0 .4rem; }
+.uc-extra { font-size: .62rem; margin: 0 0 .4rem; color: var(--md-default-fg-color--light); }
+.uc-tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+.uc-tag { font-size: .58rem; padding: 0 .45rem; }

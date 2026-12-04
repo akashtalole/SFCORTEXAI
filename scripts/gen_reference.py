@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
-"""Generate industry reference-architecture pages and the quickstart index.
+"""Generate catalog pages for the reference-architecture library.
 
-Inputs : data/industries.yml, data/quickstarts.yml
-Outputs: docs/industries/*.md, docs/reference-architectures/quickstarts.md
+Inputs (data/):
+  products.yml     product taxonomy (drives product-wise filters)
+  industries.yml   industry use cases
+  functions.yml    cross-industry business-function use cases
+  coco.yml         Snowflake CoCo use cases
+  blueprints.yml   hand-written advanced blueprints (docs/use-cases/)
+  quickstarts.yml  official quickstarts / guides
+
+Outputs (docs/):
+  industries/*.md, functions/*.md, coco/index.md + coco/<category>.md,
+  products/*.md, explorer.md, reference-architectures/quickstarts.md
 
 Run from the repository root:  python scripts/gen_reference.py
 """
 from __future__ import annotations
 
+import html
+import json
 import pathlib
+import re
 import sys
 from collections import defaultdict
 
@@ -19,13 +31,13 @@ DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 
 PATTERNS = {
-    "rag": ("RAG over documents", "Cortex Search"),
-    "text2sql": ("Conversational analytics (text-to-SQL)", "Cortex Analyst + Semantic Views"),
-    "docintel": ("Document & text intelligence at scale", "AI Functions"),
-    "agentic": ("Agentic multi-tool", "Cortex Agents"),
-    "multimodal": ("Multimodal (audio, image, video)", "AI_TRANSCRIBE / multimodal AI_COMPLETE"),
-    "predictive": ("Predictive ML + GenAI", "Snowflake ML + Cortex"),
-    "streaming": ("Real-time / event-driven AI", "Snowpipe Streaming + Dynamic Tables + agents"),
+    "rag": "RAG over documents",
+    "text2sql": "Conversational analytics (text-to-SQL)",
+    "docintel": "Document & text intelligence",
+    "agentic": "Agentic multi-tool",
+    "multimodal": "Multimodal (audio, image, video)",
+    "predictive": "Predictive ML + GenAI",
+    "streaming": "Real-time / event-driven AI",
 }
 AUTONOMY = {
     "L0": "L0 · Inform",
@@ -49,10 +61,69 @@ LANE_STYLE = {
     "SRV": "fill:#fff3e0,stroke:#ffb74d",
     "CON": "fill:#fce4ec,stroke:#f06292",
 }
+GROUPS = {
+    "agents": "Agents & agent surfaces",
+    "ai": "AI & ML services",
+    "data": "Data & ingestion",
+    "serve": "Serving & apps",
+    "govern": "Governance & control plane",
+}
+KIND_ORDER = ["Industry", "Function", "CoCo", "Blueprint"]
+
+problems: list[str] = []
 
 
-def label(text: str) -> str:
+# --------------------------------------------------------------------------- helpers
+def load(name):
+    return yaml.safe_load((DATA / name).read_text())
+
+
+def label(text) -> str:
     return str(text).replace('"', "'")
+
+
+def md_to_url(md_path: str, from_depth: int) -> str:
+    """docs-relative 'a/b.md#x' -> built URL relative to a page `from_depth` dirs deep."""
+    path, _, frag = md_path.partition("#")
+    if path.endswith("index.md"):
+        path = path[: -len("index.md")]
+    elif path.endswith(".md"):
+        path = path[:-3] + "/"
+    url = "../" * from_depth + path
+    return url + (f"#{frag}" if frag else "")
+
+
+def rel(from_dir: str, target: str) -> str:
+    """Relative markdown link from a docs sub-directory ('' for root) to a docs-relative target."""
+    depth = 0 if not from_dir else from_dir.count("/") + 1
+    return "../" * depth + target
+
+
+def qs_links(keys, qs):
+    out = []
+    for k in keys or []:
+        if k not in qs:
+            problems.append(f"unknown quickstart key: {k}")
+            continue
+        out.append(f"[{qs[k]['title']}]({qs[k]['url']})")
+    return out
+
+
+def detect_products(text: str, explicit, products) -> list[str]:
+    found = set(explicit or [])
+    low = text.lower()
+    for p in products:
+        if any(k in low for k in p["keywords"]):
+            found.add(p["slug"])
+    order = [p["slug"] for p in products]
+    for s in found:
+        if s not in order:
+            problems.append(f"unknown product slug: {s}")
+    return [s for s in order if s in found]
+
+
+def product_links(slugs, pmap, from_dir):
+    return " ".join(f"[`{pmap[s]['name']}`]({rel(from_dir, f'products/{s}.md')})" for s in slugs)
 
 
 def mermaid(uc: dict) -> str:
@@ -70,97 +141,212 @@ def mermaid(uc: dict) -> str:
     return "\n".join(lines)
 
 
-def qs_links(keys, qs, missing):
-    out = []
-    for k in keys:
-        if k not in qs:
-            missing.append(k)
-            continue
-        out.append(f"[{qs[k]['title']}]({qs[k]['url']})")
-    return out
-
-
-def pattern_link(p: str, rel: str) -> str:
-    name = PATTERNS[p][0]
-    return f"[{name}]({rel}reference-architectures/patterns/{p}.md)"
-
-
-def render_industry(ind: dict, qs: dict, missing: list) -> str:
-    rel = "../"
-    md = [f"# {ind['name']}", "", ind["intro"].strip(), ""]
+# --------------------------------------------------------------------------- domain pages
+def render_domain(dom, kind, folder, qs, pmap):
+    md = [f"# {dom['name']}", "", dom["intro"].strip(), ""]
     md += [
         '!!! info "How to read these architectures"',
-        "    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):",
+        "    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):",
         "    **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance",
         "    across all lanes. Quickstarts are the closest official Snowflake guides for building a starter",
-        "    version. They show the *technique* and may not match the industry scenario exactly.",
+        "    version. They show the *technique* and may not match the scenario exactly. Filter across all",
+        "    use cases by product in the [Use-case explorer](../explorer.md).",
         "",
         "## Use-case catalog",
         "",
-        "| Use case | Patterns | Autonomy | Starter quickstart |",
+        "| Use case | Patterns | Autonomy | Key products |",
         "|---|---|---|---|",
     ]
-    for uc in ind["use_cases"]:
-        pats = ", ".join(pattern_link(p, rel) for p in uc["patterns"])
-        first = qs_links(uc.get("quickstarts", [])[:1], qs, missing)
-        md.append(
-            f"| [{uc['title']}](#{uc['id']}) | {pats} | {AUTONOMY[uc['autonomy']]} | {first[0] if first else '—'} |"
-        )
+    for uc in dom["use_cases"]:
+        pats = ", ".join(f"[{PATTERNS[p]}](../reference-architectures/patterns/{p}.md)" for p in uc["patterns"])
+        key = [s for s in uc["_products"] if pmap[s]["group"] in ("agents", "ai")][:4]
+        md.append(f"| [{uc['title']}](#{uc['id']}) | {pats} | {AUTONOMY[uc['autonomy']]} | {product_links(key, pmap, folder)} |")
     md.append("")
-    for uc in ind["use_cases"]:
+    for uc in dom["use_cases"]:
         md += [f"## {uc['title']} {{ #{uc['id']} }}", ""]
         md += [f"**Problem.** {uc['problem']}", "", f"**Value.** {uc['value']}", ""]
         md += [mermaid(uc), ""]
         md += ["| Aspect | Detail |", "|---|---|"]
-        md.append("| Patterns | " + ", ".join(pattern_link(p, rel) for p in uc["patterns"]) + " |")
+        md.append("| Patterns | " + ", ".join(f"[{PATTERNS[p]}](../reference-architectures/patterns/{p}.md)" for p in uc["patterns"]) + " |")
         md.append(f"| Autonomy | {AUTONOMY[uc['autonomy']]} |")
+        md.append("| Products | " + product_links(uc["_products"], pmap, folder) + " |")
         md.append("| Cortex AI & ML | " + " · ".join(uc["ai"]) + " |")
         md.append("| KPIs | " + " · ".join(uc.get("kpis", [])) + " |")
         md.append("")
-        links = qs_links(uc.get("quickstarts", []), qs, missing)
+        links = qs_links(uc.get("quickstarts"), qs)
         if links:
             md += ["**Related quickstarts**", ""] + [f"- {l}" for l in links] + [""]
         if uc.get("deep_dive"):
-            md += [f'!!! tip "Deep dive"\n    A detailed blueprint for this scenario is in [Advanced use cases]({uc["deep_dive"]}).', ""]
+            md += ['!!! tip "Deep dive"', f"    A detailed blueprint for this scenario is in [Advanced use cases]({uc['deep_dive']}).", ""]
     return "\n".join(md).rstrip() + "\n"
 
 
-def render_industry_index(inds: list, qs: dict) -> str:
-    total = sum(len(i["use_cases"]) for i in inds)
-    md = [
-        "# Industry reference architectures",
-        "",
-        f"**{len(inds)} industries · {total} use cases**, each drawn on the same "
-        "[swim-lane framework](../reference-architectures/framework.md) and mapped to Cortex AI services and",
-        "official Snowflake quickstarts.",
-        "",
-        "| Industry | Use cases |",
-        "|---|---|",
-    ]
-    for ind in inds:
-        ucs = " · ".join(f"[{u['title']}]({ind['slug']}.md#{u['id']})" for u in ind["use_cases"])
-        md.append(f"| :material-{ind.get('icon', 'domain')}: **[{ind['name']}]({ind['slug']}.md)** | {ucs} |")
-    md += ["", "## Pattern coverage matrix", "", "| Industry | " + " | ".join(v[0] for v in PATTERNS.values()) + " |",
-           "|---|" + "---|" * len(PATTERNS)]
-    for ind in inds:
-        counts = defaultdict(int)
-        for uc in ind["use_cases"]:
-            for p in uc["patterns"]:
-                counts[p] += 1
-        md.append(f"| [{ind['name']}]({ind['slug']}.md) | " + " | ".join(str(counts[p] or "") for p in PATTERNS) + " |")
-    md += ["", "*Numbers are how many use cases in that industry use the pattern.*", ""]
+def render_domain_index(doms, title, blurb, kind_folder, pmap):
+    total = sum(len(d["use_cases"]) for d in doms)
+    md = [f"# {title}", "", f"**{len(doms)} {blurb} · {total} use cases.** Each is drawn on the same "
+          "[swim-lane framework](../reference-architectures/framework.md) and mapped to Snowflake products, "
+          "patterns and official quickstarts. Use the [Use-case explorer](../explorer.md) to filter by product.", "",
+          "| Domain | Use cases |", "|---|---|"]
+    for d in doms:
+        ucs = " · ".join(f"[{u['title']}]({d['slug']}.md#{u['id']})" for u in d["use_cases"])
+        md.append(f"| :material-{d.get('icon', 'domain')}: **[{d['name']}]({d['slug']}.md)** | {ucs} |")
+    md += ["", "## Pattern coverage", "", "| Domain | " + " | ".join(PATTERNS.values()) + " |", "|---|" + "---|" * len(PATTERNS)]
+    for d in doms:
+        c = defaultdict(int)
+        for u in d["use_cases"]:
+            for p in u["patterns"]:
+                c[p] += 1
+        md.append(f"| [{d['name']}]({d['slug']}.md) | " + " | ".join(str(c[p] or "") for p in PATTERNS) + " |")
+    md += ["", "## Product coverage", "", "| Product | Use cases |", "|---|---|"]
+    counts = defaultdict(int)
+    for d in doms:
+        for u in d["use_cases"]:
+            for s in u["_products"]:
+                counts[s] += 1
+    for s, n in sorted(counts.items(), key=lambda x: -x[1]):
+        md.append(f"| [{pmap[s]['name']}](../products/{s}.md) | {n} |")
+    return "\n".join(md) + "\n"
+
+
+# --------------------------------------------------------------------------- CoCo pages
+def render_coco_category(cat, ucs, qs, pmap):
+    md = [f"# CoCo for {cat['name'].lower()}", "", cat["intro"], "",
+          '!!! note "About skills"',
+          "    Skill names in backticks are bundled skills named in Snowflake's docs (Dec 2026). Other entries",
+          "    describe built-in capability areas, or **custom skills and plugins** you would author for your team.",
+          "    See the [CoCo overview](overview.md).", "",
+          "| Use case | Personas | Surfaces |", "|---|---|---|"]
+    for u in ucs:
+        md.append(f"| [{u['title']}](#{u['id']}) | {', '.join(u['personas'])} | {', '.join(u['surfaces'])} |")
+    md.append("")
+    for u in ucs:
+        md += [f"## {u['title']} {{ #{u['id']} }}", ""]
+        md += ["| | |", "|---|---|",
+               f"| **Personas** | {', '.join(u['personas'])} |",
+               f"| **Surfaces** | {', '.join(u['surfaces'])} |",
+               f"| **Skills** | {', '.join(u['skills'])} |",
+               f"| **Products** | {product_links(u['_products'], pmap, 'coco')} |", ""]
+        md += ['!!! example "Example prompt"', f"    {u['prompt']}", ""]
+        md += ["**What CoCo does**", ""] + [f"{i}. {s}" for i, s in enumerate(u["steps"], 1)] + [""]
+        md += ["**Controls**", ""] + [f"- {c}" for c in u["controls"]] + [""]
+        md += [f"**Outcome.** {u['outcome']}", ""]
+        links = qs_links(u.get("quickstarts"), qs)
+        if links:
+            md += ["**Learn & build**", ""] + [f"- {l}" for l in links] + [""]
+        if u.get("deep_dive"):
+            md += ['!!! tip "Deep dive"', f"    See the related [blueprint]({u['deep_dive']}).", ""]
+    return "\n".join(md).rstrip() + "\n"
+
+
+def render_coco_index(coco, pmap):
+    cats = coco["categories"]
+    ucs = coco["use_cases"]
+    surfaces = ["Snowsight", "CLI", "Desktop", "Cloud agents", "Automations", "Agent SDK"]
+    md = ["# CoCo use-case catalog", "",
+          f"**{len(ucs)} use cases across {len(cats)} categories** for **Snowflake CoCo** (formerly Cortex Code), "
+          "the agentic development assistant for data teams. Read the [CoCo overview](overview.md) for surfaces, "
+          "skills, plugins, automations and the Agent SDK.", "",
+          "## Categories", "", "| Category | Use cases | What it covers |", "|---|---|---|"]
+    for c in cats:
+        n = sum(1 for u in ucs if u["category"] == c["slug"])
+        md.append(f"| :material-{c['icon']}: [{c['name']}]({c['slug']}.md) | {n} | {c['intro']} |")
+    md += ["", "## Surface matrix", "",
+           "Which CoCo surface each use case is typically run from.", "",
+           "| Use case | " + " | ".join(surfaces) + " |", "|---|" + "---|" * len(surfaces)]
+    for c in cats:
+        for u in [x for x in ucs if x["category"] == c["slug"]]:
+            md.append(f"| [{u['title']}]({c['slug']}.md#{u['id']}) | " +
+                      " | ".join("✅" if s in u["surfaces"] else "" for s in surfaces) + " |")
+    personas = defaultdict(list)
+    for u in ucs:
+        for p in u["personas"]:
+            personas[p].append(u)
+    md += ["", "## By persona", ""]
+    for p in sorted(personas):
+        items = " · ".join(f"[{u['title']}]({u['category']}.md#{u['id']})" for u in personas[p])
+        md += [f"**{p}**: {items}", ""]
     return "\n".join(md)
 
 
-def render_quickstarts(inds: list, qs: dict) -> str:
-    used = defaultdict(list)
-    for ind in inds:
-        for uc in ind["use_cases"]:
-            for k in uc.get("quickstarts", []):
-                used[k].append(f"[{ind['name'].split(' (')[0]}: {uc['title']}](../industries/{ind['slug']}.md#{uc['id']})")
+# --------------------------------------------------------------------------- products
+def render_product(p, recs, pmap):
+    md = [f"# {p['name']}", "", p["summary"], "",
+          f"[:octicons-book-24: Learn more]({rel('products', p['learn'])}) · "
+          f"[:material-filter: Open in explorer](../explorer.md#product={p['slug']})", ""]
+    mine = [r for r in recs if p["slug"] in r["products"]]
+    md += [f"**{len(mine)} use cases** use {p['name']}.", ""]
+    for kind in KIND_ORDER:
+        group = [r for r in mine if r["kind"] == kind]
+        if not group:
+            continue
+        md += [f"## {kind} use cases ({len(group)})", "", "| Use case | Domain | Also uses |", "|---|---|---|"]
+        for r in sorted(group, key=lambda r: (r["domain"], r["title"])):
+            others = [s for s in r["products"] if s != p["slug"]][:5]
+            also = ", ".join(pmap[s]["name"] for s in others)
+            md.append(f"| [{r['title']}](../{r['md']}) | {r['domain']} | {also} |")
+        md.append("")
+    return "\n".join(md)
+
+
+def render_product_index(products, recs):
+    md = ["# Products", "",
+          "Browse the library **by Snowflake product**. Each product page lists every industry, business-function, "
+          "CoCo and blueprint use case that uses it. For combined filters, use the [Use-case explorer](../explorer.md).", ""]
+    for g, gname in GROUPS.items():
+        md += [f"## {gname}", "", "| Product | Use cases | Summary |", "|---|---|---|"]
+        for p in [x for x in products if x["group"] == g]:
+            n = sum(1 for r in recs if p["slug"] in r["products"])
+            md.append(f"| [{p['name']}]({p['slug']}.md) | {n} | {p['summary']} |")
+        md.append("")
+    # co-usage matrix for the core AI products
+    core = [p for p in products if p["group"] in ("agents", "ai")]
+    md += ["## Product co-usage (agents & AI)", "", "How often two products appear in the same use case.", "",
+           "| | " + " | ".join(p["name"] for p in core) + " |", "|---|" + "---|" * len(core)]
+    for a in core:
+        row = []
+        for b in core:
+            n = sum(1 for r in recs if a["slug"] in r["products"] and b["slug"] in r["products"])
+            row.append(str(n) if n else "")
+        md.append(f"| **{a['name']}** | " + " | ".join(row) + " |")
+    return "\n".join(md) + "\n"
+
+
+# --------------------------------------------------------------------------- explorer
+def render_explorer(recs, products):
+    data = {
+        "products": [{"slug": p["slug"], "name": p["name"], "group": p["group"]} for p in products],
+        "groups": GROUPS,
+        "patterns": PATTERNS,
+        "autonomy": AUTONOMY,
+        "records": [{k: r[k] for k in ("title", "kind", "domain", "summary", "products", "patterns",
+                                       "autonomy", "url", "extra")} for r in recs],
+    }
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")  # JSON in <script> is not HTML-decoded
+    return f"""---
+hide:
+  - toc
+---
+
+# Use-case explorer
+
+Filter **{len(recs)} use cases** (industries, business functions, CoCo and advanced blueprints) by **product**,
+type, domain, pattern and autonomy. Filters are saved in the URL, so you can share a filtered view.
+Prefer static pages? Browse [by product](products/index.md).
+
+<div id="uc-explorer" class="uc-explorer">
+  <noscript>The explorer needs JavaScript. Browse the <a href="products/">product pages</a> instead.</noscript>
+</div>
+
+<script type="application/json" id="uc-data">{payload}</script>
+"""
+
+
+# --------------------------------------------------------------------------- quickstarts
+def render_quickstarts(recs_by_qs, qs):
     cats = {
         "getting-started": "Getting started",
         "agents": "Agents, MCP & orchestration",
+        "coco": "Snowflake CoCo",
         "text2sql": "Conversational analytics (Cortex Analyst)",
         "rag": "RAG & search (Cortex Search)",
         "docintel": "Document & text intelligence (AI Functions)",
@@ -170,51 +356,122 @@ def render_quickstarts(inds: list, qs: dict) -> str:
         "governance": "Governance, guardrails & cost",
         "industry": "Industry solutions",
     }
-    md = [
-        "# Quickstarts index",
-        "",
-        "Official Snowflake developer guides (quickstarts) and Snowflake-Labs code repos referenced by the",
-        "reference architectures, grouped by technique, with the use cases that use them.",
-        "",
-        '!!! note "Freshness"',
-        "    Collected December 2026. Snowflake renamed *Snowflake Intelligence* to *Snowflake CoWork* and",
-        "    *Cortex Code* to *CoCo* in 2026, so older guides may use the previous names. The legacy Document AI",
-        "    `!PREDICT` flow was reported decommissioned in March 2026 in favour of `AI_EXTRACT`. Browse the",
-        "    [Developer Guides hub](https://www.snowflake.com/en/developers/guides/) for the latest list.",
-        "",
-    ]
+    md = ["# Quickstarts index", "",
+          "Official Snowflake developer guides (quickstarts), docs and Snowflake-Labs code repos referenced by the",
+          "library, grouped by technique, with the use cases that use them.", "",
+          '!!! note "Freshness"',
+          "    Collected December 2026. Snowflake renamed *Snowflake Intelligence* to *Snowflake CoWork* and",
+          "    *Cortex Code* to *CoCo* in 2026, so older guides may use the previous names. The legacy Document AI",
+          "    `!PREDICT` flow was reported decommissioned in March 2026 in favour of `AI_EXTRACT`. Browse the",
+          "    [Developer Guides hub](https://www.snowflake.com/en/developers/guides/) for the latest list.", ""]
     for cat, title in cats.items():
         items = [(k, v) for k, v in qs.items() if v.get("category") == cat]
         if not items:
             continue
         md += [f"## {title}", "", "| Quickstart | Used by |", "|---|---|"]
         for k, v in items:
-            users = "<br>".join(used.get(k, [])) or "—"
-            md.append(f"| [{v['title']}]({v['url']}) | {users} |")
+            users = recs_by_qs.get(k, [])
+            shown = "<br>".join(f"[{r['title']}](../{r['md']})" for r in users[:8])
+            if len(users) > 8:
+                shown += f"<br>… and {len(users) - 8} more"
+            md.append(f"| [{v['title']}]({v['url']}) | {shown or '—'} |")
         md.append("")
     return "\n".join(md)
 
 
+# --------------------------------------------------------------------------- main
 def main() -> int:
-    inds = yaml.safe_load((DATA / "industries.yml").read_text())
-    qs = yaml.safe_load((DATA / "quickstarts.yml").read_text())
-    missing: list[str] = []
-    out_dir = DOCS / "industries"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for ind in inds:
-        for uc in ind["use_cases"]:
-            for p in uc["patterns"]:
-                if p not in PATTERNS:
-                    print(f"unknown pattern {p} in {uc['id']}", file=sys.stderr)
-                    return 1
-        (out_dir / f"{ind['slug']}.md").write_text(render_industry(ind, qs, missing))
-    (out_dir / "index.md").write_text(render_industry_index(inds, qs))
-    (DOCS / "reference-architectures" / "quickstarts.md").write_text(render_quickstarts(inds, qs))
-    if missing:
-        print("unknown quickstart keys: " + ", ".join(sorted(set(missing))), file=sys.stderr)
+    products = load("products.yml")
+    pmap = {p["slug"]: p for p in products}
+    qs = load("quickstarts.yml")
+    industries = load("industries.yml")
+    functions = load("functions.yml")
+    coco = load("coco.yml")
+    blueprints = load("blueprints.yml")
+
+    recs = []
+    recs_by_qs = defaultdict(list)
+
+    def add_rec(r, qkeys):
+        r["url"] = md_to_url(r["md"], 1)
+        recs.append(r)
+        for k in qkeys or []:
+            recs_by_qs[k].append(r)
+
+    for kind, doms, folder in (("Industry", industries, "industries"), ("Function", functions, "functions")):
+        for d in doms:
+            for uc in d["use_cases"]:
+                for p in uc["patterns"]:
+                    if p not in PATTERNS:
+                        problems.append(f"unknown pattern {p} in {uc['id']}")
+                text = " ".join(" ".join(map(str, uc.get(k, []))) for k, _, _ in LANES)
+                uc["_products"] = detect_products(text, uc.get("products"), products)
+                add_rec({"title": uc["title"], "kind": kind, "domain": d["name"], "summary": uc["value"],
+                         "products": uc["_products"], "patterns": uc["patterns"], "autonomy": uc["autonomy"],
+                         "md": f"{folder}/{d['slug']}.md#{uc['id']}", "extra": ""}, uc.get("quickstarts"))
+
+    catmap = {c["slug"]: c for c in coco["categories"]}
+    for u in coco["use_cases"]:
+        if u["category"] not in catmap:
+            problems.append(f"unknown CoCo category {u['category']}")
+            continue
+        text = " ".join([u["title"], u["prompt"], " ".join(u["steps"])])
+        u["_products"] = detect_products(text, ["coco"] + list(u.get("products", [])), products)
+        add_rec({"title": u["title"], "kind": "CoCo", "domain": "CoCo · " + catmap[u["category"]]["name"],
+                 "summary": u["outcome"], "products": u["_products"], "patterns": [], "autonomy": "",
+                 "md": f"coco/{u['category']}.md#{u['id']}",
+                 "extra": "Personas: " + ", ".join(u["personas"]) + " · Surfaces: " + ", ".join(u["surfaces"])},
+                u.get("quickstarts"))
+
+    for b in blueprints:
+        prods = detect_products("", b["products"], products)
+        add_rec({"title": b["title"], "kind": "Blueprint", "domain": b["domain"], "summary": b["summary"],
+                 "products": prods, "patterns": b.get("patterns", []), "autonomy": b.get("autonomy", ""),
+                 "md": b["md"], "extra": ""}, b.get("quickstarts"))
+
+    # write pages
+    for folder, doms, title, blurb in (
+        ("industries", industries, "Industry reference architectures", "industries"),
+        ("functions", functions, "Business-function reference architectures", "business functions"),
+    ):
+        out = DOCS / folder
+        out.mkdir(parents=True, exist_ok=True)
+        for d in doms:
+            (out / f"{d['slug']}.md").write_text(render_domain(d, folder, folder, qs, pmap))
+        (out / "index.md").write_text(render_domain_index(doms, title, blurb, folder, pmap))
+
+    out = DOCS / "coco"
+    out.mkdir(parents=True, exist_ok=True)
+    for c in coco["categories"]:
+        ucs = [u for u in coco["use_cases"] if u["category"] == c["slug"]]
+        (out / f"{c['slug']}.md").write_text(render_coco_category(c, ucs, qs, pmap))
+    (out / "index.md").write_text(render_coco_index(coco, pmap))
+
+    out = DOCS / "products"
+    out.mkdir(parents=True, exist_ok=True)
+    for p in products:
+        (out / f"{p['slug']}.md").write_text(render_product(p, recs, pmap))
+    (out / "index.md").write_text(render_product_index(products, recs))
+
+    (DOCS / "explorer.md").write_text(render_explorer(recs, products))
+    (DOCS / "reference-architectures" / "quickstarts.md").write_text(render_quickstarts(recs_by_qs, qs))
+
+    # sanity: ids unique per page
+    seen = set()
+    for r in recs:
+        if r["md"] in seen:
+            problems.append(f"duplicate anchor {r['md']}")
+        seen.add(r["md"])
+    unused = [p["slug"] for p in products if not any(p["slug"] in r["products"] for r in recs)]
+    if unused:
+        print("note: products with no use cases: " + ", ".join(unused))
+    if problems:
+        print("\n".join(sorted(set(problems))), file=sys.stderr)
         return 1
-    print(f"generated {len(inds)} industry pages, "
-          f"{sum(len(i['use_cases']) for i in inds)} use cases")
+    kinds = defaultdict(int)
+    for r in recs:
+        kinds[r["kind"]] += 1
+    print("generated " + ", ".join(f"{v} {k}" for k, v in kinds.items()) + f" = {len(recs)} use cases")
     return 0
 
 

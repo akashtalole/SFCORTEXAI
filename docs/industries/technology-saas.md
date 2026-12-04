@@ -3,19 +3,20 @@
 Software companies build Cortex AI into products and go-to-market operations: embedded analytics, support deflection and sales intelligence.
 
 !!! info "How to read these architectures"
-    Each use case follows the standard [swim-lane framework](../reference-architectures/framework.md):
+    Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
     across all lanes. Quickstarts are the closest official Snowflake guides for building a starter
-    version. They show the *technique* and may not match the industry scenario exactly.
+    version. They show the *technique* and may not match the scenario exactly. Filter across all
+    use cases by product in the [Use-case explorer](../explorer.md).
 
 ## Use-case catalog
 
-| Use case | Patterns | Autonomy | Starter quickstart |
+| Use case | Patterns | Autonomy | Key products |
 |---|---|---|---|
-| [Embedded "ask your data" for SaaS tenants](#embedded-analytics) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [Getting Started with Cortex Agents API and React](https://www.snowflake.com/en/developers/guides/getting-started-with-snowflake-agents-api-and-react/) |
-| [Support ticket deflection & agent assist](#support-deflection) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/) |
-| [Sales call & pipeline intelligence](#sales-intelligence) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [Building an AI Assistant for Sales Calls in Snowflake Notebooks](https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/) |
-| [AI control tower (FinOps & security for agents)](#ai-control-tower) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L2 · Act with approval | [Cortex AI Cost Dashboard](https://www.snowflake.com/en/developers/guides/ai-cost-dashboard/) |
+| [Embedded "ask your data" for SaaS tenants](#embedded-analytics) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Support ticket deflection & agent assist](#support-deflection) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Sales call & pipeline intelligence](#sales-intelligence) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [AI control tower (FinOps & security for agents)](#ai-control-tower) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Embedded "ask your data" for SaaS tenants { #embedded-analytics }
 
@@ -47,6 +48,7 @@ flowchart LR
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Agents REST API`](../products/agents-rest-api.md) [`Horizon Governance`](../products/horizon.md) |
 | Cortex AI & ML | Semantic view - product analytics · Cortex Agent per plan tier |
 | KPIs | Feature adoption · Gross margin per AI request |
 
@@ -86,8 +88,9 @@ flowchart LR
 
 | Aspect | Detail |
 |---|---|
-| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence at scale](../reference-architectures/patterns/docintel.md) |
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) |
 | Cortex AI & ML | Cortex Search · AI_CLASSIFY - routing · AI_SUMMARIZE · Cortex Agent |
 | KPIs | Deflection rate · Time to resolution |
 
@@ -126,6 +129,7 @@ flowchart LR
 |---|---|
 | Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
 | Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Managed MCP Servers`](../products/managed-mcp.md) |
 | Cortex AI & ML | AI_TRANSCRIBE · AI_EXTRACT - deal fields · Semantic view - pipeline · Cortex Agent |
 | KPIs | Forecast accuracy · CRM data completeness |
 
@@ -144,7 +148,7 @@ flowchart LR
 flowchart LR
   SRC["<b>① Sources</b><br/>• AI Gateway usage<br/>• Agent usage<br/>• Observability events<br/>• MCP gateway audit"]
   ING["<b>② Ingest</b><br/>• ACCOUNT_USAGE views"]
-  STO["<b>③ Store & transform</b><br/>• Dynamic Tables - ai_ops"]
+  STO["<b>③ Store & transform</b><br/>• Dynamic Tables - ai-ops"]
   AI["<b>④ Cortex AI & ML</b><br/>• Semantic view - AI ops<br/>• Cortex Agents - FinOps / Security / Quality"]
   SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Admin app"]
   CON["<b>⑥ Consume</b><br/>• Platform owners<br/>• CISO<br/>• FinOps"]
@@ -164,6 +168,7 @@ flowchart LR
 |---|---|
 | Patterns | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
 | Autonomy | L2 · Act with approval |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Cortex AI Gateway`](../products/ai-gateway.md) [`MCP Gateway`](../products/mcp-gateway.md) [`AI Observability & Evals`](../products/ai-observability.md) |
 | Cortex AI & ML | Semantic view - AI ops · Cortex Agents - FinOps / Security / Quality |
 | KPIs | AI spend per outcome · Unmanaged agents · Policy violations |
 

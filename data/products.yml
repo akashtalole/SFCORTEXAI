@@ -1,0 +1,148 @@
+# Product taxonomy used for product-wise filters.
+# keywords: case-insensitive substrings matched against a use case's lanes (sources/ingest/store/ai/serve)
+# and CoCo fields. A use case can also list products explicitly with `products: [slug, ...]`.
+# group: agents | ai | data | serve | govern
+- slug: cortex-agents
+  name: Cortex Agents
+  group: agents
+  keywords: ["cortex agent", "code sandbox", "background agent", "agent run"]
+  summary: Managed agent runtime. An orchestrator LLM plans and calls tools under the caller's RBAC.
+  learn: agents/cortex-agents.md
+- slug: cowork
+  name: Snowflake CoWork
+  group: agents
+  keywords: ["cowork"]
+  summary: Business-user agent surface (formerly Snowflake Intelligence) with orchestration, Deep Research, memory, skills and automations.
+  learn: platform/cowork-coco.md
+- slug: coco
+  name: Snowflake CoCo
+  group: agents
+  keywords: ["coco"]
+  summary: Agentic development assistant (formerly Cortex Code) for Snowsight, CLI and Desktop, with cloud agents, automations, plugins and the Agent SDK.
+  learn: coco/overview.md
+- slug: cortex-analyst
+  name: Cortex Analyst
+  group: ai
+  keywords: ["cortex analyst", "semantic view"]
+  summary: Natural language → SQL over semantic views.
+  learn: reference-architectures/patterns/text2sql.md
+- slug: semantic-views
+  name: Semantic Views
+  group: ai
+  keywords: ["semantic view"]
+  summary: Governed business semantics (dimensions, metrics, synonyms, verified queries) for text-to-SQL.
+  learn: reference-architectures/patterns/text2sql.md
+- slug: cortex-search
+  name: Cortex Search
+  group: ai
+  keywords: ["cortex search"]
+  summary: Managed hybrid vector and keyword retrieval for RAG.
+  learn: reference-architectures/patterns/rag.md
+- slug: ai-functions
+  name: AI Functions
+  group: ai
+  keywords: ["ai_", "ai functions"]
+  summary: SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...) for batch pipelines.
+  learn: reference-architectures/patterns/docintel.md
+- slug: snowflake-ml
+  name: Snowflake ML
+  group: ai
+  keywords: ["snowflake ml", "forecast", "anomaly_detection", "model registry", "feature store", "ml model", "churn model"]
+  summary: Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMALY_DETECTION).
+  learn: reference-architectures/patterns/predictive.md
+- slug: openflow
+  name: Openflow
+  group: data
+  keywords: ["openflow"]
+  summary: Managed ingestion with connectors, CDC and push Endpoints.
+  learn: reference-architectures/framework.md
+- slug: snowpipe-streaming
+  name: Snowpipe Streaming
+  group: data
+  keywords: ["snowpipe streaming"]
+  summary: Low-latency row ingestion for events and IoT.
+  learn: reference-architectures/patterns/streaming.md
+- slug: dynamic-tables
+  name: Dynamic Tables
+  group: data
+  keywords: ["dynamic table"]
+  summary: Declarative, incrementally refreshed pipelines.
+  learn: reference-architectures/framework.md
+- slug: dbt-projects
+  name: dbt Projects on Snowflake
+  group: data
+  keywords: ["dbt"]
+  summary: dbt projects as native Snowflake objects.
+  learn: coco/data-engineering.md
+- slug: iceberg
+  name: Iceberg Tables
+  group: data
+  keywords: ["iceberg"]
+  summary: Open table format with Snowflake or external catalogs.
+  learn: reference-architectures/framework.md
+- slug: marketplace-sharing
+  name: Marketplace, Sharing & Clean Rooms
+  group: data
+  keywords: ["marketplace", "data sharing", "clean room"]
+  summary: Third-party data, secure sharing and privacy-safe collaboration.
+  learn: use-cases/marketplace-agents.md
+- slug: streamlit
+  name: Streamlit in Snowflake
+  group: serve
+  keywords: ["streamlit"]
+  summary: Python apps running inside Snowflake.
+  learn: reference-architectures/framework.md
+- slug: managed-mcp
+  name: Managed MCP Servers
+  group: serve
+  keywords: ["via mcp", "mcp server"]
+  summary: Exposes Search, Analyst, Agents, SQL and UDFs to MCP clients.
+  learn: orchestration/mcp.md
+- slug: agents-rest-api
+  name: Agents REST API
+  group: serve
+  keywords: ["rest api"]
+  summary: Run agents from your own apps with streaming, threads and background runs.
+  learn: agents/rest-api.md
+- slug: native-apps
+  name: Native Apps
+  group: serve
+  keywords: ["native app"]
+  summary: Package data, agents and MCP servers for the Marketplace.
+  learn: use-cases/marketplace-agents.md
+- slug: spcs
+  name: Snowpark Container Services
+  group: serve
+  keywords: ["spcs"]
+  summary: Run containers (model serving, custom services) inside Snowflake.
+  learn: orchestration/interop.md
+- slug: ai-gateway
+  name: Cortex AI Gateway
+  group: govern
+  keywords: ["ai gateway", "gateway usage"]
+  summary: Governed inference endpoint with RBAC, dynamic routing, cost and traces, for Snowflake and third-party agents.
+  learn: gateway/cortex-ai-gateway.md
+- slug: mcp-gateway
+  name: MCP Gateway
+  group: govern
+  keywords: ["mcp gateway"]
+  summary: Identity and policy for agents' outbound tool calls (Natoma-based).
+  learn: gateway/mcp-gateway.md
+- slug: guardrails
+  name: Cortex AI Guardrails
+  group: govern
+  keywords: ["guardrail"]
+  summary: Prompt, jailbreak and indirect injection protection.
+  learn: governance/security.md
+- slug: ai-observability
+  name: AI Observability & Evals
+  group: govern
+  keywords: ["observability", "evaluation", "eval set"]
+  summary: Traces, monitoring and LLM-judge evaluations.
+  learn: governance/observability.md
+- slug: horizon
+  name: Horizon Governance
+  group: govern
+  keywords: ["row access", "masking", "horizon", "classify pii", "pii", "lineage", "rbac"]
+  summary: RBAC, masking, row access, tags, lineage and classification.
+  learn: governance/security.md

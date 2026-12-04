@@ -18,9 +18,41 @@
 
     ---
 
-    11 industries and 40 use cases, each with a lane diagram, Cortex services, autonomy level, KPIs and quickstarts.
+    16 industries and 59 use cases, each with a lane diagram, Cortex services, autonomy level, KPIs and quickstarts.
 
     [:octicons-arrow-right-24: Browse catalog](industries/index.md)
+
+-   :material-filter-variant: **Use-case explorer**
+
+    ---
+
+    Filter all 145 use cases by **Snowflake product**, type, domain, pattern and autonomy.
+
+    [:octicons-arrow-right-24: Open explorer](explorer.md)
+
+-   :material-package-variant-closed: **Products**
+
+    ---
+
+    24 product pages (Cortex Agents, Analyst, Search, CoCo, AI Gateway, Openflow…) listing every use case that uses each one.
+
+    [:octicons-arrow-right-24: Browse by product](products/index.md)
+
+-   :material-code-braces-box: **CoCo use cases**
+
+    ---
+
+    51 Snowflake CoCo use cases across 12 categories, with example prompts, skills, surfaces and controls.
+
+    [:octicons-arrow-right-24: CoCo catalog](coco/index.md)
+
+-   :material-briefcase-outline: **Business functions**
+
+    ---
+
+    25 cross-industry use cases for finance, HR, sales, service, legal, IT, operations and the data platform.
+
+    [:octicons-arrow-right-24: Browse functions](functions/index.md)
 
 -   :material-rocket-launch: **Advanced use cases**
 
