@@ -1,4 +1,4 @@
-# Reference architectures
+# Deployment blueprints
 
 Four blueprints that combine the components covered on this site.
 

@@ -1,0 +1,662 @@
+# Industry reference-architecture catalog.
+# Each use case is rendered into a swim-lane diagram:
+#   sources -> ingest -> store (store & transform) -> ai (Cortex AI & ML) -> serve -> consume
+# patterns: rag | text2sql | docintel | agentic | multimodal | predictive | streaming
+# quickstarts: keys from data/quickstarts.yml
+# autonomy: L0 inform | L1 recommend | L2 act with approval | L3 act within limits
+
+- slug: financial-services
+  name: Financial Services (Banking & Capital Markets)
+  icon: bank
+  intro: >
+    Banks, asset managers and capital-markets firms combine highly regulated structured data (ledgers,
+    transactions, positions) with huge volumes of unstructured content (research, filings, call
+    transcripts, KYC files). Cortex AI lets them apply LLMs to both without moving data out of the
+    governed perimeter.
+  use_cases:
+    - id: aml-alert-triage
+      title: AML / fraud alert investigation co-pilot
+      problem: Thousands of transaction-monitoring alerts per day, over 90% false positives, and 45–90 minutes of manual evidence gathering per alert.
+      value: An agent assembles evidence packs and drafts dispositions and SAR narratives. Investigators decide.
+      patterns: [agentic, text2sql, rag]
+      autonomy: L1
+      sources: [Core banking transactions, TM alert system, KYC / CDD files, Adverse media feed]
+      ingest: [Openflow CDC, Snowpipe Streaming, Marketplace data]
+      store: [Dynamic Tables - alert features, Iceberg txn history, Stage - KYC PDFs]
+      ai: [AI_PARSE_DOCUMENT + AI_EXTRACT on KYC, Cortex Search - KYC and prior cases, Semantic view - transactions, Cortex Agent - investigation lead, Code sandbox - graph features]
+      serve: [Investigator Streamlit app, CoWork, Case mgmt via MCP gateway]
+      consume: [AML investigators, QA / model risk]
+      quickstarts: [agents, fsi_aisql, best_practices]
+      kpis: [Minutes per alert, True-positive recall vs baseline, SAR QA defects]
+      deep_dive: ../use-cases/kyc-aml.md
+    - id: research-intelligence
+      title: Research, filings & earnings-call intelligence
+      problem: Analysts read hundreds of filings, broker notes and call transcripts each quarter.
+      value: Ask cross-document questions with citations, track sentiment and guidance changes, and join them to market data.
+      patterns: [rag, multimodal, text2sql]
+      autonomy: L0
+      sources: [SEC / regulatory filings, Broker research PDFs, Earnings call audio, Market data]
+      ingest: [Marketplace data, Openflow - SharePoint and S3, Snowpipe]
+      store: [Stage - documents and audio, Chunk tables, Price and fundamentals tables]
+      ai: [AI_TRANSCRIBE - calls, AI_PARSE_DOCUMENT, AI_SENTIMENT / AI_CLASSIFY, Cortex Search, Semantic view - fundamentals, Cortex Agent]
+      serve: [CoWork, Streamlit research app, MCP to analyst IDE]
+      consume: [Research analysts, Portfolio managers]
+      quickstarts: [fsi_aisql, sales_calls, coco_rag]
+      kpis: [Hours saved per earnings season, Coverage breadth, Citation accuracy]
+    - id: wealth-advisor
+      title: Wealth advisor co-pilot
+      problem: Advisors prepare for client meetings by stitching together portfolios, CRM notes, market views and product shelves.
+      value: A meeting brief agent with portfolio drift, life events, house views and suitable products, all governed by client entitlements.
+      patterns: [agentic, text2sql, rag]
+      autonomy: L1
+      sources: [Portfolio and holdings, CRM notes, House research, Product shelf]
+      ingest: [Openflow - Salesforce, Snowpipe, Secure data sharing]
+      store: [Client 360 tables, Row access policy by advisor book, Stage - research]
+      ai: [Semantic view - client portfolio, Cortex Search - research and notes, Cortex Agent - advisor brief, AI_COMPLETE - email draft]
+      serve: [CRM embedded panel via REST API, CoWork, Teams via MCP]
+      consume: [Financial advisors, Supervision / compliance]
+      quickstarts: [agents_react, agents, mcp]
+      kpis: [Meeting prep time, Advisor NPS, Suitability exceptions]
+    - id: liquidity-regulatory
+      title: Liquidity, risk & regulatory reporting assistant
+      problem: Treasury and risk teams answer ad-hoc regulator and ALCO questions over complex metric definitions, such as LCR and NSFR.
+      value: Governed text-to-SQL over certified risk metrics, with explanations that cite the policy definition.
+      patterns: [text2sql, rag, predictive]
+      autonomy: L0
+      sources: [Treasury systems, GL, Regulatory rulebooks]
+      ingest: [Openflow CDC, Snowpipe]
+      store: [Certified risk marts, Stage - rulebooks]
+      ai: [Semantic view - risk metrics with verified queries, Cortex Search - rulebooks and policies, Snowflake ML forecasting - LCR, Cortex Agent]
+      serve: [CoWork, Streamlit dashboards]
+      consume: [Treasury, Risk, Regulatory reporting]
+      quickstarts: [analyst, ml_forecast, ops_semantic]
+      kpis: [Time to answer regulator queries, Metric consistency, Forecast error]
+    - id: credit-memo
+      title: Commercial credit memo generation
+      problem: Credit analysts spend days writing memos from financial statements, covenants and industry data.
+      value: Extract financials from statements, compute ratios, and draft a memo with cited sources for the analyst to edit.
+      patterns: [docintel, agentic]
+      autonomy: L1
+      sources: [Borrower financial statements, Loan system, Industry data]
+      ingest: [Stage uploads, Openflow, Marketplace data]
+      store: [Stage - statements, Extracted financials table]
+      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT - spreads, Code sandbox - ratios, Cortex Agent - memo drafter]
+      serve: [Streamlit memo workbench]
+      consume: [Credit analysts, Credit committee]
+      quickstarts: [agentic_app, fsi_aisql]
+      kpis: [Memo cycle time, Spreading accuracy, Rework rate]
+
+- slug: insurance
+  name: Insurance
+  icon: shield
+  intro: >
+    Insurers run on documents: FNOL forms, adjuster notes, medical bills, submissions, policies.
+    Combining document intelligence with governed agents shortens claims and underwriting cycles while
+    keeping humans in charge of decisions.
+  use_cases:
+    - id: claims-agent
+      title: Claims intake & adjudication agent
+      problem: Adjusters read notes, photos and policy wording to decide coverage and reserves.
+      value: An agent summarizes the claim, checks coverage against policy wording, flags fraud indicators and recommends next steps.
+      patterns: [agentic, docintel, rag, text2sql]
+      autonomy: L1
+      sources: [Claims system, Adjuster notes, Policy documents, Photos and invoices]
+      ingest: [Openflow CDC, Stage uploads]
+      store: [Claims tables, Stage - documents and images]
+      ai: [AI_EXTRACT - invoices, AI_COMPLETE multimodal - damage photos, Cortex Search - notes and guidelines, Semantic view - claims, Cortex Agent - claims]
+      serve: [CoWork, Adjuster Streamlit app]
+      consume: [Claims adjusters, SIU]
+      quickstarts: [insurance_claims, insurance_claims_repo, agents]
+      kpis: [Claim cycle time, Leakage, Adjuster capacity]
+    - id: underwriting-triage
+      title: Commercial underwriting submission triage
+      problem: Broker submissions arrive as emails, SOVs and loss runs in inconsistent formats.
+      value: Extract and normalize submission data, score appetite fit, and route to the right underwriter with a summary.
+      patterns: [docintel, predictive, agentic]
+      autonomy: L2
+      sources: [Broker email, SOV spreadsheets, Loss runs PDFs, Third-party risk data]
+      ingest: [Openflow - email and SharePoint, Marketplace data]
+      store: [Stage - submissions, Normalized submission tables]
+      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT, AI_CLASSIFY - line of business, Snowflake ML - appetite score, Cortex Agent - triage summary]
+      serve: [Underwriter workbench, Workflow via MCP]
+      consume: [Underwriters, Portfolio managers]
+      quickstarts: [agentic_app, ml_forecast]
+      kpis: [Quote turnaround, Hit ratio, Submission data completeness]
+    - id: policy-servicing
+      title: Policyholder service assistant
+      problem: Contact-center agents search many systems to answer coverage and billing questions.
+      value: Real-time answers grounded in the policy, billing and claim status, with call summaries.
+      patterns: [rag, text2sql, multimodal]
+      autonomy: L0
+      sources: [Policy admin, Billing, Call recordings, Knowledge base]
+      ingest: [Openflow CDC, Stage - audio]
+      store: [Customer 360, Stage - KB and audio]
+      ai: [Cortex Search - KB and policy wording, Semantic view - policy and billing, AI_TRANSCRIBE + AI_SUMMARIZE, Cortex Agent]
+      serve: [Contact-center desktop via REST API]
+      consume: [Service reps, QA team]
+      quickstarts: [health_payer, coco_rag]
+      kpis: [Average handle time, First-contact resolution, QA coverage]
+
+- slug: healthcare-life-sciences
+  name: Healthcare & Life Sciences
+  icon: hospital
+  intro: >
+    Payers, providers and pharma face strict privacy rules (HIPAA, GxP) and vast unstructured clinical
+    text. Patterns here emphasize PHI masking, region-pinned models and human-in-the-loop decisions.
+  use_cases:
+    - id: payer-contact-center
+      title: Payer contact-center agent
+      problem: Member calls about benefits, claims and prior auth need many lookups.
+      value: An agent answers with member-specific benefits and claim status, classifies intent and summarizes calls.
+      patterns: [agentic, text2sql, rag, multimodal]
+      autonomy: L0
+      sources: [Member eligibility, Claims, Benefit documents, Call audio]
+      ingest: [Openflow CDC, Stage - audio and PDFs]
+      store: [Member 360 with masking, Stage - documents]
+      ai: [AI_TRANSCRIBE, Snowflake ML classification - call intent, Cortex Search - benefit docs, Semantic view - claims, Cortex Agent]
+      serve: [Agent desktop via REST API, CoWork]
+      consume: [Member services, Operations leaders]
+      quickstarts: [health_payer, agents]
+      kpis: [Average handle time, Call deflection, Member satisfaction]
+    - id: prior-auth
+      title: Prior-authorization review automation
+      problem: Clinical reviewers manually compare requests and medical records to coverage criteria.
+      value: Extract clinical facts, match them to policy criteria with citations, and fast-track clear approvals. Humans make all denials.
+      patterns: [docintel, rag, agentic]
+      autonomy: L2
+      sources: [PA requests, Medical records, Medical policies]
+      ingest: [Openflow, Stage uploads]
+      store: [Stage - clinical docs, Extracted facts table]
+      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT - ICD-10 and CPT codes, Cortex Search - medical policy, Cortex Agent - criteria matcher]
+      serve: [Clinical review queue app]
+      consume: [Nurse reviewers, Medical directors]
+      quickstarts: [agentic_app, coco_rag]
+      kpis: [Turnaround time, Auto-approval rate, Overturn rate]
+      deep_dive: ../use-cases/claims-documents.md
+    - id: clinical-trials
+      title: Clinical trial design & site-selection assistant
+      problem: Protocol design and site selection need evidence from past trials, real-world data and literature.
+      value: Search protocols and literature, query RWD cohorts in natural language, and rank sites on enrolment history.
+      patterns: [rag, text2sql, agentic]
+      autonomy: L0
+      sources: [Protocol documents, Real-world data, Site performance, Literature]
+      ingest: [Marketplace data, Openflow, Secure data sharing]
+      store: [OMOP / RWD tables, Stage - protocols]
+      ai: [Cortex Search - protocols and literature, Semantic view - cohort and sites, Cortex Agent - study design]
+      serve: [CoWork, Streamlit]
+      consume: [Clinical operations, Biostatistics]
+      quickstarts: [agents, coco_rag, guides_hub]
+      kpis: [Protocol amendments, Enrolment rate, Site activation time]
+    - id: pharmacovigilance
+      title: Pharmacovigilance adverse-event extraction
+      problem: Adverse events hide in case reports, call notes, social media and literature.
+      value: Detect and extract AE entities (drug, event, seriousness) in batch, and route to safety reviewers.
+      patterns: [docintel, streaming]
+      autonomy: L1
+      sources: [Case reports, Call-center notes, Literature feeds]
+      ingest: [Snowpipe Streaming, Openflow]
+      store: [Raw text tables, AE candidate table]
+      ai: [AI_FILTER - AE present, AI_EXTRACT - drug, event and seriousness, AI_CLASSIFY - seriousness, Cortex Search - MedDRA terms]
+      serve: [Safety review queue, Regulatory reporting]
+      consume: [Drug safety scientists]
+      quickstarts: [review_hex, zero]
+      kpis: [Time to case intake, Recall of serious AEs, Reviewer throughput]
+
+- slug: retail-cpg
+  name: Retail & Consumer Goods
+  icon: cart
+  intro: >
+    Retailers and CPG brands use Cortex AI to turn reviews, catalogs and transactions into decisions on
+    merchandising, marketing and supply, and increasingly to power agentic commerce.
+  use_cases:
+    - id: retail-intelligence-agent
+      title: Retail intelligence agent for business users
+      problem: Merchants and category managers wait on analysts for sales, promo and inventory questions.
+      value: CoWork agents over governed sales, promotion and inventory semantics, with charts and drill-downs.
+      patterns: [agentic, text2sql, rag]
+      autonomy: L0
+      sources: [POS, E-commerce, Promotions, Inventory]
+      ingest: [Openflow, Snowpipe Streaming]
+      store: [Sales and inventory marts, Dynamic Tables]
+      ai: [Semantic view - sales and promo, Cortex Search - promo briefs, Cortex Agent]
+      serve: [CoWork, Slack / Teams via MCP]
+      consume: [Merchants, Category managers, Store ops]
+      quickstarts: [retail_cowork, retail_hub, agents]
+      kpis: [Self-service rate, Time to insight, Promo ROI]
+    - id: voc-reviews
+      title: Voice-of-customer & review intelligence
+      problem: Millions of reviews, tickets and survey comments go unread.
+      value: Sentiment, themes and product-issue detection at SQL scale, aggregated by product and store.
+      patterns: [docintel]
+      autonomy: L0
+      sources: [Product reviews, Support tickets, NPS surveys]
+      ingest: [Openflow, Snowpipe]
+      store: [Feedback tables]
+      ai: [AI_SENTIMENT, AI_CLASSIFY - themes, AI_FILTER, AI_AGG - insights per product]
+      serve: [Dashboards, CoWork, Hex / Streamlit]
+      consume: [Product, CX, Merchandising]
+      quickstarts: [review_hex, zero]
+      kpis: [Return-rate reduction, Issue detection lead time, CSAT]
+    - id: realtime-reco
+      title: Real-time recommendations & agentic commerce
+      problem: Static recommendations miss session intent, and shoppers now arrive via AI assistants.
+      value: Batch propensity plus real-time ranking, exposed to shopping agents through MCP with governed catalogs.
+      patterns: [predictive, streaming, agentic]
+      autonomy: L3
+      sources: [Clickstream, Orders, Catalog]
+      ingest: [Snowpipe Streaming, Openflow]
+      store: [Feature Store, Online features]
+      ai: [Snowflake ML - propensity and ranking, Model Registry, Cortex Search - catalog, Cortex Agent - shopping assistant]
+      serve: [SPCS inference endpoint, MCP server for external agents]
+      consume: [Shoppers, External AI assistants]
+      quickstarts: [retail_reco, catalog_search, mcp]
+      kpis: [Conversion, Average order value, Latency p95]
+    - id: catalog-enrichment
+      title: Product catalog search & enrichment
+      problem: Inconsistent supplier product data hurts search and analytics.
+      value: Classify, deduplicate and enrich attributes, plus hybrid semantic search across text and images.
+      patterns: [rag, docintel, multimodal]
+      autonomy: L2
+      sources: [Supplier feeds, Product images, Existing catalog]
+      ingest: [Openflow, Stage - images]
+      store: [Product master, Stage - images]
+      ai: [AI_CLASSIFY - taxonomy, AI_EXTRACT - attributes, AI_COMPLETE multimodal - image tags, AI_EMBED, Cortex Search multi-index]
+      serve: [Site search API, Data steward app]
+      consume: [Merchandising ops, Shoppers]
+      quickstarts: [catalog_search, entity_res]
+      kpis: [Attribute completeness, Search conversion, Duplicate rate]
+    - id: demand-forecast
+      title: Demand forecasting with explainable narratives
+      problem: Planners don't trust black-box forecasts and spend hours explaining variances.
+      value: ML forecasts plus agent narratives explaining drivers and anomalies, with what-if questions.
+      patterns: [predictive, agentic, text2sql]
+      autonomy: L1
+      sources: [Sales history, Promotions, Weather and events data]
+      ingest: [Marketplace data, Openflow]
+      store: [Demand features]
+      ai: [Snowflake ML FORECAST, ANOMALY_DETECTION, Semantic view - forecast vs actual, Cortex Agent - planner assistant]
+      serve: [Planning app, CoWork]
+      consume: [Demand planners, Supply chain]
+      quickstarts: [ml_forecast, agents]
+      kpis: [Forecast accuracy (WAPE), Planner hours, Stockouts]
+
+- slug: manufacturing
+  name: Manufacturing & Industrial
+  icon: factory
+  intro: >
+    Manufacturers combine sensor time series with manuals, work orders and quality reports. Agents give
+    technicians and engineers one place to diagnose problems and act.
+  use_cases:
+    - id: predictive-maintenance
+      title: Predictive maintenance & technician co-pilot
+      problem: Unplanned downtime, plus technicians searching manuals and past work orders.
+      value: Failure-risk models plus an agent that cites OEM procedures and similar past repairs, and drafts work orders.
+      patterns: [predictive, rag, agentic, streaming]
+      autonomy: L2
+      sources: [IoT sensors / historians, CMMS work orders, OEM manuals]
+      ingest: [Snowpipe Streaming, Openflow - OPC UA and historians, Stage - manuals]
+      store: [Time-series tables, Dynamic Tables - features, Stage - manuals]
+      ai: [Snowflake ML - failure risk, Cortex Search - manuals and repair logs, Semantic view - assets and work orders, Cortex Agent - technician]
+      serve: [Mobile / Streamlit app, CMMS via MCP]
+      consume: [Maintenance technicians, Reliability engineers]
+      quickstarts: [pdm, pdm_repo, rag_equipment, manufacturing_hub]
+      kpis: [Unplanned downtime, MTTR, First-time fix rate]
+    - id: golden-batch
+      title: Golden batch & process optimization
+      problem: Yield and quality vary between batches, and root causes are hard to find.
+      value: Compare batches to golden profiles, explain deviations in plain language, and recommend setpoints.
+      patterns: [predictive, agentic, text2sql]
+      autonomy: L1
+      sources: [MES batch records, Process historians, Lab / QC results]
+      ingest: [Openflow, Snowpipe Streaming]
+      store: [Batch genealogy, Process features]
+      ai: [Snowflake ML - quality prediction, Semantic view - batch KPIs, Code sandbox - statistical comparison, Cortex Agent]
+      serve: [Process engineering app, CoWork]
+      consume: [Process engineers, Plant managers]
+      quickstarts: [manufacturing_hub, ml_forecast]
+      kpis: [Yield, Right-first-time, Batch variability]
+    - id: warranty-quality
+      title: Warranty & field-quality text mining
+      problem: Early defect signals are buried in warranty claims and dealer notes.
+      value: Classify failure modes, cluster emerging issues, and link them to suppliers and production lots.
+      patterns: [docintel, text2sql]
+      autonomy: L0
+      sources: [Warranty claims, Dealer technician notes, Production lots]
+      ingest: [Openflow, Secure data sharing - suppliers]
+      store: [Claims tables, Lot genealogy]
+      ai: [AI_CLASSIFY - failure mode, AI_EXTRACT - part and symptom, AI_EMBED clustering, Semantic view - quality]
+      serve: [Quality dashboards, CoWork]
+      consume: [Quality engineers, Supplier quality]
+      quickstarts: [review_hex, manufacturing_hub]
+      kpis: [Detection lead time, Warranty cost, Recall scope]
+    - id: supply-disruption
+      title: Supplier risk & disruption response
+      problem: Disruptions require fast impact analysis across BOMs, orders and inventory.
+      value: Event-triggered agents quantify impact and simulate mitigation scenarios.
+      patterns: [agentic, streaming, predictive]
+      autonomy: L2
+      sources: [Risk feeds, ERP orders, BOM, Supplier contracts]
+      ingest: [Openflow Endpoints, Marketplace data]
+      store: [Supply tables, Stage - contracts]
+      ai: [Cortex Agent - detection and impact, Code sandbox - optimization, Cortex Search - contracts]
+      serve: [CoWork war room, ERP via MCP gateway]
+      consume: [Supply planners, Procurement]
+      quickstarts: [agents, prefect]
+      kpis: [Time to impact assessment, Revenue at risk recovered]
+      deep_dive: ../use-cases/supply-chain.md
+
+- slug: telecom
+  name: Telecommunications
+  icon: antenna
+  intro: >
+    Telcos join network telemetry with customer interactions. Cortex AI helps NOC teams and customer
+    care find root causes and act before customers churn.
+  use_cases:
+    - id: network-ops
+      title: Network operations assistant
+      problem: NOC engineers correlate tower alarms, KPIs and customer complaints by hand.
+      value: Natural-language questions over tower data, joined with call-transcript insights to rank incidents.
+      patterns: [text2sql, multimodal, agentic]
+      autonomy: L0
+      sources: [Tower telemetry, Alarms, Customer call audio]
+      ingest: [Snowpipe Streaming, Stage - audio]
+      store: [Network KPI tables, Transcript tables]
+      ai: [AI_TRANSCRIBE, AI_SENTIMENT, Semantic view - network KPIs, Cortex Analyst, Cortex Agent]
+      serve: [NOC Streamlit app, CoWork]
+      consume: [NOC engineers, Network planning]
+      quickstarts: [network_ops, telco_aisql]
+      kpis: [MTTR, Incidents correlated, Customer-impact minutes]
+    - id: churn-care
+      title: Care analytics & churn prevention
+      problem: Churn signals in calls and tickets are found too late.
+      value: Transcribe and classify interactions, score churn risk, and give agents next-best-action suggestions.
+      patterns: [multimodal, predictive, agentic]
+      autonomy: L1
+      sources: [Call recordings, Billing, Usage CDRs]
+      ingest: [Stage - audio, Openflow]
+      store: [Customer 360]
+      ai: [AI_TRANSCRIBE, AI_CLASSIFY - intent and churn cues, Snowflake ML - churn model, Cortex Agent - retention assistant]
+      serve: [Care desktop via REST API]
+      consume: [Care agents, Retention team]
+      quickstarts: [telco_aisql, sales_calls]
+      kpis: [Churn rate, Save rate, Average handle time]
+    - id: field-tech
+      title: Field technician co-pilot
+      problem: Technicians need equipment procedures and site history on the go.
+      value: Mobile RAG over procedures and site records, with work-order actions.
+      patterns: [rag, agentic]
+      autonomy: L2
+      sources: [Equipment manuals, Site inventory, Work orders]
+      ingest: [Openflow, Stage]
+      store: [Asset tables, Stage - manuals]
+      ai: [Cortex Search - procedures, Semantic view - sites, Cortex Agent]
+      serve: [Mobile app via REST API]
+      consume: [Field technicians]
+      quickstarts: [rag_equipment, agents_react]
+      kpis: [Truck rolls, First-time fix rate]
+
+- slug: media-advertising
+  name: Media, Advertising & Entertainment
+  icon: television
+  intro: >
+    Media companies manage large content libraries and audience data, often shared through clean
+    rooms. Cortex AI enriches content, explains audiences and automates campaign analysis.
+  use_cases:
+    - id: content-enrichment
+      title: Content metadata enrichment & discovery
+      problem: Libraries of video, audio and articles have thin metadata.
+      value: Transcribe, summarize and tag content, then power semantic discovery and rights-aware search.
+      patterns: [multimodal, rag, docintel]
+      autonomy: L2
+      sources: [Video and audio assets, Scripts, Rights database]
+      ingest: [Stage - media files, Openflow]
+      store: [Stage - media, Content metadata tables]
+      ai: [AI_TRANSCRIBE, AI_SUMMARIZE, AI_CLASSIFY - genre and mood, AI_COMPLETE multimodal - frames, Cortex Search - library]
+      serve: [Discovery API, Editorial tools]
+      consume: [Editors, Programmers, Viewers]
+      quickstarts: [sales_calls, catalog_search]
+      kpis: [Metadata coverage, Search-to-play rate, Tagging cost]
+    - id: audience-insights
+      title: Natural-language audience & clean-room insights
+      problem: Marketers depend on analysts for audience sizing and overlap questions.
+      value: Governed text-to-SQL over audience semantics, including privacy-safe clean-room outputs.
+      patterns: [text2sql, agentic]
+      autonomy: L0
+      sources: [First-party audiences, Partner data via clean room]
+      ingest: [Secure data sharing, Clean rooms]
+      store: [Audience tables with aggregation policies]
+      ai: [Semantic view - audiences, Cortex Analyst, Cortex Agent]
+      serve: [CoWork, Planning tools via MCP]
+      consume: [Media planners, Ad sales]
+      quickstarts: [analyst, agents]
+      kpis: [Planning cycle time, Self-service rate]
+    - id: campaign-agent
+      title: Campaign performance agent
+      problem: Cross-channel performance reviews are manual and slow.
+      value: An agent that explains performance drivers, detects anomalies and drafts optimization recommendations.
+      patterns: [agentic, predictive, text2sql]
+      autonomy: L1
+      sources: [Ad platforms, Web analytics, CRM]
+      ingest: [Openflow connectors, Marketplace data]
+      store: [Marketing marts]
+      ai: [ANOMALY_DETECTION, Semantic view - campaigns, Cortex Agent, AI_COMPLETE - recommendations]
+      serve: [CoWork automations, Slack via MCP]
+      consume: [Performance marketers]
+      quickstarts: [agents, ml_forecast]
+      kpis: [ROAS, Time to detect underperformance]
+
+- slug: public-sector
+  name: Public Sector
+  icon: account-balance
+  intro: >
+    Agencies need sovereign, auditable AI. Patterns here favour region-pinned models, strict RBAC, full
+    audit trails and read-only or approval-gated agents.
+  use_cases:
+    - id: constituent-services
+      title: Constituent services assistant
+      problem: Citizens and caseworkers struggle to navigate programs, eligibility rules and case status.
+      value: Grounded answers on program rules, and case-status lookups for authenticated caseworkers.
+      patterns: [rag, text2sql]
+      autonomy: L0
+      sources: [Program rules and FAQs, Case management system]
+      ingest: [Openflow, Stage]
+      store: [Case tables with row policies, Stage - policy docs]
+      ai: [Cortex Search - rules, Semantic view - cases, Cortex Agent, Cortex AI Guardrails]
+      serve: [Caseworker app, Public web chatbot via REST API]
+      consume: [Caseworkers, Citizens]
+      quickstarts: [coco_rag, agents_react, guardrails]
+      kpis: [Call volume deflected, Case processing time]
+    - id: grants-procurement
+      title: Grants & procurement document review
+      problem: Reviewers check long applications and bids for compliance and scoring criteria.
+      value: Extract required elements, check compliance with citations, and draft scoring rationales for reviewers.
+      patterns: [docintel, agentic]
+      autonomy: L1
+      sources: [Applications and bids, Solicitation criteria]
+      ingest: [Stage uploads]
+      store: [Stage - submissions, Extracted elements]
+      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT, Cortex Search - criteria, Cortex Agent - compliance checker]
+      serve: [Review workbench]
+      consume: [Grant officers, Contracting officers]
+      quickstarts: [agentic_app]
+      kpis: [Review time per submission, Compliance defects]
+    - id: policy-research
+      title: Policy research & legislative analysis agent
+      problem: Analysts trace impacts across statutes, regulations and program data.
+      value: Search legal corpora and link them to program metrics for impact briefs.
+      patterns: [rag, text2sql, agentic]
+      autonomy: L0
+      sources: [Statutes and regulations, Program outcome data]
+      ingest: [Marketplace data, Openflow]
+      store: [Stage - legal texts, Program marts]
+      ai: [Cortex Search, Semantic view - programs, Cortex Agent - research]
+      serve: [CoWork]
+      consume: [Policy analysts]
+      quickstarts: [agents, coco_rag]
+      kpis: [Brief turnaround, Citation accuracy]
+
+- slug: energy-utilities
+  name: Energy & Utilities
+  icon: flash
+  intro: >
+    Utilities combine grid sensor data, asset records, inspection imagery and regulatory obligations.
+    Cortex AI supports predictive maintenance, outage response and reporting.
+  use_cases:
+    - id: grid-maintenance
+      title: Predictive grid maintenance
+      problem: Aging assets fail unexpectedly, and inspections are costly.
+      value: Risk-score assets from sensor and inspection data, with an agent that explains risk and prioritizes crews.
+      patterns: [predictive, rag, agentic, multimodal]
+      autonomy: L1
+      sources: [SCADA / AMI, Asset registry, Inspection reports and images]
+      ingest: [Snowpipe Streaming, Openflow, Stage - images]
+      store: [Asset and sensor tables, Stage - inspections]
+      ai: [Snowflake ML - failure risk, AI_COMPLETE multimodal - inspection images, Cortex Search - standards, Cortex Agent]
+      serve: [Asset management app, CoWork]
+      consume: [Asset managers, Field crews]
+      quickstarts: [grid, pdm]
+      kpis: [SAIDI / SAIFI, Failures avoided, Inspection cost]
+    - id: outage-comms
+      title: Outage response & customer communications
+      problem: During storms, call volumes spike and messages are inconsistent.
+      value: Real-time outage summaries, ETR explanations and drafted, approved customer messages.
+      patterns: [streaming, agentic]
+      autonomy: L2
+      sources: [OMS outage events, Customer contacts, Weather]
+      ingest: [Snowpipe Streaming, Marketplace data]
+      store: [Outage Dynamic Tables]
+      ai: [Cortex Agent - outage analyst, AI_COMPLETE - message drafts]
+      serve: [Comms approval app, SMS / email via MCP]
+      consume: [Operations, Communications team]
+      quickstarts: [agents, prefect]
+      kpis: [Call deflection, Message latency, Customer satisfaction]
+    - id: regulatory-esg
+      title: Regulatory filings & ESG reporting assistant
+      problem: Rate-case and ESG disclosures need consistent numbers and narratives.
+      value: Certified metrics through semantic views, with drafted narratives that cite sources.
+      patterns: [text2sql, rag]
+      autonomy: L1
+      sources: [Emissions data, Financials, Prior filings]
+      ingest: [Openflow, Marketplace data]
+      store: [ESG marts, Stage - filings]
+      ai: [Semantic view - ESG metrics, Cortex Search - prior filings and frameworks, Cortex Agent]
+      serve: [CoWork, Reporting workbench]
+      consume: [Regulatory affairs, Sustainability]
+      quickstarts: [analyst, agents]
+      kpis: [Report preparation time, Restatements]
+
+- slug: travel-hospitality
+  name: Travel & Hospitality
+  icon: airplane
+  intro: >
+    Airlines, hotels and OTAs work with guest feedback, dynamic pricing and disruptions. Cortex AI
+    improves guest experience and revenue decisions.
+  use_cases:
+    - id: guest-feedback
+      title: Guest review & feedback intelligence
+      problem: Reviews across platforms and languages aren't turned into property-level actions.
+      value: Multilingual sentiment and theme extraction, with property-level action lists.
+      patterns: [docintel]
+      autonomy: L0
+      sources: [Review sites, Surveys, Service tickets]
+      ingest: [Openflow, Marketplace data]
+      store: [Feedback tables]
+      ai: [AI_TRANSLATE, AI_SENTIMENT, AI_CLASSIFY, AI_AGG]
+      serve: [Property dashboards, CoWork]
+      consume: [GMs, Guest experience]
+      quickstarts: [review_hex, zero]
+      kpis: [Review score, Issue resolution time]
+    - id: revenue-copilot
+      title: Revenue management co-pilot
+      problem: Revenue managers juggle forecasts, competitor rates and events.
+      value: Forecasts plus an agent answering "why" and "what-if" questions over pricing and demand semantics.
+      patterns: [predictive, text2sql, agentic]
+      autonomy: L1
+      sources: [Bookings, Competitor rates, Events calendar]
+      ingest: [Marketplace data, Openflow]
+      store: [Demand and pricing marts]
+      ai: [Snowflake ML FORECAST, Semantic view - RevPAR and pricing, Cortex Agent]
+      serve: [CoWork, RM tools]
+      consume: [Revenue managers]
+      quickstarts: [ml_forecast, agents]
+      kpis: [RevPAR, Forecast accuracy]
+    - id: disruption-reaccommodation
+      title: Disruption re-accommodation agent
+      problem: Irregular operations strand travellers, and agents rebook manually.
+      value: Prioritize impacted travellers by value and connections, and propose rebooking options for approval or limited auto-rebooking.
+      patterns: [streaming, agentic, predictive]
+      autonomy: L3
+      sources: [Ops events, Reservations, Loyalty]
+      ingest: [Snowpipe Streaming]
+      store: [Disruption Dynamic Tables]
+      ai: [Cortex Agent - re-accommodation, Code sandbox - optimization, Policy SP - entitlements]
+      serve: [Ops console, Booking system via MCP gateway]
+      consume: [Ops controllers, Travellers]
+      quickstarts: [agents, prefect]
+      kpis: [Re-accommodation time, Compensation cost, NPS]
+
+- slug: technology-saas
+  name: Technology & SaaS
+  icon: cloud
+  intro: >
+    Software companies build Cortex AI into products and go-to-market operations: embedded analytics,
+    support deflection and sales intelligence.
+  use_cases:
+    - id: embedded-analytics
+      title: Embedded "ask your data" for SaaS tenants
+      problem: Customers want self-service analytics inside the product.
+      value: A REST-based agent with tenant isolation by row-access policies and per-tenant metering.
+      patterns: [text2sql, agentic]
+      autonomy: L0
+      sources: [Product event data, Tenant metadata]
+      ingest: [Snowpipe Streaming]
+      store: [Multi-tenant tables with row access policy]
+      ai: [Semantic view - product analytics, Cortex Agent per plan tier]
+      serve: [Product UI via REST API, SSE]
+      consume: [Customer end users]
+      quickstarts: [agents_react, agent_sdk]
+      kpis: [Feature adoption, Gross margin per AI request]
+      deep_dive: ../use-cases/embedded-saas.md
+    - id: support-deflection
+      title: Support ticket deflection & agent assist
+      problem: Repetitive tickets overload support.
+      value: Grounded answers from docs and resolved tickets, with an escalation summary when deflection fails.
+      patterns: [rag, docintel]
+      autonomy: L1
+      sources: [Docs, Resolved tickets, Release notes]
+      ingest: [Openflow - Zendesk and Confluence]
+      store: [Stage - docs, Ticket tables]
+      ai: [Cortex Search, AI_CLASSIFY - routing, AI_SUMMARIZE, Cortex Agent]
+      serve: [Help-center widget, Agent console]
+      consume: [Customers, Support engineers]
+      quickstarts: [coco_rag, rag_langchain]
+      kpis: [Deflection rate, Time to resolution]
+    - id: sales-intelligence
+      title: Sales call & pipeline intelligence
+      problem: Insights from sales calls never reach CRM or forecasting.
+      value: Transcribe and analyze calls, extract MEDDICC fields, and answer pipeline questions.
+      patterns: [multimodal, text2sql, agentic]
+      autonomy: L1
+      sources: [Call recordings, CRM opportunities]
+      ingest: [Stage - audio, Openflow - Salesforce]
+      store: [Transcript tables, Pipeline marts]
+      ai: [AI_TRANSCRIBE, AI_EXTRACT - deal fields, Semantic view - pipeline, Cortex Agent]
+      serve: [CoWork, CRM via MCP]
+      consume: [Sales reps, Sales leadership]
+      quickstarts: [sales_calls, agents]
+      kpis: [Forecast accuracy, CRM data completeness]
+    - id: ai-control-tower
+      title: AI control tower (FinOps & security for agents)
+      problem: Hundreds of agents and coding assistants with unclear cost and risk.
+      value: Telemetry from AI Gateway and observability feeds FinOps, security and quality agents.
+      patterns: [agentic, text2sql]
+      autonomy: L2
+      sources: [AI Gateway usage, Agent usage, Observability events, MCP gateway audit]
+      ingest: [ACCOUNT_USAGE views]
+      store: [Dynamic Tables - ai_ops]
+      ai: [Semantic view - AI ops, Cortex Agents - FinOps / Security / Quality]
+      serve: [CoWork, Admin app]
+      consume: [Platform owners, CISO, FinOps]
+      quickstarts: [ai_cost, guardrails]
+      kpis: [AI spend per outcome, Unmanaged agents, Policy violations]
+      deep_dive: ../use-cases/ai-control-tower.md

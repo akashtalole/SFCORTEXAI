@@ -1,0 +1,176 @@
+# Snowflake quickstarts / developer guides referenced by the reference architectures.
+# Titles and URLs were collected in Dec 2026 and may change. Snowflake renamed
+# "Snowflake Intelligence" to "Snowflake CoWork" in 2026, so older guides use the old name.
+# category: getting-started | agents | rag | text2sql | docintel | multimodal | ml | apps | governance | industry
+zero:
+  title: Zero to Snowflake (incl. Cortex AI module)
+  url: https://www.snowflake.com/en/developers/guides/zero-to-snowflake/
+  category: getting-started
+guides_hub:
+  title: Snowflake Developer Guides hub (filter by industry)
+  url: https://www.snowflake.com/en/developers/guides/
+  category: getting-started
+sfquickstarts:
+  title: Snowflake-Labs/sfquickstarts (source repo for guides)
+  url: https://github.com/Snowflake-Labs/sfquickstarts
+  category: getting-started
+demo_fw:
+  title: Cortex AI Demo Framework
+  url: https://www.snowflake.com/en/developers/guides/cortex-ai-demo-framework/
+  category: getting-started
+anthropic:
+  title: Getting Started with Anthropic on Snowflake Cortex
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-anthropic-on-snowflake-cortex/
+  category: getting-started
+agents:
+  title: Getting Started with Cortex Agents
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/
+  category: agents
+agent_scratch:
+  title: Build a Cortex Agent from Scratch
+  url: https://www.snowflake.com/en/developers/guides/build-a-cortex-agent-from-scratch-with-snowflake/
+  category: agents
+agentic_app:
+  title: Build an Agentic Application in Snowflake
+  url: https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html
+  category: agents
+agents_react:
+  title: Getting Started with Cortex Agents API and React
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-snowflake-agents-api-and-react/
+  category: agents
+agent_sdk:
+  title: Getting Started with the Cortex Agent SDK
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-sdk/
+  category: agents
+best_practices:
+  title: Best Practices for Building Cortex Agents
+  url: https://www.snowflake.com/en/developers/guides/best-practices-to-building-cortex-agents/
+  category: agents
+cowork_multi:
+  title: Multi-Agent Orchestration in Snowflake CoWork
+  url: https://www.snowflake.com/en/developers/guides/multi-agent-orchestration-cowork/
+  category: agents
+mcp:
+  title: Getting Started with Managed Snowflake MCP Server
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-snowflake-mcp-server/
+  category: agents
+foundry:
+  title: Multi-Agent Orchestrator with Cortex MCP and Microsoft AI Foundry
+  url: https://www.snowflake.com/en/developers/guides/multi-agent-orchestration-with-snowflake-cortex-mcp-and-microsoft-ai-foundry/
+  category: agents
+coco_sdk:
+  title: Automating Cortex Code (CoCo) with the Python Agent SDK
+  url: https://www.snowflake.com/en/developers/guides/automating-cortex-code-with-agent-sdk/
+  category: agents
+ops_semantic:
+  title: Multi-Domain Operations Agent with Semantic Views and Cortex Agents
+  url: https://www.snowflake.com/en/developers/blog/operations-intelligence-agent-semantic-views/
+  category: text2sql
+analyst:
+  title: "Getting Started with Cortex Analyst: Augment BI with AI"
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/
+  category: text2sql
+coco_rag:
+  title: "Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo"
+  url: https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/
+  category: rag
+rag_langchain:
+  title: Build and Evaluate RAG with LangChain and Snowflake
+  url: https://www.snowflake.com/en/developers/guides/build-evaluate-rag-langchain-snowflake/
+  category: rag
+catalog_search:
+  title: "Multi-Index Cortex Search: Build a Retail Catalog Search App"
+  url: https://www.snowflake.com/en/developers/guides/multi-index-cortex-search-build-a-retail-catalog-search-app/
+  category: rag
+rag_equipment:
+  title: Build a RAG-Based Equipment Maintenance App Using Snowflake Cortex
+  url: https://quickstarts.snowflake.com/guide/build_rag_based_equipment_maintenance_app_using_snowflake_cortex/index.html
+  category: rag
+streamlit_ai:
+  title: Build AI Apps with Streamlit and Snowflake Cortex
+  url: https://www.snowflake.com/en/developers/guides/build-ai-apps-with-streamlit-and-snowflake-cortex/
+  category: apps
+sales_calls:
+  title: Building an AI Assistant for Sales Calls in Snowflake Notebooks
+  url: https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/
+  category: multimodal
+review_hex:
+  title: AI-Powered Product Review Intelligence with Cortex AI Functions and Hex
+  url: https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/
+  category: docintel
+ml_forecast:
+  title: Getting Started with Snowflake ML Forecasting and Classification
+  url: https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html
+  category: ml
+prefect:
+  title: Build Workflows That Think, Decide, and Act Across Systems (Prefect)
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-prefect-and-snowflake/
+  category: apps
+ai_cost:
+  title: Cortex AI Cost Dashboard
+  url: https://www.snowflake.com/en/developers/guides/ai-cost-dashboard/
+  category: governance
+guardrails:
+  title: AI Guardrails with Snowflake Cortex REST API
+  url: https://www.snowflake.com/en/developers/guides/cortex-rest-api-guardrails/
+  category: governance
+horizon:
+  title: Getting Started with Horizon Data Governance
+  url: https://github.com/Snowflake-Labs/sfguide-getting-started-with-horizon-data-governance-in-snowflake
+  category: governance
+fsi_aisql:
+  title: Build an AI Assistant for FSI with AI SQL and Snowflake CoWork
+  url: https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/
+  category: industry
+insurance_claims:
+  title: Insurance Claims Agent
+  url: https://www.snowflake.com/en/developers/guides/insurance-claims-agent/
+  category: industry
+insurance_claims_repo:
+  title: Snowflake-Labs/sfguide-insurance-claims-agent (code)
+  url: https://github.com/Snowflake-Labs/sfguide-insurance-claims-agent
+  category: industry
+health_payer:
+  title: Building an AI Agent for Healthcare (payer contact center)
+  url: https://www.snowflake.com/en/developers/guides/ai-agent-health-payers-cc/
+  category: industry
+retail_hub:
+  title: "Snowflake for Retail & Consumer Goods: AI & Data Engineering Guides"
+  url: https://www.snowflake.com/en/developers/guides/retail/
+  category: industry
+retail_cowork:
+  title: Retail Snowflake CoWork with Cortex Agents
+  url: https://snowflake.com/en/developers/guides/retail-snowflake-intelligence
+  category: industry
+retail_reco:
+  title: Build Real-Time Product Recommendations for Retail
+  url: https://www.snowflake.com/en/developers/guides/retail-realtime-recommendations/
+  category: industry
+entity_res:
+  title: "Entity Resolution: Retail Product Classification"
+  url: https://quickstarts.snowflake.com/guide/getting-started-with-entity-resolution-retail-product-classification-for-aggregated-insights/index.html
+  category: industry
+manufacturing_hub:
+  title: "Snowflake for Manufacturing: AI & Data Engineering Guides"
+  url: https://www.snowflake.com/en/developers/guides/manufacturing/
+  category: industry
+pdm:
+  title: AI-Powered Predictive Maintenance on Snowflake
+  url: https://www.snowflake.com/en/developers/guides/predictive-maintenance-with-snowflake-cortex/
+  category: industry
+pdm_repo:
+  title: Snowflake-Labs/sfguide-getting-started-with-predictive-maintenance (code)
+  url: https://github.com/Snowflake-Labs/sfguide-getting-started-with-predictive-maintenance
+  category: industry
+grid:
+  title: AI-Powered Energy Utilities Predictive Grid Maintenance
+  url: https://www.snowflake.com/en/developers/guides/ai-powered-predictive-grid-maintenance/
+  category: industry
+telco_aisql:
+  title: Build an AI Assistant for Telco using AI SQL and Snowflake CoWork
+  url: https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-telco-with-aisql-and-snowflake-intelligence/
+  category: industry
+network_ops:
+  title: Optimizing Network Operations with Snowflake Cortex AI
+  url: https://quickstarts.snowflake.com/guide/optimizing-network-operations-with-cortex-ai-call-transcripts-and-tower-data-analysis/index.html
+  category: industry

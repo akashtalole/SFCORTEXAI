@@ -1,5 +1,5 @@
-site_name: Snowflake Agentic AI — Deep Research
-site_description: Research guide to Snowflake Cortex Agents, agent orchestration, Cortex AI Gateway, managed MCP, CoWork, CoCo and AI governance.
+site_name: Snowflake Cortex AI — Reference Architectures & Research
+site_description: Reference architectures, industry use cases and research on Snowflake Cortex AI, Cortex Agents, agent orchestration, Cortex AI Gateway, managed MCP, CoWork, CoCo and AI governance.
 site_url: https://akashtalole.github.io/SFCORTEXAI/
 repo_url: https://github.com/akashtalole/SFCORTEXAI
 repo_name: akashtalole/SFCORTEXAI
@@ -42,28 +42,32 @@ theme:
 
 nav:
   - Home: index.md
-  - Platform:
-      - Agentic stack overview: platform/stack.md
-      - Timeline 2025–2026: platform/timeline.md
-      - CoWork & CoCo (agent surfaces): platform/cowork-coco.md
-  - Agents:
-      - Cortex Agents fundamentals: agents/cortex-agents.md
-      - Agent specification (CREATE AGENT): agents/specification.md
-      - Tools catalogue: agents/tools.md
-      - REST API, threads & runs: agents/rest-api.md
-  - Orchestration:
-      - The orchestrator loop: orchestration/orchestrator.md
-      - Multi-agent orchestration: orchestration/multi-agent.md
-      - Managed MCP servers: orchestration/mcp.md
-      - Interop (Foundry, A2A, frameworks): orchestration/interop.md
-  - AI Gateway:
-      - Cortex AI Gateway: gateway/cortex-ai-gateway.md
-      - Dynamic model routing: gateway/model-routing.md
-      - MCP gateway & Natoma: gateway/mcp-gateway.md
-  - Governance:
-      - Security & guardrails: governance/security.md
-      - Observability & evaluations: governance/observability.md
-      - Cost & pricing: governance/cost.md
+  - Reference architectures:
+      - reference-architectures/index.md
+      - Swim-lane framework: reference-architectures/framework.md
+      - Cortex AI services catalog: reference-architectures/services.md
+      - Technical patterns:
+          - RAG over documents: reference-architectures/patterns/rag.md
+          - Conversational analytics: reference-architectures/patterns/text2sql.md
+          - Document & text intelligence: reference-architectures/patterns/docintel.md
+          - Agentic multi-tool: reference-architectures/patterns/agentic.md
+          - Multimodal: reference-architectures/patterns/multimodal.md
+          - Predictive ML + GenAI: reference-architectures/patterns/predictive.md
+          - Real-time / event-driven: reference-architectures/patterns/streaming.md
+      - Quickstarts index: reference-architectures/quickstarts.md
+  - Industries:
+      - industries/index.md
+      - Financial services: industries/financial-services.md
+      - Insurance: industries/insurance.md
+      - Healthcare & life sciences: industries/healthcare-life-sciences.md
+      - Retail & consumer goods: industries/retail-cpg.md
+      - Manufacturing: industries/manufacturing.md
+      - Telecommunications: industries/telecom.md
+      - Media & advertising: industries/media-advertising.md
+      - Public sector: industries/public-sector.md
+      - Energy & utilities: industries/energy-utilities.md
+      - Travel & hospitality: industries/travel-hospitality.md
+      - Technology & SaaS: industries/technology-saas.md
   - Use cases:
       - use-cases/index.md
       - 1. Financial close & variance: use-cases/financial-close.md
@@ -76,10 +80,33 @@ nav:
       - 8. AI control tower: use-cases/ai-control-tower.md
       - 9. Cross-platform copilot: use-cases/cross-platform-copilot.md
       - 10. Marketplace agent products: use-cases/marketplace-agents.md
-  - Patterns:
-      - Reference architectures: patterns/reference-architectures.md
-      - Best practices checklist: patterns/best-practices.md
-      - Competitive landscape: patterns/landscape.md
+  - Deep research:
+      - Platform:
+          - Agentic stack overview: platform/stack.md
+          - Timeline 2025–2026: platform/timeline.md
+          - CoWork & CoCo (agent surfaces): platform/cowork-coco.md
+      - Agents:
+          - Cortex Agents fundamentals: agents/cortex-agents.md
+          - Agent specification (CREATE AGENT): agents/specification.md
+          - Tools catalogue: agents/tools.md
+          - REST API, threads & runs: agents/rest-api.md
+      - Orchestration:
+          - The orchestrator loop: orchestration/orchestrator.md
+          - Multi-agent orchestration: orchestration/multi-agent.md
+          - Managed MCP servers: orchestration/mcp.md
+          - Interop (Foundry, A2A, frameworks): orchestration/interop.md
+      - AI Gateway:
+          - Cortex AI Gateway: gateway/cortex-ai-gateway.md
+          - Dynamic model routing: gateway/model-routing.md
+          - MCP gateway & Natoma: gateway/mcp-gateway.md
+      - Governance:
+          - Security & guardrails: governance/security.md
+          - Observability & evaluations: governance/observability.md
+          - Cost & pricing: governance/cost.md
+      - Patterns:
+          - Deployment blueprints: patterns/reference-architectures.md
+          - Best practices checklist: patterns/best-practices.md
+          - Competitive landscape: patterns/landscape.md
   - Reference:
       - Glossary: reference/glossary.md
       - Sources & methodology: reference/sources.md

@@ -1,7 +1,44 @@
-# Snowflake Agentic AI: Deep Research
+# Snowflake Cortex AI: Reference Architectures & Research
 
-> Agents, orchestration, AI gateway, MCP and governance on the Snowflake AI Data Cloud.
-> Research current as of **December 2026**.
+> Reference architectures, industry use cases, quickstarts and deep research on Cortex AI, agents,
+> orchestration, AI gateway, MCP and governance on the Snowflake AI Data Cloud.
+> Current as of **December 2026**.
+
+<div class="grid cards" markdown>
+
+-   :material-sitemap: **Reference architectures**
+
+    ---
+
+    A standard swim-lane framework, the Cortex AI services catalog and 7 reusable technical patterns.
+
+    [:octicons-arrow-right-24: Explore](reference-architectures/index.md)
+
+-   :material-domain: **Industries**
+
+    ---
+
+    11 industries and 40 use cases, each with a lane diagram, Cortex services, autonomy level, KPIs and quickstarts.
+
+    [:octicons-arrow-right-24: Browse catalog](industries/index.md)
+
+-   :material-rocket-launch: **Advanced use cases**
+
+    ---
+
+    10 production-shaped blueprints with code, controls and KPIs.
+
+    [:octicons-arrow-right-24: Read blueprints](use-cases/index.md)
+
+-   :material-book-open-variant: **Quickstarts**
+
+    ---
+
+    Official Snowflake guides indexed by technique and by use case.
+
+    [:octicons-arrow-right-24: Find a quickstart](reference-architectures/quickstarts.md)
+
+</div>
 
 !!! warning "Read this first"
     These are independent research notes, compiled from Snowflake documentation, release notes, blogs, press
