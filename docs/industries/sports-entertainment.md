@@ -1,6 +1,8 @@
-# Sports & live entertainment
+# Sports & Live Entertainment
 
 Fans, ticketing, venues and content: personalization at event scale.
+
+<a class="md-button md-button--primary" href="../../app/board.html?board=sports-entertainment">:material-view-dashboard-variant: Open the interactive architecture board</a>
 
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
@@ -43,6 +45,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=sports-entertainment&amp;uc=fan-360">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
@@ -81,6 +85,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=sports-entertainment&amp;uc=dynamic-ticket-pricing">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -118,6 +124,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=sports-entertainment&amp;uc=highlights-content">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

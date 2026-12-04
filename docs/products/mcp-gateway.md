@@ -13,7 +13,7 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 | [AML / fraud alert investigation co-pilot](../industries/financial-services.md#aml-alert-triage) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Supplier risk & disruption response](../industries/manufacturing.md#supply-disruption) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, Managed MCP Servers |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, Managed MCP Servers |
 | [AI control tower (FinOps & security for agents)](../industries/technology-saas.md#ai-control-tower) | Technology & SaaS | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Dynamic Tables |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Disruption re-accommodation agent](../industries/travel-hospitality.md#disruption-reaccommodation) | Travel & Hospitality | Cortex Agents, Snowpipe Streaming, Dynamic Tables, Managed MCP Servers |

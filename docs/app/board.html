@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake AI reference architecture board</title>
+<meta name="description" content="Interactive Snowflake AI reference architecture boards by industry and business function.">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar" role="banner">
+  <a class="brand" href="../" title="Back to the documentation">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></g></svg>
+    <span>AI Reference Architectures</span>
+  </a>
+  <label class="ctl">Board
+    <select id="sel-board" aria-label="Board"></select>
+  </label>
+  <label class="ctl">Use case
+    <select id="sel-uc" aria-label="Highlight a use case"><option value="">All use cases</option></select>
+  </label>
+  <div class="seg" role="group" aria-label="Cloud" data-key="cloud">
+    <button data-v="aws">AWS</button><button data-v="azure">Azure</button><button data-v="gcp">GCP</button>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="btn-options" aria-haspopup="true" aria-expanded="false" aria-controls="options">Options ▾</button>
+  <button class="btn" id="btn-export" aria-haspopup="true" aria-expanded="false" aria-controls="exports">Export ▾</button>
+  <button class="btn primary" id="btn-share" title="Copy a link to this exact view">Copy link</button>
+</header>
+
+<div class="menu" id="options" hidden>
+  <div class="opt"><span>View</span><div class="seg" data-key="view"><button data-v="simplified">Simplified</button><button data-v="detailed">Detailed</button></div></div>
+  <div class="opt"><span>Names</span><div class="seg" data-key="display"><button data-v="branded">Branded</button><button data-v="categorized">Categorized</button></div></div>
+  <div class="opt"><span>Shape</span><div class="seg" data-key="shape"><button data-v="lanes">Lanes →</button><button data-v="stack">Stack ↓</button><button data-v="z">Z-flow</button></div></div>
+  <div class="opt"><span>Theme</span><div class="seg" data-key="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+  <div class="opt"><span>Palette</span><div class="seg" data-key="palette"><button data-v="snow">Snow</button><button data-v="contrast">High contrast</button><button data-v="mono">Mono</button></div></div>
+  <div class="opt"><span>Data flows</span><div class="seg" data-key="flow"><button data-v="on">Animated</button><button data-v="off">Static</button></div></div>
+  <div class="opt"><span>Details</span><div class="seg" data-key="dock"><button data-v="overlay">Overlay</button><button data-v="docked">Docked</button></div></div>
+  <div class="opt"><span>Tour</span><button class="btn" id="btn-tour">▶ Play guided tour</button></div>
+</div>
+<div class="menu right" id="exports" hidden>
+  <button class="btn block" data-export="svg">SVG (vector)</button>
+  <button class="btn block" data-export="png">PNG (2×)</button>
+  <button class="btn block" data-export="json">JSON descriptor</button>
+  <button class="btn block" data-export="drawio">draw.io (.drawio)</button>
+  <button class="btn block" data-export="print">Print / PDF</button>
+</div>
+
+<main id="main">
+  <section id="stage-wrap">
+    <div id="board-head">
+      <h1 id="board-title"></h1>
+      <p id="board-intro"></p>
+    </div>
+    <div id="stage" aria-live="polite"></div>
+    <p class="foot">Generated from <code>data/*.yml</code> · product names reflect Snowflake as of Dec 2026 ·
+      <a href="index.html">all boards</a> · <a href="../explorer/">use-case explorer</a></p>
+  </section>
+  <aside id="panel" hidden aria-label="Details" tabindex="-1">
+    <button class="close" id="panel-close" aria-label="Close details">×</button>
+    <div id="panel-body"></div>
+  </aside>
+</main>
+<div id="tour" hidden><div id="tour-text"></div><div><button class="btn" id="tour-prev">‹</button><button class="btn" id="tour-next">›</button><button class="btn" id="tour-end">End</button></div></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="boards.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

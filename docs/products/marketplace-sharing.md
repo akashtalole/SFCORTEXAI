@@ -37,8 +37,8 @@ Third-party data, secure sharing and privacy-safe collaboration.
 | [Policy research & legislative analysis agent](../industries/public-sector.md#policy-research) | Public Sector | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
-| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & live entertainment | Cortex Agents, Snowflake ML, Snowpipe Streaming, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
+| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & Live Entertainment | Cortex Agents, Snowflake ML, Snowpipe Streaming, Streamlit in Snowflake |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
 | [Guest review & feedback intelligence](../industries/travel-hospitality.md#guest-feedback) | Travel & Hospitality | Snowflake CoWork, AI Functions, Openflow |
 | [Revenue management co-pilot](../industries/travel-hospitality.md#revenue-copilot) | Travel & Hospitality | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
 
@@ -46,12 +46,12 @@ Third-party data, secure sharing and privacy-safe collaboration.
 
 | Use case | Domain | Also uses |
 |---|---|---|
-| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & sustainability | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
-| [Supplier ESG screening](../functions/esg-sustainability.md#supplier-esg) | ESG & sustainability | Cortex Search, AI Functions |
+| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & Sustainability | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
+| [Supplier ESG screening](../functions/esg-sustainability.md#supplier-esg) | ESG & Sustainability | Cortex Search, AI Functions |
 | [SOC threat-hunting co-pilot](../functions/it-security.md#soc-copilot) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowpipe Streaming |
 | [Vulnerability prioritization agent](../functions/it-security.md#vuln-prioritization) | IT, Security & SOC | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Managed MCP Servers |
 | [Regulatory change management](../functions/legal-compliance.md#reg-change) | Legal, Risk & Compliance | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Managed MCP Servers |
-| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & sourcing | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML, Openflow |
+| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & Sourcing | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML, Openflow |
 | [Patent & prior-art landscape](../functions/product-rnd.md#patent-landscape) | Product & R&D | Cortex Agents, Snowflake CoWork, Cortex Search, AI Functions |
 | [Lead scoring & next-best-action](../functions/sales-marketing.md#lead-scoring) | Sales & Marketing | AI Functions, Snowflake ML, Openflow, Streamlit in Snowflake |
 | [Marketing mix & budget co-pilot](../functions/sales-marketing.md#marketing-mix) | Sales & Marketing | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |

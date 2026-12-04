@@ -2,6 +2,8 @@
 
 Manufacturers combine sensor time series with manuals, work orders and quality reports. Agents give technicians and engineers one place to diagnose problems and act.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=manufacturing">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -46,6 +48,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=predictive-maintenance">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) |
@@ -87,6 +91,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=golden-batch">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
@@ -126,6 +132,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=warranty-quality">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
@@ -164,6 +172,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=supply-disruption">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -207,6 +217,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=engineering-knowledge">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
@@ -244,6 +256,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=visual-inspection">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

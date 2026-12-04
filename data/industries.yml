@@ -1368,7 +1368,7 @@
     quickstarts: [analyst]
     kpis: [ARPDAU, Economy health index]
 - slug: real-estate-construction
-  name: Real estate & construction
+  name: Real Estate & Construction
   icon: office-building
   intro: 'Leases, projects and buildings: document-heavy, schedule-driven and energy-intensive.'
   use_cases:
@@ -1415,7 +1415,7 @@
     quickstarts: [grid]
     kpis: [kWh per sq ft, Faults resolved]
 - slug: professional-services
-  name: Professional services
+  name: Professional Services
   icon: briefcase-account
   intro: 'Consulting, legal, accounting and agencies: knowledge reuse and utilization.'
   use_cases:
@@ -1462,7 +1462,7 @@
     quickstarts: [analyst]
     kpis: [Realization rate, Utilization]
 - slug: natural-resources
-  name: Mining, oil & gas
+  name: Mining, Oil & Gas
   icon: pickaxe
   intro: Asset-intensive operations with dense technical reports and strict safety obligations.
   use_cases:
@@ -1509,7 +1509,7 @@
     quickstarts: [pdm]
     kpis: [Unplanned shutdowns, Inspection cost]
 - slug: sports-entertainment
-  name: Sports & live entertainment
+  name: Sports & Live Entertainment
   icon: stadium
   intro: 'Fans, ticketing, venues and content: personalization at event scale.'
   use_cases:

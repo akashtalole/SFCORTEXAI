@@ -535,7 +535,7 @@
     quickstarts: [ai_cost]
     kpis: [Credits per workload, Anomalies caught]
 - slug: procurement
-  name: Procurement & sourcing
+  name: Procurement & Sourcing
   icon: cart-arrow-down
   intro: Sourcing events, supplier risk and negotiations.
   use_cases:
@@ -582,7 +582,7 @@
     quickstarts: [analyst]
     kpis: [Negotiated savings, Prep time]
 - slug: esg-sustainability
-  name: ESG & sustainability
+  name: ESG & Sustainability
   icon: leaf
   intro: Emissions accounting, disclosures and supplier sustainability.
   use_cases:

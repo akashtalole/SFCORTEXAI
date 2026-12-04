@@ -22,8 +22,8 @@ Exposes Search, Analyst, Agents, SQL and UDFs to MCP clients.
 | [Supplier risk & disruption response](../industries/manufacturing.md#supply-disruption) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Campaign performance agent](../industries/media-advertising.md#campaign-agent) | Media, Advertising & Entertainment | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Natural-language audience & clean-room insights](../industries/media-advertising.md#audience-insights) | Media, Advertising & Entertainment | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, MCP Gateway |
-| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional services | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, MCP Gateway |
+| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional Services | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Real-time recommendations & agentic commerce](../industries/retail-cpg.md#realtime-reco) | Retail & Consumer Goods | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |

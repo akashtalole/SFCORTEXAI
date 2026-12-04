@@ -2,6 +2,8 @@
 
 Growers, processors and food companies combine weather, yield, quality and traceability data.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=agriculture-food">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -44,6 +46,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=agriculture-food&amp;uc=yield-advisor">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -83,6 +87,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=agriculture-food&amp;uc=food-safety-trace">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -121,6 +127,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=agriculture-food&amp;uc=commodity-procurement">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
@@ -158,6 +166,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=agriculture-food&amp;uc=deforestation-traceability">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

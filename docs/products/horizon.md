@@ -17,7 +17,7 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Payer contact-center agent](../industries/healthcare-life-sciences.md#payer-contact-center) | Healthcare & Life Sciences | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, AI Functions, Snowflake ML, Openflow, Streamlit in Snowflake |
 | [FOIA / public-records request processing](../industries/public-sector.md#foia-records) | Public Sector | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
 | [Embedded "ask your data" for SaaS tenants](../industries/technology-saas.md#embedded-analytics) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowpipe Streaming, Agents REST API |
 
 ## Function use cases (6)

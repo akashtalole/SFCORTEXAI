@@ -27,25 +27,25 @@ Python apps running inside Snowflake.
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
 | [Visual quality inspection with images](../industries/manufacturing.md#visual-inspection) | Manufacturing & Industrial | Cortex Agents, AI Functions, Snowpipe Streaming, Snowpark Container Services |
-| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional services | Cortex Agents, Cortex Search, AI Functions, Openflow |
+| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional Services | Cortex Agents, Cortex Search, AI Functions, Openflow |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, AI Functions, Snowflake ML, Openflow, Horizon Governance |
 | [FOIA / public-records request processing](../industries/public-sector.md#foia-records) | Public Sector | Cortex Search, AI Functions, Openflow, Horizon Governance |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
 | [Voice-of-customer & review intelligence](../industries/retail-cpg.md#voc-reviews) | Retail & Consumer Goods | Snowflake CoWork, AI Functions, Openflow |
-| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & live entertainment | Cortex Agents, Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
-| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & live entertainment | Cortex Search, AI Functions, Openflow |
+| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & Live Entertainment | Cortex Agents, Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
+| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & Live Entertainment | Cortex Search, AI Functions, Openflow |
 | [Network operations assistant](../industries/telecom.md#network-ops) | Telecommunications | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 
 ## Function use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
-| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & sustainability | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & Sustainability | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Accounts payable invoice automation](../functions/finance.md#invoice-ap-automation) | Finance & FP&A | Cortex Agents, AI Functions, Openflow, Dynamic Tables, Managed MCP Servers |
 | [Cash application & collections](../functions/finance.md#cash-application) | Finance & FP&A | Cortex Agents, AI Functions, Openflow, Managed MCP Servers, MCP Gateway |
 | [Access certification assistant](../functions/it-security.md#access-review) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, Openflow |
 | [Privacy DSAR fulfilment](../functions/legal-compliance.md#privacy-dsar) | Legal, Risk & Compliance | Cortex Agents, AI Functions, Openflow, Horizon Governance |
-| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & sourcing | Cortex Agents, AI Functions |
+| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & Sourcing | Cortex Agents, AI Functions |
 | [Lead scoring & next-best-action](../functions/sales-marketing.md#lead-scoring) | Sales & Marketing | AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
 
 ## CoCo use cases (3)

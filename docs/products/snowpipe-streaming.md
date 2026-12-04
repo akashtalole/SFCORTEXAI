@@ -29,12 +29,12 @@ Low-latency row ingestion for events and IoT.
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
 | [Visual quality inspection with images](../industries/manufacturing.md#visual-inspection) | Manufacturing & Industrial | Cortex Agents, AI Functions, Streamlit in Snowflake, Snowpark Container Services |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, AI Functions, Snowflake ML, Openflow, Agents REST API |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | Cortex Agents, AI Functions, Snowflake ML, Managed MCP Servers, MCP Gateway |
-| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real estate & construction | AI Functions, Snowflake ML, Openflow, Agents REST API |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, AI Functions, Snowflake ML, Managed MCP Servers, MCP Gateway |
+| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real Estate & Construction | AI Functions, Snowflake ML, Openflow, Agents REST API |
 | [Real-time recommendations & agentic commerce](../industries/retail-cpg.md#realtime-reco) | Retail & Consumer Goods | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Managed MCP Servers |
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
-| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & live entertainment | Cortex Agents, Snowflake ML, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Agents REST API |
+| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & Live Entertainment | Cortex Agents, Snowflake ML, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms, Agents REST API |
 | [Embedded "ask your data" for SaaS tenants](../industries/technology-saas.md#embedded-analytics) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Agents REST API, Horizon Governance |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Billing dispute resolution assistant](../industries/telecom.md#telco-billing-disputes) | Telecommunications | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Agents REST API |

@@ -34,17 +34,17 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Campaign performance agent](../industries/media-advertising.md#campaign-agent) | Media, Advertising & Entertainment | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, AI Functions, Openflow, Snowpipe Streaming, Agents REST API |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | Cortex Agents, AI Functions, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
-| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, oil & gas | Snowflake CoWork, Cortex Search, AI Functions, Openflow |
-| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional services | Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, AI Functions, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
+| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, Oil & Gas | Snowflake CoWork, Cortex Search, AI Functions, Openflow |
+| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional Services | Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
-| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real estate & construction | Cortex Agents, Snowflake CoWork, AI Functions, Openflow |
-| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real estate & construction | AI Functions, Openflow, Snowpipe Streaming, Agents REST API |
+| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real Estate & Construction | Cortex Agents, Snowflake CoWork, AI Functions, Openflow |
+| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real Estate & Construction | AI Functions, Openflow, Snowpipe Streaming, Agents REST API |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Real-time recommendations & agentic commerce](../industries/retail-cpg.md#realtime-reco) | Retail & Consumer Goods | Cortex Agents, Cortex Search, Openflow, Snowpipe Streaming, Managed MCP Servers |
-| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & live entertainment | Cortex Agents, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
+| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & Live Entertainment | Cortex Agents, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Snowpipe Streaming |
 | [Care analytics & churn prevention](../industries/telecom.md#churn-care) | Telecommunications | Cortex Agents, AI Functions, Openflow, Agents REST API |
 | [Network capacity planning](../industries/telecom.md#capacity-planning) | Telecommunications | Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow, Snowpipe Streaming |
@@ -59,7 +59,7 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [FP&A planning co-pilot](../functions/finance.md#fpa-copilot) | Finance & FP&A | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Workforce & attrition analytics](../functions/hr.md#workforce-analytics) | HR & People | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Openflow |
 | [Vulnerability prioritization agent](../functions/it-security.md#vuln-prioritization) | IT, Security & SOC | Cortex Agents, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
-| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & sourcing | Snowflake CoWork, Cortex Search, AI Functions, Openflow, Marketplace, Sharing & Clean Rooms |
+| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & Sourcing | Snowflake CoWork, Cortex Search, AI Functions, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Lead scoring & next-best-action](../functions/sales-marketing.md#lead-scoring) | Sales & Marketing | AI Functions, Openflow, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
 | [Marketing mix & budget co-pilot](../functions/sales-marketing.md#marketing-mix) | Sales & Marketing | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Inventory optimization assistant](../functions/supply-chain-ops.md#inventory-optimization) | Supply Chain & Procurement | Cortex Agents, Snowflake CoWork, Openflow |

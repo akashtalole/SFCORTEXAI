@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake AI reference architecture boards</title>
+<meta name="description" content="Interactive Snowflake AI reference architecture boards for industries and business functions.">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span>← Documentation</span></a>
+  <div class="spacer"></div>
+  <div class="seg" id="cloud" role="group" aria-label="Cloud"><button data-v="aws" class="on">AWS</button><button data-v="azure">Azure</button><button data-v="gcp">GCP</button></div>
+  <div class="seg" id="theme" role="group" aria-label="Theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div>
+</header>
+<div class="gallery">
+  <h1>AI reference architecture boards</h1>
+  <p class="lead">Each board places a domain's AI use cases on one shared Snowflake platform:
+    sources → cloud integrations → ingest → store &amp; transform → Cortex AI &amp; ML → serve → consume, with
+    Horizon governance across all lanes. Open a board, click any box for details, trace a use case, switch cloud,
+    view, naming, layout shape and theme, then export to SVG, PNG, draw.io or JSON.</p>
+  <input id="q" class="btn" style="width:min(420px,100%);cursor:text" placeholder="Filter boards…" aria-label="Filter boards">
+  <h2>Industries</h2><div class="cards" id="Industry"></div>
+  <h2>Business functions</h2><div class="cards" id="Function"></div>
+</div>
+<script src="boards.js"></script>
+<script>
+(function () {
+  var cloud = "aws", theme = "light", G = ["src","data","ai","serve","con"],
+      C = {src:"#64748b",data:"#0f9d8a",ai:"#2563eb",serve:"#ea7a0c",con:"#db2777"};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function draw() {
+    var q = document.getElementById("q").value.toLowerCase();
+    ["Industry","Function"].forEach(function (k) {
+      document.getElementById(k).innerHTML = SF_BOARDS.boards.filter(function (b) {
+        return b.kind === k && (!q || (b.name + " " + b.ucs.map(function(u){return u.title;}).join(" ")).toLowerCase().indexOf(q) >= 0);
+      }).map(function (b) {
+        var counts = ["sources","ingest","ai","serve","consume"].map(function (l) {
+          var s = {}; b.ucs.forEach(function (u) { u.lanes[l].forEach(function (i) { s[i.p || i.t] = 1; }); }); return Object.keys(s).length; });
+        var mx = Math.max.apply(null, counts);
+        return '<a class="card" href="board.html?board=' + b.slug + '&cloud=' + cloud + (theme !== "light" ? "&theme=" + theme : "") + '">' +
+          "<b>" + esc(b.name) + "</b><small>" + b.ucs.length + " use cases · " + esc(b.ucs.slice(0,3).map(function(u){return u.title;}).join(" · ")) + "…</small>" +
+          '<div class="mini" aria-hidden="true">' + counts.map(function (c, i) { return '<i style="--c:' + C[G[i]] + ';height:' + (30 + 70 * c / mx) + '%"></i>'; }).join("") + "</div></a>";
+      }).join("");
+    });
+  }
+  function seg(id, fn) { document.getElementById(id).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); fn(b.dataset.v); draw(); }); }
+  seg("cloud", function (v) { cloud = v; });
+  seg("theme", function (v) { theme = v; document.documentElement.setAttribute("data-theme", v); });
+  document.getElementById("q").addEventListener("input", draw);
+  draw();
+})();
+</script>
+</body>
+</html>

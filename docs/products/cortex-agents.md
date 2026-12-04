@@ -48,19 +48,19 @@ Managed agent runtime. An orchestrator LLM plans and calls tools under the calle
 | [Campaign performance agent](../industries/media-advertising.md#campaign-agent) | Media, Advertising & Entertainment | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
 | [Natural-language audience & clean-room insights](../industries/media-advertising.md#audience-insights) | Media, Advertising & Entertainment | Snowflake CoWork, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | AI Functions, Snowflake ML, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
-| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional services | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | AI Functions, Snowflake ML, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
+| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional Services | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | AI Functions, Snowflake ML, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Agents REST API |
 | [Grants & procurement document review](../industries/public-sector.md#grants-procurement) | Public Sector | Cortex Search, AI Functions |
 | [Policy research & legislative analysis agent](../industries/public-sector.md#policy-research) | Public Sector | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real estate & construction | Snowflake CoWork, AI Functions, Snowflake ML, Openflow |
+| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real Estate & Construction | Snowflake CoWork, AI Functions, Snowflake ML, Openflow |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Real-time recommendations & agentic commerce](../industries/retail-cpg.md#realtime-reco) | Retail & Consumer Goods | Cortex Search, Snowflake ML, Openflow, Snowpipe Streaming, Managed MCP Servers |
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Store operations assistant](../industries/retail-cpg.md#store-ops-assistant) | Retail & Consumer Goods | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Agents REST API |
-| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & live entertainment | Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
+| [Dynamic ticket pricing assistant](../industries/sports-entertainment.md#dynamic-ticket-pricing) | Sports & Live Entertainment | Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Streamlit in Snowflake |
 | [AI control tower (FinOps & security for agents)](../industries/technology-saas.md#ai-control-tower) | Technology & SaaS | Snowflake CoWork, Cortex Analyst, Semantic Views, Dynamic Tables, Cortex AI Gateway |
 | [Embedded "ask your data" for SaaS tenants](../industries/technology-saas.md#embedded-analytics) | Technology & SaaS | Cortex Analyst, Semantic Views, Snowpipe Streaming, Agents REST API, Horizon Governance |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Analyst, Semantic Views, Snowflake ML, Openflow, Snowpipe Streaming |
@@ -83,7 +83,7 @@ Managed agent runtime. An orchestrator LLM plans and calls tools under the calle
 | [Enterprise self-service analytics](../functions/data-platform.md#self-service-analytics) | Data & Analytics Platform | Snowflake CoWork, Cortex Analyst, Semantic Views, Managed MCP Servers |
 | [Self-healing pipelines](../functions/data-platform.md#pipeline-reliability) | Data & Analytics Platform | Snowflake CoCo, Managed MCP Servers |
 | [Snowflake FinOps agent](../functions/data-platform.md#finops-agent) | Data & Analytics Platform | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
-| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & sustainability | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Streamlit in Snowflake |
+| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & Sustainability | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Streamlit in Snowflake |
 | [Accounts payable invoice automation](../functions/finance.md#invoice-ap-automation) | Finance & FP&A | AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake, Managed MCP Servers |
 | [Cash application & collections](../functions/finance.md#cash-application) | Finance & FP&A | AI Functions, Openflow, Streamlit in Snowflake, Managed MCP Servers, MCP Gateway |
 | [FP&A planning co-pilot](../functions/finance.md#fpa-copilot) | Finance & FP&A | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
@@ -97,8 +97,8 @@ Managed agent runtime. An orchestrator LLM plans and calls tools under the calle
 | [Contract intelligence & obligation tracking](../functions/legal-compliance.md#contract-intelligence) | Legal, Risk & Compliance | Snowflake CoWork, Cortex Search, AI Functions, Openflow |
 | [Privacy DSAR fulfilment](../functions/legal-compliance.md#privacy-dsar) | Legal, Risk & Compliance | AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [Regulatory change management](../functions/legal-compliance.md#reg-change) | Legal, Risk & Compliance | Snowflake CoWork, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
-| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & sourcing | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & sourcing | AI Functions, Streamlit in Snowflake |
+| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & Sourcing | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & Sourcing | AI Functions, Streamlit in Snowflake |
 | [Experimentation analyst](../functions/product-rnd.md#experiment-analysis) | Product & R&D | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowpipe Streaming |
 | [Patent & prior-art landscape](../functions/product-rnd.md#patent-landscape) | Product & R&D | Snowflake CoWork, Cortex Search, AI Functions, Marketplace, Sharing & Clean Rooms |
 | [Account research & meeting prep agent](../functions/sales-marketing.md#account-research) | Sales & Marketing | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |

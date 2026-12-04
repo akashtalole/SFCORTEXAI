@@ -56,17 +56,17 @@ Managed ingestion with connectors, CDC and push Endpoints.
 | [Content metadata enrichment & discovery](../industries/media-advertising.md#content-enrichment) | Media, Advertising & Entertainment | Cortex Search, AI Functions |
 | [Rights, licensing & royalty intelligence](../industries/media-advertising.md#rights-royalties) | Media, Advertising & Entertainment | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, Agents REST API |
-| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, oil & gas | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML |
-| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, oil & gas | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
-| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional services | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
-| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional services | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Managed MCP Servers |
-| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional services | Cortex Agents, Cortex Search, AI Functions, Streamlit in Snowflake |
+| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, Oil & Gas | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML |
+| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, Oil & Gas | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional Services | Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
+| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional Services | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Managed MCP Servers |
+| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional Services | Cortex Agents, Cortex Search, AI Functions, Streamlit in Snowflake |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, AI Functions, Snowflake ML, Streamlit in Snowflake, Horizon Governance |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Agents REST API |
 | [FOIA / public-records request processing](../industries/public-sector.md#foia-records) | Public Sector | Cortex Search, AI Functions, Streamlit in Snowflake, Horizon Governance |
 | [Policy research & legislative analysis agent](../industries/public-sector.md#policy-research) | Public Sector | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
-| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real estate & construction | Cortex Agents, Snowflake CoWork, AI Functions, Snowflake ML |
-| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real estate & construction | AI Functions, Snowflake ML, Snowpipe Streaming, Agents REST API |
+| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real Estate & Construction | Cortex Agents, Snowflake CoWork, AI Functions, Snowflake ML |
+| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real Estate & Construction | AI Functions, Snowflake ML, Snowpipe Streaming, Agents REST API |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
 | [Product catalog search & enrichment](../industries/retail-cpg.md#catalog-enrichment) | Retail & Consumer Goods | Cortex Search, AI Functions |
@@ -74,8 +74,8 @@ Managed ingestion with connectors, CDC and push Endpoints.
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Store operations assistant](../industries/retail-cpg.md#store-ops-assistant) | Retail & Consumer Goods | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Agents REST API |
 | [Voice-of-customer & review intelligence](../industries/retail-cpg.md#voc-reviews) | Retail & Consumer Goods | Snowflake CoWork, AI Functions, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
-| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & live entertainment | Cortex Search, AI Functions, Streamlit in Snowflake |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
+| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & Live Entertainment | Cortex Search, AI Functions, Streamlit in Snowflake |
 | [Product-qualified leads & expansion signals](../industries/technology-saas.md#product-qualified-leads) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Snowpipe Streaming |
 | [Sales call & pipeline intelligence](../industries/technology-saas.md#sales-intelligence) | Technology & SaaS | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Support ticket deflection & agent assist](../industries/technology-saas.md#support-deflection) | Technology & SaaS | Cortex Agents, Cortex Search, AI Functions |
@@ -93,7 +93,7 @@ Managed ingestion with connectors, CDC and push Endpoints.
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Resolution agent with governed actions](../functions/customer-service.md#resolution-actions) | Customer Service & Support | Cortex Agents, Managed MCP Servers, MCP Gateway |
-| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & sustainability | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Streamlit in Snowflake |
+| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & Sustainability | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Streamlit in Snowflake |
 | [Accounts payable invoice automation](../functions/finance.md#invoice-ap-automation) | Finance & FP&A | Cortex Agents, AI Functions, Dynamic Tables, Streamlit in Snowflake, Managed MCP Servers |
 | [Cash application & collections](../functions/finance.md#cash-application) | Finance & FP&A | Cortex Agents, AI Functions, Streamlit in Snowflake, Managed MCP Servers, MCP Gateway |
 | [FP&A planning co-pilot](../functions/finance.md#fpa-copilot) | Finance & FP&A | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Snowflake ML |
@@ -109,8 +109,8 @@ Managed ingestion with connectors, CDC and push Endpoints.
 | [Contract intelligence & obligation tracking](../functions/legal-compliance.md#contract-intelligence) | Legal, Risk & Compliance | Cortex Agents, Snowflake CoWork, Cortex Search, AI Functions |
 | [Privacy DSAR fulfilment](../functions/legal-compliance.md#privacy-dsar) | Legal, Risk & Compliance | Cortex Agents, AI Functions, Streamlit in Snowflake, Horizon Governance |
 | [Regulatory change management](../functions/legal-compliance.md#reg-change) | Legal, Risk & Compliance | Cortex Agents, Snowflake CoWork, Cortex Search, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
-| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & sourcing | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
-| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & sourcing | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML, Marketplace, Sharing & Clean Rooms |
+| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & Sourcing | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & Sourcing | Snowflake CoWork, Cortex Search, AI Functions, Snowflake ML, Marketplace, Sharing & Clean Rooms |
 | [Product feedback synthesis](../functions/product-rnd.md#feature-feedback) | Product & R&D | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Managed MCP Servers |
 | [Account research & meeting prep agent](../functions/sales-marketing.md#account-research) | Sales & Marketing | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Competitive intelligence digest](../functions/sales-marketing.md#competitive-intel) | Sales & Marketing | Snowflake CoWork, Cortex Search, AI Functions |

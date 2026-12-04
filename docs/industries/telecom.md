@@ -2,6 +2,8 @@
 
 Telcos join network telemetry with customer interactions. Cortex AI helps NOC teams and customer care find root causes and act before customers churn.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=telecom">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -46,6 +48,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=network-ops">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -84,6 +88,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=churn-care">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -124,6 +130,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=field-tech">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -163,6 +171,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=telco-billing-disputes">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -200,6 +210,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=capacity-planning">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -239,6 +251,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=b2b-quote-assistant">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

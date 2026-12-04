@@ -12,8 +12,8 @@
 | :material-security: **[IT, Security & SOC](it-security.md)** | [SOC threat-hunting co-pilot](it-security.md#soc-copilot) · [IT service desk triage & resolution](it-security.md#itsm-triage) · [AI usage control tower](it-security.md#ai-governance-tower) · [Vulnerability prioritization agent](it-security.md#vuln-prioritization) · [Access certification assistant](it-security.md#access-review) |
 | :material-truck: **[Supply Chain & Procurement](supply-chain-ops.md)** | [Supplier onboarding & risk screening](supply-chain-ops.md#supplier-onboarding) · [Inventory optimization assistant](supply-chain-ops.md#inventory-optimization) · [Disruption war room](supply-chain-ops.md#disruption-war-room) |
 | :material-database-cog: **[Data & Analytics Platform](data-platform.md)** | [Enterprise self-service analytics](data-platform.md#self-service-analytics) · [AI-generated data catalog & documentation](data-platform.md#data-catalog-enrichment) · [Self-healing pipelines](data-platform.md#pipeline-reliability) · [Data quality triage agent](data-platform.md#dq-agent) · [Snowflake FinOps agent](data-platform.md#finops-agent) |
-| :material-cart-arrow-down: **[Procurement & sourcing](procurement.md)** | [Supplier bid evaluation](procurement.md#rfp-evaluation) · [Supplier risk monitoring](procurement.md#supplier-risk) · [Negotiation preparation brief](procurement.md#negotiation-prep) |
-| :material-leaf: **[ESG & sustainability](esg-sustainability.md)** | [Scope 3 emissions estimation](esg-sustainability.md#scope3-emissions) · [ESG disclosure drafting (CSRD / ISSB)](esg-sustainability.md#esg-disclosure) · [Supplier ESG screening](esg-sustainability.md#supplier-esg) |
+| :material-cart-arrow-down: **[Procurement & Sourcing](procurement.md)** | [Supplier bid evaluation](procurement.md#rfp-evaluation) · [Supplier risk monitoring](procurement.md#supplier-risk) · [Negotiation preparation brief](procurement.md#negotiation-prep) |
+| :material-leaf: **[ESG & Sustainability](esg-sustainability.md)** | [Scope 3 emissions estimation](esg-sustainability.md#scope3-emissions) · [ESG disclosure drafting (CSRD / ISSB)](esg-sustainability.md#esg-disclosure) · [Supplier ESG screening](esg-sustainability.md#supplier-esg) |
 | :material-flask-outline: **[Product & R&D](product-rnd.md)** | [Product feedback synthesis](product-rnd.md#feature-feedback) · [Experimentation analyst](product-rnd.md#experiment-analysis) · [Patent & prior-art landscape](product-rnd.md#patent-landscape) |
 
 ## Pattern coverage
@@ -28,8 +28,8 @@
 | [IT, Security & SOC](it-security.md) | 2 | 3 | 1 | 5 |  | 1 | 1 |
 | [Supply Chain & Procurement](supply-chain-ops.md) |  |  | 1 | 3 |  | 1 | 1 |
 | [Data & Analytics Platform](data-platform.md) |  | 3 | 1 | 4 |  | 1 | 1 |
-| [Procurement & sourcing](procurement.md) | 2 | 1 | 1 | 2 |  | 1 |  |
-| [ESG & sustainability](esg-sustainability.md) | 2 | 2 | 2 | 1 |  |  |  |
+| [Procurement & Sourcing](procurement.md) | 2 | 1 | 1 | 2 |  | 1 |  |
+| [ESG & Sustainability](esg-sustainability.md) | 2 | 2 | 2 | 1 |  |  |  |
 | [Product & R&D](product-rnd.md) | 2 | 2 |  | 1 |  | 1 |  |
 
 ## Product coverage

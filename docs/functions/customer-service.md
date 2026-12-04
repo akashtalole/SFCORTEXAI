@@ -2,6 +2,8 @@
 
 Contact-center and support use cases that span industries.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=customer-service">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -44,6 +46,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=customer-service&amp;uc=agent-assist">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) |
@@ -83,6 +87,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=customer-service&amp;uc=qa-compliance">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
@@ -120,6 +126,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=customer-service&amp;uc=resolution-actions">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -162,6 +170,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=customer-service&amp;uc=voice-analytics">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

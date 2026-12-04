@@ -38,6 +38,14 @@
 
     [:octicons-arrow-right-24: Secure your AI](security/index.md)
 
+-   :material-view-dashboard-variant: **Interactive architecture boards**
+
+    ---
+
+    31 shareable boards (industries and functions): trace use cases, switch AWS / Azure / GCP, simplified or detailed, light or dark, export to SVG, PNG or draw.io.
+
+    [:octicons-arrow-right-24: Open boards](boards.md)
+
 -   :material-filter-variant: **Use-case explorer**
 
     ---

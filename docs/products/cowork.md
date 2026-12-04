@@ -42,13 +42,13 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 | [Campaign performance agent](../industries/media-advertising.md#campaign-agent) | Media, Advertising & Entertainment | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
 | [Natural-language audience & clean-room insights](../industries/media-advertising.md#audience-insights) | Media, Advertising & Entertainment | Cortex Agents, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Rights, licensing & royalty intelligence](../industries/media-advertising.md#rights-royalties) | Media, Advertising & Entertainment | Cortex Analyst, Semantic Views, Cortex Search, AI Functions, Openflow |
-| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, oil & gas | Cortex Search, AI Functions, Snowflake ML, Openflow |
-| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, oil & gas | Cortex Analyst, Semantic Views, Cortex Search, AI Functions, Openflow |
-| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional services | Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
-| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional services | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Managed MCP Servers |
+| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, Oil & Gas | Cortex Search, AI Functions, Snowflake ML, Openflow |
+| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, Oil & Gas | Cortex Analyst, Semantic Views, Cortex Search, AI Functions, Openflow |
+| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional Services | Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
+| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional Services | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Managed MCP Servers |
 | [Policy research & legislative analysis agent](../industries/public-sector.md#policy-research) | Public Sector | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real estate & construction | Cortex Agents, AI Functions, Snowflake ML, Openflow |
-| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real estate & construction | Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real Estate & Construction | Cortex Agents, AI Functions, Snowflake ML, Openflow |
+| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real Estate & Construction | Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
@@ -69,7 +69,7 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 | [Voice-of-customer call analytics](../functions/customer-service.md#voice-analytics) | Customer Service & Support | Cortex Analyst, Semantic Views, AI Functions |
 | [Enterprise self-service analytics](../functions/data-platform.md#self-service-analytics) | Data & Analytics Platform | Cortex Agents, Cortex Analyst, Semantic Views, Managed MCP Servers |
 | [Snowflake FinOps agent](../functions/data-platform.md#finops-agent) | Data & Analytics Platform | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML |
-| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & sustainability | Cortex Analyst, Semantic Views, AI Functions, Marketplace, Sharing & Clean Rooms |
+| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & Sustainability | Cortex Analyst, Semantic Views, AI Functions, Marketplace, Sharing & Clean Rooms |
 | [FP&A planning co-pilot](../functions/finance.md#fpa-copilot) | Finance & FP&A | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |
 | [Spend & contract compliance analytics](../functions/finance.md#spend-analytics) | Finance & FP&A | Cortex Analyst, Semantic Views, Cortex Search, AI Functions, Openflow |
 | [Employee policy & benefits assistant](../functions/hr.md#hr-policy-assistant) | HR & People | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
@@ -77,8 +77,8 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 | [AI usage control tower](../functions/it-security.md#ai-governance-tower) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, Dynamic Tables, Cortex AI Gateway |
 | [Contract intelligence & obligation tracking](../functions/legal-compliance.md#contract-intelligence) | Legal, Risk & Compliance | Cortex Agents, Cortex Search, AI Functions, Openflow |
 | [Regulatory change management](../functions/legal-compliance.md#reg-change) | Legal, Risk & Compliance | Cortex Agents, Cortex Search, Openflow, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
-| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & sourcing | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & sourcing | Cortex Search, AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
+| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & Sourcing | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & Sourcing | Cortex Search, AI Functions, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Experimentation analyst](../functions/product-rnd.md#experiment-analysis) | Product & R&D | Cortex Agents, Cortex Analyst, Semantic Views, Snowpipe Streaming |
 | [Patent & prior-art landscape](../functions/product-rnd.md#patent-landscape) | Product & R&D | Cortex Agents, Cortex Search, AI Functions, Marketplace, Sharing & Clean Rooms |
 | [Product feedback synthesis](../functions/product-rnd.md#feature-feedback) | Product & R&D | Cortex Analyst, Semantic Views, AI Functions, Openflow, Managed MCP Servers |

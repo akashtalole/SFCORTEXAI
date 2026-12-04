@@ -23,9 +23,9 @@ Run agents from your own apps with streaming, threads and background runs.
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowflake ML, Snowpipe Streaming, Dynamic Tables, Marketplace, Sharing & Clean Rooms |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real estate & construction | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real Estate & Construction | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Store operations assistant](../industries/retail-cpg.md#store-ops-assistant) | Retail & Consumer Goods | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | AI Functions, Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms |
 | [Embedded "ask your data" for SaaS tenants](../industries/technology-saas.md#embedded-analytics) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Snowpipe Streaming, Horizon Governance |
 | [Billing dispute resolution assistant](../industries/telecom.md#telco-billing-disputes) | Telecommunications | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Snowpipe Streaming |
 | [Care analytics & churn prevention](../industries/telecom.md#churn-care) | Telecommunications | Cortex Agents, AI Functions, Snowflake ML, Openflow |

@@ -1,6 +1,8 @@
-# ESG & sustainability
+# ESG & Sustainability
 
 Emissions accounting, disclosures and supplier sustainability.
+
+<a class="md-button md-button--primary" href="../../app/board.html?board=esg-sustainability">:material-view-dashboard-variant: Open the interactive architecture board</a>
 
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
@@ -43,6 +45,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=esg-sustainability&amp;uc=scope3-emissions">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
@@ -81,6 +85,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=esg-sustainability&amp;uc=esg-disclosure">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -118,6 +124,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=esg-sustainability&amp;uc=supplier-esg">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

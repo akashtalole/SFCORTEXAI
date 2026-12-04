@@ -2,6 +2,8 @@
 
 Studios analyze massive telemetry, player feedback and economies, often in real time.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=gaming">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -44,6 +46,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=player-feedback">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) |
@@ -81,6 +85,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=liveops-analyst">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -120,6 +126,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=toxicity-moderation">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
@@ -157,6 +165,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=economy-monetization">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

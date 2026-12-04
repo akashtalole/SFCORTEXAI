@@ -20,10 +20,10 @@
 | :material-car: **[Automotive & Mobility](automotive-mobility.md)** | [Connected-vehicle diagnostics assistant](automotive-mobility.md#connected-vehicle) · [Dealer service advisor co-pilot](automotive-mobility.md#dealer-service) · [Warranty claim fraud & quality analytics](automotive-mobility.md#warranty-analytics-auto) · [EV battery health & warranty risk](automotive-mobility.md#ev-battery) · [Recall & field-issue investigation](automotive-mobility.md#recall-investigation) |
 | :material-sprout: **[Agriculture & Food](agriculture-food.md)** | [Agronomy & yield advisor](agriculture-food.md#yield-advisor) · [Food safety & traceability investigations](agriculture-food.md#food-safety-trace) · [Commodity procurement intelligence](agriculture-food.md#commodity-procurement) · [Deforestation-free supply traceability (EUDR)](agriculture-food.md#deforestation-traceability) |
 | :material-gamepad-variant: **[Gaming & Interactive Entertainment](gaming.md)** | [Player feedback & sentiment intelligence](gaming.md#player-feedback) · [Live-ops & economy analyst agent](gaming.md#liveops-analyst) · [Player chat toxicity moderation](gaming.md#toxicity-moderation) · [In-game economy & monetization analyst](gaming.md#economy-monetization) |
-| :material-office-building: **[Real estate & construction](real-estate-construction.md)** | [Lease abstraction & portfolio Q&A](real-estate-construction.md#lease-abstraction) · [Construction project risk co-pilot](real-estate-construction.md#project-risk) · [Smart building energy optimization](real-estate-construction.md#building-energy) |
-| :material-briefcase-account: **[Professional services](professional-services.md)** | [RFP & proposal response agent](professional-services.md#rfp-response) · [Expertise & knowledge reuse finder](professional-services.md#expertise-finder) · [Engagement margin & utilization analyst](professional-services.md#engagement-margin) |
-| :material-pickaxe: **[Mining, oil & gas](natural-resources.md)** | [Well & geological report intelligence](natural-resources.md#well-reports) · [HSE incident analytics & learning](natural-resources.md#safety-incidents) · [Asset integrity & corrosion management](natural-resources.md#asset-integrity) |
-| :material-stadium: **[Sports & live entertainment](sports-entertainment.md)** | [Fan 360 & personalized engagement](sports-entertainment.md#fan-360) · [Dynamic ticket pricing assistant](sports-entertainment.md#dynamic-ticket-pricing) · [Game content tagging & highlights search](sports-entertainment.md#highlights-content) |
+| :material-office-building: **[Real Estate & Construction](real-estate-construction.md)** | [Lease abstraction & portfolio Q&A](real-estate-construction.md#lease-abstraction) · [Construction project risk co-pilot](real-estate-construction.md#project-risk) · [Smart building energy optimization](real-estate-construction.md#building-energy) |
+| :material-briefcase-account: **[Professional Services](professional-services.md)** | [RFP & proposal response agent](professional-services.md#rfp-response) · [Expertise & knowledge reuse finder](professional-services.md#expertise-finder) · [Engagement margin & utilization analyst](professional-services.md#engagement-margin) |
+| :material-pickaxe: **[Mining, Oil & Gas](natural-resources.md)** | [Well & geological report intelligence](natural-resources.md#well-reports) · [HSE incident analytics & learning](natural-resources.md#safety-incidents) · [Asset integrity & corrosion management](natural-resources.md#asset-integrity) |
+| :material-stadium: **[Sports & Live Entertainment](sports-entertainment.md)** | [Fan 360 & personalized engagement](sports-entertainment.md#fan-360) · [Dynamic ticket pricing assistant](sports-entertainment.md#dynamic-ticket-pricing) · [Game content tagging & highlights search](sports-entertainment.md#highlights-content) |
 
 ## Pattern coverage
 
@@ -45,10 +45,10 @@
 | [Automotive & Mobility](automotive-mobility.md) | 3 | 4 | 1 | 1 |  | 3 | 2 |
 | [Agriculture & Food](agriculture-food.md) | 2 | 3 | 2 | 3 |  | 2 |  |
 | [Gaming & Interactive Entertainment](gaming.md) |  | 2 | 2 | 1 |  | 2 | 2 |
-| [Real estate & construction](real-estate-construction.md) | 1 | 1 | 2 | 1 |  | 2 | 1 |
-| [Professional services](professional-services.md) | 2 | 2 |  | 1 |  | 1 |  |
-| [Mining, oil & gas](natural-resources.md) | 2 | 1 | 3 | 1 |  | 2 |  |
-| [Sports & live entertainment](sports-entertainment.md) | 2 |  |  | 1 | 1 | 2 |  |
+| [Real Estate & Construction](real-estate-construction.md) | 1 | 1 | 2 | 1 |  | 2 | 1 |
+| [Professional Services](professional-services.md) | 2 | 2 |  | 1 |  | 1 |  |
+| [Mining, Oil & Gas](natural-resources.md) | 2 | 1 | 3 | 1 |  | 2 |  |
+| [Sports & Live Entertainment](sports-entertainment.md) | 2 |  |  | 1 | 1 | 2 |  |
 
 ## Product coverage
 

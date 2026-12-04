@@ -53,20 +53,20 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Content metadata enrichment & discovery](../industries/media-advertising.md#content-enrichment) | Media, Advertising & Entertainment | Cortex Search, Openflow |
 | [Rights, licensing & royalty intelligence](../industries/media-advertising.md#rights-royalties) | Media, Advertising & Entertainment | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Subscriber churn & win-back](../industries/media-advertising.md#subscriber-churn) | Media, Advertising & Entertainment | Cortex Agents, Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
-| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, oil & gas | Cortex Agents, Snowflake ML, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
-| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, oil & gas | Snowflake CoWork, Cortex Search, Snowflake ML, Openflow |
-| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, oil & gas | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
-| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional services | Cortex Agents, Cortex Search, Openflow, Streamlit in Snowflake |
+| [Asset integrity & corrosion management](../industries/natural-resources.md#asset-integrity) | Mining, Oil & Gas | Cortex Agents, Snowflake ML, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
+| [HSE incident analytics & learning](../industries/natural-resources.md#safety-incidents) | Mining, Oil & Gas | Snowflake CoWork, Cortex Search, Snowflake ML, Openflow |
+| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, Oil & Gas | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [RFP & proposal response agent](../industries/professional-services.md#rfp-response) | Professional Services | Cortex Agents, Cortex Search, Openflow, Streamlit in Snowflake |
 | [Benefits program integrity](../industries/public-sector.md#benefits-integrity) | Public Sector | Cortex Agents, Snowflake ML, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [FOIA / public-records request processing](../industries/public-sector.md#foia-records) | Public Sector | Cortex Search, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [Grants & procurement document review](../industries/public-sector.md#grants-procurement) | Public Sector | Cortex Agents, Cortex Search |
-| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real estate & construction | Cortex Agents, Snowflake CoWork, Snowflake ML, Openflow |
-| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real estate & construction | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
-| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real estate & construction | Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
+| [Construction project risk co-pilot](../industries/real-estate-construction.md#project-risk) | Real Estate & Construction | Cortex Agents, Snowflake CoWork, Snowflake ML, Openflow |
+| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real Estate & Construction | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [Smart building energy optimization](../industries/real-estate-construction.md#building-energy) | Real Estate & Construction | Snowflake ML, Openflow, Snowpipe Streaming, Agents REST API |
 | [Product catalog search & enrichment](../industries/retail-cpg.md#catalog-enrichment) | Retail & Consumer Goods | Cortex Search, Openflow |
 | [Voice-of-customer & review intelligence](../industries/retail-cpg.md#voc-reviews) | Retail & Consumer Goods | Snowflake CoWork, Openflow, Streamlit in Snowflake |
-| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & live entertainment | Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
-| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & live entertainment | Cortex Search, Openflow, Streamlit in Snowflake |
+| [Fan 360 & personalized engagement](../industries/sports-entertainment.md#fan-360) | Sports & Live Entertainment | Snowflake ML, Openflow, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
+| [Game content tagging & highlights search](../industries/sports-entertainment.md#highlights-content) | Sports & Live Entertainment | Cortex Search, Openflow, Streamlit in Snowflake |
 | [Sales call & pipeline intelligence](../industries/technology-saas.md#sales-intelligence) | Technology & SaaS | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Support ticket deflection & agent assist](../industries/technology-saas.md#support-deflection) | Technology & SaaS | Cortex Agents, Cortex Search, Openflow |
 | [Care analytics & churn prevention](../industries/telecom.md#churn-care) | Telecommunications | Cortex Agents, Snowflake ML, Openflow, Agents REST API |
@@ -84,8 +84,8 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Voice-of-customer call analytics](../functions/customer-service.md#voice-analytics) | Customer Service & Support | Snowflake CoWork, Cortex Analyst, Semantic Views |
 | [AI-generated data catalog & documentation](../functions/data-platform.md#data-catalog-enrichment) | Data & Analytics Platform | Snowflake CoCo, dbt Projects on Snowflake, Horizon Governance |
 | [Data quality triage agent](../functions/data-platform.md#dq-agent) | Data & Analytics Platform | Cortex Agents, Managed MCP Servers, Horizon Governance |
-| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & sustainability | Snowflake CoWork, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms |
-| [Supplier ESG screening](../functions/esg-sustainability.md#supplier-esg) | ESG & sustainability | Cortex Search, Marketplace, Sharing & Clean Rooms |
+| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & Sustainability | Snowflake CoWork, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms |
+| [Supplier ESG screening](../functions/esg-sustainability.md#supplier-esg) | ESG & Sustainability | Cortex Search, Marketplace, Sharing & Clean Rooms |
 | [Accounts payable invoice automation](../functions/finance.md#invoice-ap-automation) | Finance & FP&A | Cortex Agents, Openflow, Dynamic Tables, Streamlit in Snowflake, Managed MCP Servers |
 | [Cash application & collections](../functions/finance.md#cash-application) | Finance & FP&A | Cortex Agents, Openflow, Streamlit in Snowflake, Managed MCP Servers, MCP Gateway |
 | [Spend & contract compliance analytics](../functions/finance.md#spend-analytics) | Finance & FP&A | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
@@ -97,8 +97,8 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Contract intelligence & obligation tracking](../functions/legal-compliance.md#contract-intelligence) | Legal, Risk & Compliance | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow |
 | [Privacy DSAR fulfilment](../functions/legal-compliance.md#privacy-dsar) | Legal, Risk & Compliance | Cortex Agents, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [eDiscovery & investigation triage](../functions/legal-compliance.md#ediscovery) | Legal, Risk & Compliance | Cortex Search |
-| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & sourcing | Cortex Agents, Streamlit in Snowflake |
-| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & sourcing | Snowflake CoWork, Cortex Search, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
+| [Supplier bid evaluation](../functions/procurement.md#rfp-evaluation) | Procurement & Sourcing | Cortex Agents, Streamlit in Snowflake |
+| [Supplier risk monitoring](../functions/procurement.md#supplier-risk) | Procurement & Sourcing | Snowflake CoWork, Cortex Search, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Patent & prior-art landscape](../functions/product-rnd.md#patent-landscape) | Product & R&D | Cortex Agents, Snowflake CoWork, Cortex Search, Marketplace, Sharing & Clean Rooms |
 | [Product feedback synthesis](../functions/product-rnd.md#feature-feedback) | Product & R&D | Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow, Managed MCP Servers |
 | [Competitive intelligence digest](../functions/sales-marketing.md#competitive-intel) | Sales & Marketing | Snowflake CoWork, Cortex Search, Openflow |

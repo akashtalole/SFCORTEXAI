@@ -1,6 +1,8 @@
-# Procurement & sourcing
+# Procurement & Sourcing
 
 Sourcing events, supplier risk and negotiations.
+
+<a class="md-button md-button--primary" href="../../app/board.html?board=procurement">:material-view-dashboard-variant: Open the interactive architecture board</a>
 
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
@@ -43,6 +45,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=procurement&amp;uc=rfp-evaluation">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -81,6 +85,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=procurement&amp;uc=supplier-risk">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
@@ -118,6 +124,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=procurement&amp;uc=negotiation-prep">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|

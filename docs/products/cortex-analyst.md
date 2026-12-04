@@ -41,12 +41,12 @@ Natural language → SQL over semantic views.
 | [Campaign performance agent](../industries/media-advertising.md#campaign-agent) | Media, Advertising & Entertainment | Cortex Agents, Snowflake CoWork, Semantic Views, AI Functions, Snowflake ML |
 | [Natural-language audience & clean-room insights](../industries/media-advertising.md#audience-insights) | Media, Advertising & Entertainment | Cortex Agents, Snowflake CoWork, Semantic Views, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Rights, licensing & royalty intelligence](../industries/media-advertising.md#rights-royalties) | Media, Advertising & Entertainment | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions, Openflow |
-| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, oil & gas | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions, Openflow |
-| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional services | Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
-| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional services | Snowflake CoWork, Semantic Views, Cortex Search, Openflow, Managed MCP Servers |
+| [Well & geological report intelligence](../industries/natural-resources.md#well-reports) | Mining, Oil & Gas | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions, Openflow |
+| [Engagement margin & utilization analyst](../industries/professional-services.md#engagement-margin) | Professional Services | Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
+| [Expertise & knowledge reuse finder](../industries/professional-services.md#expertise-finder) | Professional Services | Snowflake CoWork, Semantic Views, Cortex Search, Openflow, Managed MCP Servers |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Agents, Semantic Views, Cortex Search, Openflow, Agents REST API |
 | [Policy research & legislative analysis agent](../industries/public-sector.md#policy-research) | Public Sector | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Openflow |
-| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real estate & construction | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions |
+| [Lease abstraction & portfolio Q&A](../industries/real-estate-construction.md#lease-abstraction) | Real Estate & Construction | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions |
 | [Demand forecasting with explainable narratives](../industries/retail-cpg.md#demand-forecast) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
 | [Markdown & promo pricing co-pilot](../industries/retail-cpg.md#markdown-pricing) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
 | [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Openflow |
@@ -70,8 +70,8 @@ Natural language → SQL over semantic views.
 | [Voice-of-customer call analytics](../functions/customer-service.md#voice-analytics) | Customer Service & Support | Snowflake CoWork, Semantic Views, AI Functions |
 | [Enterprise self-service analytics](../functions/data-platform.md#self-service-analytics) | Data & Analytics Platform | Cortex Agents, Snowflake CoWork, Semantic Views, Managed MCP Servers |
 | [Snowflake FinOps agent](../functions/data-platform.md#finops-agent) | Data & Analytics Platform | Cortex Agents, Snowflake CoWork, Semantic Views, Snowflake ML |
-| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & sustainability | Cortex Agents, Semantic Views, Cortex Search, Openflow, Streamlit in Snowflake |
-| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & sustainability | Snowflake CoWork, Semantic Views, AI Functions, Marketplace, Sharing & Clean Rooms |
+| [ESG disclosure drafting (CSRD / ISSB)](../functions/esg-sustainability.md#esg-disclosure) | ESG & Sustainability | Cortex Agents, Semantic Views, Cortex Search, Openflow, Streamlit in Snowflake |
+| [Scope 3 emissions estimation](../functions/esg-sustainability.md#scope3-emissions) | ESG & Sustainability | Snowflake CoWork, Semantic Views, AI Functions, Marketplace, Sharing & Clean Rooms |
 | [FP&A planning co-pilot](../functions/finance.md#fpa-copilot) | Finance & FP&A | Cortex Agents, Snowflake CoWork, Semantic Views, Snowflake ML, Openflow |
 | [Internal audit & SOX evidence assistant](../functions/finance.md#audit-evidence) | Finance & FP&A | Cortex Agents, Semantic Views, Cortex Search, Openflow |
 | [Spend & contract compliance analytics](../functions/finance.md#spend-analytics) | Finance & FP&A | Snowflake CoWork, Semantic Views, Cortex Search, AI Functions, Openflow |
@@ -80,7 +80,7 @@ Natural language → SQL over semantic views.
 | [AI usage control tower](../functions/it-security.md#ai-governance-tower) | IT, Security & SOC | Cortex Agents, Snowflake CoWork, Semantic Views, Dynamic Tables, Cortex AI Gateway |
 | [Access certification assistant](../functions/it-security.md#access-review) | IT, Security & SOC | Cortex Agents, Semantic Views, Openflow, Streamlit in Snowflake |
 | [SOC threat-hunting co-pilot](../functions/it-security.md#soc-copilot) | IT, Security & SOC | Cortex Agents, Semantic Views, AI Functions, Snowpipe Streaming, Iceberg Tables |
-| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & sourcing | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Openflow |
+| [Negotiation preparation brief](../functions/procurement.md#negotiation-prep) | Procurement & Sourcing | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Openflow |
 | [Experimentation analyst](../functions/product-rnd.md#experiment-analysis) | Product & R&D | Cortex Agents, Snowflake CoWork, Semantic Views, Snowpipe Streaming |
 | [Product feedback synthesis](../functions/product-rnd.md#feature-feedback) | Product & R&D | Snowflake CoWork, Semantic Views, AI Functions, Openflow, Managed MCP Servers |
 | [Account research & meeting prep agent](../functions/sales-marketing.md#account-research) | Sales & Marketing | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Openflow |
