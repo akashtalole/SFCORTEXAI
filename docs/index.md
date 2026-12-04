@@ -22,11 +22,27 @@
 
     [:octicons-arrow-right-24: Browse catalog](industries/index.md)
 
+-   :material-hammer-wrench: **Build AI apps**
+
+    ---
+
+    6 step-by-step builds: ACL-aware RAG, REST agent apps, agents with approved actions, document review, SPCS models and LLMOps.
+
+    [:octicons-arrow-right-24: Start building](build/index.md)
+
+-   :material-shield-lock: **Security & RBAC**
+
+    ---
+
+    Role design, identity, masking and row access for AI, agent tool security, model governance, audit and compliance.
+
+    [:octicons-arrow-right-24: Secure your AI](security/index.md)
+
 -   :material-filter-variant: **Use-case explorer**
 
     ---
 
-    Filter all 145 use cases by **Snowflake product**, type, domain, pattern and autonomy.
+    Filter all 151 use cases by **Snowflake product**, type, domain, pattern and autonomy.
 
     [:octicons-arrow-right-24: Open explorer](explorer.md)
 

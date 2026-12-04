@@ -130,6 +130,23 @@ nav:
       - IT, Security & SOC: functions/it-security.md
       - Supply Chain & Procurement: functions/supply-chain-ops.md
       - Data & Analytics Platform: functions/data-platform.md
+  - Build AI apps:
+      - build/index.md
+      - 1. Governed knowledge assistant: build/governed-rag-app.md
+      - 2. Customer-facing agent app: build/external-agent-app.md
+      - 3. Agent with governed actions: build/agent-with-actions.md
+      - 4. Document review workbench: build/document-review-app.md
+      - 5. Custom model on SPCS: build/spcs-genai-app.md
+      - 6. LLMOps, CI/CD & evals: build/llmops-cicd.md
+  - Security & RBAC:
+      - security/index.md
+      - RBAC model for AI: security/rbac-model.md
+      - Identity & authentication: security/identity-auth.md
+      - Data protection for AI: security/data-protection.md
+      - Agent & tool security: security/agent-tool-security.md
+      - Model governance: security/model-governance.md
+      - Audit, monitoring & response: security/audit-monitoring.md
+      - Compliance mapping: security/compliance.md
   - Use cases:
       - use-cases/index.md
       - 1. Financial close & variance: use-cases/financial-close.md

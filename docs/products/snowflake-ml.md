@@ -4,7 +4,7 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/predictive.md) · [:material-filter: Open in explorer](../explorer.md#product=snowflake-ml)
 
-**27 use cases** use Snowflake ML.
+**28 use cases** use Snowflake ML.
 
 ## Industry use cases (19)
 
@@ -47,3 +47,9 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [Forecasting and anomaly detection with ML functions](../coco/data-science-ml.md#coco-forecasting) | CoCo · Data science & ML | Snowflake CoCo |
 | [Productionize features in the Feature Store](../coco/data-science-ml.md#coco-feature-store) | CoCo · Data science & ML | Snowflake CoCo, Dynamic Tables |
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowpark Container Services, AI Observability & Evals |
+
+## Blueprint use cases (1)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Build: custom model service on SPCS](../build/spcs-genai-app.md) | Build guide | Snowpark Container Services, Horizon Governance |

@@ -2,9 +2,9 @@
 
 Prompt, jailbreak and indirect injection protection.
 
-[:octicons-book-24: Learn more](../governance/security.md) · [:material-filter: Open in explorer](../explorer.md#product=guardrails)
+[:octicons-book-24: Learn more](../security/agent-tool-security.md) · [:material-filter: Open in explorer](../explorer.md#product=guardrails)
 
-**10 use cases** use Cortex AI Guardrails.
+**11 use cases** use Cortex AI Guardrails.
 
 ## Industry use cases (3)
 
@@ -27,10 +27,11 @@ Prompt, jailbreak and indirect injection protection.
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Cortex AI Gateway |
 | [Turn run-books into skills](../coco/operations-reliability.md#coco-runbook-automation) | CoCo · Operations & reliability | Snowflake CoCo |
 
-## Blueprint use cases (4)
+## Blueprint use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, MCP Gateway |

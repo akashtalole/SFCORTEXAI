@@ -4,7 +4,7 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/docintel.md) · [:material-filter: Open in explorer](../explorer.md#product=ai-functions)
 
-**53 use cases** use AI Functions.
+**55 use cases** use AI Functions.
 
 ## Industry use cases (34)
 
@@ -72,9 +72,11 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Create a RAG pipeline and Cortex Search service over documents](../coco/ai-apps-agents.md#coco-rag-service) | CoCo · AI apps & agents | Snowflake CoCo, Cortex Search |
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, Cortex AI Gateway, Cortex AI Guardrails |
 
-## Blueprint use cases (2)
+## Blueprint use cases (4)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | Openflow, Dynamic Tables, Streamlit in Snowflake, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, Openflow, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, Cortex AI Guardrails, Horizon Governance |

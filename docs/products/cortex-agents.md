@@ -4,7 +4,7 @@ Managed agent runtime. An orchestrator LLM plans and calls tools under the calle
 
 [:octicons-book-24: Learn more](../agents/cortex-agents.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-agents)
 
-**75 use cases** use Cortex Agents.
+**78 use cases** use Cortex Agents.
 
 ## Industry use cases (44)
 
@@ -86,10 +86,13 @@ Managed agent runtime. An orchestrator LLM plans and calls tools under the calle
 | [Generate a Streamlit app on top of an agent or semantic view](../coco/ai-apps-agents.md#coco-streamlit-app) | CoCo · AI apps & agents | Snowflake CoCo, Cortex Analyst, Semantic Views, Streamlit in Snowflake, Agents REST API |
 | [Analyze and control AI spend](../coco/performance-cost.md#coco-ai-spend) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, Cortex AI Gateway |
 
-## Blueprint use cases (10)
+## Blueprint use cases (13)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Snowflake CoCo, Semantic Views, Streamlit in Snowflake, AI Observability & Evals, Horizon Governance |
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Snowflake CoWork, Cortex Analyst, Cortex Search, Streamlit in Snowflake, MCP Gateway |
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Analyst, Semantic Views, Cortex Search, Agents REST API, Horizon Governance |
 | [Cross-platform enterprise copilot](../use-cases/cross-platform-copilot.md) | Cross-industry | Managed MCP Servers, Horizon Governance |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search, MCP Gateway |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Snowflake CoCo, Cortex Search, dbt Projects on Snowflake, Cortex AI Gateway, Horizon Governance |

@@ -4,7 +4,7 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 
 [:octicons-book-24: Learn more](../gateway/mcp-gateway.md) · [:material-filter: Open in explorer](../explorer.md#product=mcp-gateway)
 
-**12 use cases** use MCP Gateway.
+**13 use cases** use MCP Gateway.
 
 ## Industry use cases (5)
 
@@ -25,10 +25,11 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 | [IT service desk triage & resolution](../functions/it-security.md#itsm-triage) | IT, Security & SOC | Cortex Agents, Cortex Search, AI Functions, Openflow, Managed MCP Servers |
 | [SOC threat-hunting co-pilot](../functions/it-security.md#soc-copilot) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowpipe Streaming |
 
-## Blueprint use cases (3)
+## Blueprint use cases (4)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, Streamlit in Snowflake |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, Cortex AI Guardrails |

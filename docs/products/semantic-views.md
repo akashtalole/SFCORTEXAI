@@ -4,7 +4,7 @@ Governed business semantics (dimensions, metrics, synonyms, verified queries) fo
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/text2sql.md) · [:material-filter: Open in explorer](../explorer.md#product=semantic-views)
 
-**55 use cases** use Semantic Views.
+**57 use cases** use Semantic Views.
 
 ## Industry use cases (34)
 
@@ -69,10 +69,12 @@ Governed business semantics (dimensions, metrics, synonyms, verified queries) fo
 | [Mine query history to suggest verified queries](../coco/analytics-engineering.md#coco-verified-queries) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Cortex Analyst |
 | [Reconcile metric definitions across BI, dbt and semantic views](../coco/analytics-engineering.md#coco-metric-consistency) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Cortex Analyst, dbt Projects on Snowflake |
 
-## Blueprint use cases (7)
+## Blueprint use cases (9)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Snowflake CoCo, Streamlit in Snowflake, AI Observability & Evals, Horizon Governance |
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Cortex Search, Agents REST API, Horizon Governance |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, MCP Gateway |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Snowflake CoWork, Cortex Search, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, Cortex AI Gateway |

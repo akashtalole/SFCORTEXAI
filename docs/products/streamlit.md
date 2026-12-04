@@ -4,7 +4,7 @@ Python apps running inside Snowflake.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=streamlit)
 
-**13 use cases** use Streamlit in Snowflake.
+**17 use cases** use Streamlit in Snowflake.
 
 ## Industry use cases (10)
 
@@ -33,3 +33,12 @@ Python apps running inside Snowflake.
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Generate a Streamlit app on top of an agent or semantic view](../coco/ai-apps-agents.md#coco-streamlit-app) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Agents REST API |
+
+## Blueprint use cases (4)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Snowflake CoCo, Semantic Views, AI Observability & Evals, Horizon Governance |
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, MCP Gateway |
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Cortex AI Guardrails |

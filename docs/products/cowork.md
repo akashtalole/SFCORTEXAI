@@ -4,7 +4,7 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 
 [:octicons-book-24: Learn more](../platform/cowork-coco.md) · [:material-filter: Open in explorer](../explorer.md#product=cowork)
 
-**47 use cases** use Snowflake CoWork.
+**48 use cases** use Snowflake CoWork.
 
 ## Industry use cases (31)
 
@@ -58,10 +58,11 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 | [Disruption war room](../functions/supply-chain-ops.md#disruption-war-room) | Supply Chain & Procurement | Cortex Agents, Openflow |
 | [Inventory optimization assistant](../functions/supply-chain-ops.md#inventory-optimization) | Supply Chain & Procurement | Cortex Agents, Snowflake ML, Openflow |
 
-## Blueprint use cases (5)
+## Blueprint use cases (6)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Cortex Analyst, Cortex Search, Streamlit in Snowflake, MCP Gateway |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, MCP Gateway |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Semantic Views, Cortex Search, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Cortex AI Gateway |

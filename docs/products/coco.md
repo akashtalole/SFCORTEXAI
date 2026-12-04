@@ -4,7 +4,7 @@ Agentic development assistant (formerly Cortex Code) for Snowsight, CLI and Desk
 
 [:octicons-book-24: Learn more](../coco/overview.md) · [:material-filter: Open in explorer](../explorer.md#product=coco)
 
-**54 use cases** use Snowflake CoCo.
+**55 use cases** use Snowflake CoCo.
 
 ## Function use cases (2)
 
@@ -69,8 +69,9 @@ Agentic development assistant (formerly Cortex Code) for Snowsight, CLI and Desk
 | [Configure replication and failover](../coco/platform-admin.md#coco-replication-dr) | CoCo · Platform administration |  |
 | [User and service-account lifecycle](../coco/platform-admin.md#coco-user-onboarding) | CoCo · Platform administration | Cortex AI Gateway, Horizon Governance |
 
-## Blueprint use cases (1)
+## Blueprint use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Semantic Views, Streamlit in Snowflake, AI Observability & Evals, Horizon Governance |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Cortex Search, dbt Projects on Snowflake, Cortex AI Gateway, Horizon Governance |

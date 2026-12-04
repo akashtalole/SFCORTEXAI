@@ -115,7 +115,7 @@
   group: serve
   keywords: ["spcs"]
   summary: Run containers (model serving, custom services) inside Snowflake.
-  learn: orchestration/interop.md
+  learn: build/spcs-genai-app.md
 - slug: ai-gateway
   name: Cortex AI Gateway
   group: govern
@@ -133,7 +133,7 @@
   group: govern
   keywords: ["guardrail"]
   summary: Prompt, jailbreak and indirect injection protection.
-  learn: governance/security.md
+  learn: security/agent-tool-security.md
 - slug: ai-observability
   name: AI Observability & Evals
   group: govern
@@ -145,4 +145,4 @@
   group: govern
   keywords: ["row access", "masking", "horizon", "classify pii", "pii", "lineage", "rbac"]
   summary: RBAC, masking, row access, tags, lineage and classification.
-  learn: governance/security.md
+  learn: security/index.md

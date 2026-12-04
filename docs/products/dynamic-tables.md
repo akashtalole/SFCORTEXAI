@@ -4,7 +4,7 @@ Declarative, incrementally refreshed pipelines.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=dynamic-tables)
 
-**15 use cases** use Dynamic Tables.
+**17 use cases** use Dynamic Tables.
 
 ## Industry use cases (7)
 
@@ -35,8 +35,10 @@ Declarative, incrementally refreshed pipelines.
 | [Productionize features in the Feature Store](../coco/data-science-ml.md#coco-feature-store) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML |
 | [Speed up long-running dbt builds](../coco/performance-cost.md#coco-dbt-performance) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, dbt Projects on Snowflake |
 
-## Blueprint use cases (1)
+## Blueprint use cases (3)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake, Cortex AI Guardrails |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Cortex AI Gateway, MCP Gateway, Cortex AI Guardrails |

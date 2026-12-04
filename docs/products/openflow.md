@@ -4,7 +4,7 @@ Managed ingestion with connectors, CDC and push Endpoints.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=openflow)
 
-**65 use cases** use Openflow.
+**67 use cases** use Openflow.
 
 ## Industry use cases (46)
 
@@ -84,9 +84,11 @@ Managed ingestion with connectors, CDC and push Endpoints.
 |---|---|---|
 | [Configure Openflow CDC from an operational database](../coco/data-engineering.md#coco-openflow-connector) | CoCo · Data engineering | Snowflake CoCo |
 
-## Blueprint use cases (2)
+## Blueprint use cases (4)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Dynamic Tables, Streamlit in Snowflake, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Supply-chain disruption war room](../use-cases/supply-chain.md) | Manufacturing | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Cortex AI Gateway |

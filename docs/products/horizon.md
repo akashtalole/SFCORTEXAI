@@ -2,9 +2,9 @@
 
 RBAC, masking, row access, tags, lineage and classification.
 
-[:octicons-book-24: Learn more](../governance/security.md) · [:material-filter: Open in explorer](../explorer.md#product=horizon)
+[:octicons-book-24: Learn more](../security/index.md) · [:material-filter: Open in explorer](../explorer.md#product=horizon)
 
-**20 use cases** use Horizon Governance.
+**26 use cases** use Horizon Governance.
 
 ## Industry use cases (5)
 
@@ -37,10 +37,16 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Implement row-level security for multi-tenant data](../coco/governance-security.md#coco-row-access) | CoCo · Governance & security | Snowflake CoCo |
 | [User and service-account lifecycle](../coco/platform-admin.md#coco-user-onboarding) | CoCo · Platform administration | Snowflake CoCo, Cortex AI Gateway |
 
-## Blueprint use cases (4)
+## Blueprint use cases (10)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Snowflake CoCo, Semantic Views, Streamlit in Snowflake, AI Observability & Evals |
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, Streamlit in Snowflake |
+| [Build: custom model service on SPCS](../build/spcs-genai-app.md) | Build guide | Snowflake ML, Snowpark Container Services |
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Agents REST API |
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Cross-platform enterprise copilot](../use-cases/cross-platform-copilot.md) | Cross-industry | Cortex Agents, Managed MCP Servers |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Snowflake CoCo, Cortex Search, dbt Projects on Snowflake, Cortex AI Gateway |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Cortex AI Guardrails |

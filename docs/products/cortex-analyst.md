@@ -4,7 +4,7 @@ Natural language → SQL over semantic views.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/text2sql.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-analyst)
 
-**52 use cases** use Cortex Analyst.
+**54 use cases** use Cortex Analyst.
 
 ## Industry use cases (34)
 
@@ -69,10 +69,12 @@ Natural language → SQL over semantic views.
 | [Mine query history to suggest verified queries](../coco/analytics-engineering.md#coco-verified-queries) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Semantic Views |
 | [Reconcile metric definitions across BI, dbt and semantic views](../coco/analytics-engineering.md#coco-metric-consistency) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Semantic Views, dbt Projects on Snowflake |
 
-## Blueprint use cases (4)
+## Blueprint use cases (6)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Search, Streamlit in Snowflake, MCP Gateway |
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Semantic Views, Cortex Search, Agents REST API, Horizon Governance |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, MCP Gateway |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Cortex AI Gateway |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Openflow |

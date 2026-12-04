@@ -1,5 +1,9 @@
 # Security & guardrails
 
+!!! tip "Full guide"
+    For role design, bootstrap scripts, ACL-aware RAG, tool tiers and audit queries, see the
+    **[Security & RBAC](../security/index.md)** section.
+
 Snowflake's agent security model is **defence in depth**: identity → RBAC on data → governed tools →
 run-time guardrails → gateway policy → audit.
 

@@ -4,7 +4,7 @@ Run agents from your own apps with streaming, threads and background runs.
 
 [:octicons-book-24: Learn more](../agents/rest-api.md) · [:material-filter: Open in explorer](../explorer.md#product=agents-rest-api)
 
-**16 use cases** use Agents REST API.
+**17 use cases** use Agents REST API.
 
 ## Industry use cases (13)
 
@@ -36,8 +36,9 @@ Run agents from your own apps with streaming, threads and background runs.
 |---|---|---|
 | [Generate a Streamlit app on top of an agent or semantic view](../coco/ai-apps-agents.md#coco-streamlit-app) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Streamlit in Snowflake |
 
-## Blueprint use cases (1)
+## Blueprint use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Horizon Governance |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Horizon Governance |

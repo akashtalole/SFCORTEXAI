@@ -4,7 +4,7 @@ Managed hybrid vector and keyword retrieval for RAG.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/rag.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-search)
 
-**50 use cases** use Cortex Search.
+**53 use cases** use Cortex Search.
 
 ## Industry use cases (31)
 
@@ -64,10 +64,13 @@ Managed hybrid vector and keyword retrieval for RAG.
 | [Build a Cortex Agent end to end from the terminal](../coco/ai-apps-agents.md#coco-build-agent) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views |
 | [Create a RAG pipeline and Cortex Search service over documents](../coco/ai-apps-agents.md#coco-rag-service) | CoCo · AI apps & agents | Snowflake CoCo, AI Functions |
 
-## Blueprint use cases (7)
+## Blueprint use cases (10)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Streamlit in Snowflake, MCP Gateway |
+| [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Semantic Views, Agents REST API, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, MCP Gateway |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Snowflake CoCo, dbt Projects on Snowflake, Cortex AI Gateway, Horizon Governance |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Snowflake CoWork, Semantic Views, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
