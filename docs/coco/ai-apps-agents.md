@@ -15,6 +15,8 @@ Use CoCo to build Cortex Search services, Cortex Agents, MCP servers and Streaml
 | [Generate a Streamlit app on top of an agent or semantic view](#coco-streamlit-app) | Analyst, App developer | Snowsight, CLI |
 | [Create and run an agent evaluation suite](#coco-agent-evals) | AI engineer | CLI, Automations |
 | [Build an AI Functions enrichment pipeline](#coco-ai-functions-pipeline) | Data engineer, Analyst | Snowsight, CLI |
+| [Security review of an agent definition](#coco-agent-security-review) | AI engineer, Security engineer | CLI |
+| [Package an agent as a Native App](#coco-native-app-package) | App developer | CLI, Desktop |
 
 ## Build a Cortex Agent end to end from the terminal { #coco-build-agent }
 
@@ -191,3 +193,64 @@ Use CoCo to build Cortex Search services, Cortex Agents, MCP servers and Streaml
 **Learn & build**
 
 - [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/)
+
+## Security review of an agent definition { #coco-agent-security-review }
+
+| | |
+|---|---|
+| **Personas** | AI engineer, Security engineer |
+| **Surfaces** | CLI |
+| **Skills** | Built-in agent skills, Custom security-review skill |
+| **Products** | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoCo`](../products/coco.md) [`Cortex AI Guardrails`](../products/guardrails.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Review AI.AGENTS.SALES_ASSISTANT for least privilege, risky tools and prompt-injection exposure.
+
+**What CoCo does**
+
+1. Reads the agent spec and tool resources
+2. Checks the grants each tool needs vs grants held
+3. Flags owner's-rights tools that take free text
+4. Generates red-team prompts and runs them in DEV
+5. Writes findings with fixes
+
+**Controls**
+
+- Read-only role for review
+- Findings tracked as tickets
+
+**Outcome.** Agents ship with a consistent security bar.
+
+**Learn & build**
+
+- [Docs: CoCo CLI bundled skills](https://docs.snowflake.com/en/user-guide/cortex-code/bundled-skills)
+
+## Package an agent as a Native App { #coco-native-app-package }
+
+| | |
+|---|---|
+| **Personas** | App developer |
+| **Surfaces** | CLI, Desktop |
+| **Skills** | Built-in Native App skills |
+| **Products** | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoCo`](../products/coco.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Native Apps`](../products/native-apps.md) |
+
+!!! example "Example prompt"
+    Package our pricing agent, its semantic view and its Streamlit UI as a Native App for the Marketplace.
+
+**What CoCo does**
+
+1. Creates the application package and manifest
+2. Defines application roles and required privileges
+3. Moves objects into versioned setup scripts
+4. Runs local install tests
+
+**Controls**
+
+- Provider security review
+- Listing approval
+
+**Outcome.** Turns an internal agent into a distributable product.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)

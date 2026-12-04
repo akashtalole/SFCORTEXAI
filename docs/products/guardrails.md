@@ -4,7 +4,7 @@ Prompt, jailbreak and indirect injection protection.
 
 [:octicons-book-24: Learn more](../security/agent-tool-security.md) · [:material-filter: Open in explorer](../explorer.md#product=guardrails)
 
-**11 use cases** use Cortex AI Guardrails.
+**12 use cases** use Cortex AI Guardrails.
 
 ## Industry use cases (3)
 
@@ -20,10 +20,11 @@ Prompt, jailbreak and indirect injection protection.
 |---|---|---|
 | [Employee policy & benefits assistant](../functions/hr.md#hr-policy-assistant) | HR & People | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 
-## CoCo use cases (2)
+## CoCo use cases (3)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Security review of an agent definition](../coco/ai-apps-agents.md#coco-agent-security-review) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Horizon Governance |
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Cortex AI Gateway |
 | [Turn run-books into skills](../coco/operations-reliability.md#coco-runbook-automation) | CoCo · Operations & reliability | Snowflake CoCo |
 

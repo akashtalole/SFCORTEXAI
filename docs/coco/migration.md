@@ -13,6 +13,8 @@ Assess, convert and validate legacy warehouses, ETL and stored procedures.
 | [Convert legacy SQL and stored procedures](#coco-sql-conversion) | Migration engineer | CLI, Desktop |
 | [Modernize legacy ETL (e.g. Informatica) to dbt](#coco-etl-to-dbt) | Migration engineer, Analytics engineer | CLI, Agent SDK |
 | [Validate migrated data and reports](#coco-migration-validation) | Migration engineer, QA | CLI, Cloud agents |
+| [Migrate Spark / PySpark jobs to Snowpark](#coco-spark-to-snowpark) | Data engineer | CLI, Desktop |
+| [Migrate BI semantic layers to semantic views](#coco-bi-migration) | Analytics engineer | CLI |
 
 ## Assess a legacy warehouse for migration { #coco-migration-assessment }
 
@@ -130,3 +132,63 @@ Assess, convert and validate legacy warehouses, ETL and stored procedures.
 **Learn & build**
 
 - [Docs: CoCo CLI bundled skills](https://docs.snowflake.com/en/user-guide/cortex-code/bundled-skills)
+
+## Migrate Spark / PySpark jobs to Snowpark { #coco-spark-to-snowpark }
+
+| | |
+|---|---|
+| **Personas** | Data engineer |
+| **Surfaces** | CLI, Desktop |
+| **Skills** | `migration-guide`, Built-in Snowpark skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`dbt Projects on Snowflake`](../products/dbt-projects.md) |
+
+!!! example "Example prompt"
+    Convert the PySpark jobs in ./jobs to Snowpark Python, keep the same outputs, and add tests comparing row counts and checksums.
+
+**What CoCo does**
+
+1. Inventories jobs and dependencies
+2. Maps DataFrame APIs to Snowpark equivalents
+3. Rewrites UDFs and flags unsupported APIs
+4. Generates comparison tests
+5. Opens a PR with a migration report
+
+**Controls**
+
+- Run against DEV clones
+- Compare outputs before cutover
+
+**Outcome.** Weeks of manual conversion reduced to reviewed PRs.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)
+
+## Migrate BI semantic layers to semantic views { #coco-bi-migration }
+
+| | |
+|---|---|
+| **Personas** | Analytics engineer |
+| **Surfaces** | CLI |
+| **Skills** | Built-in semantic-view skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+
+!!! example "Example prompt"
+    Convert our LookML explores for sales into Snowflake semantic views with the same measures and joins.
+
+**What CoCo does**
+
+1. Parses the BI model definitions
+2. Generates semantic views with synonyms
+3. Creates verified queries from popular dashboards
+4. Diffs metric results against the BI tool
+
+**Controls**
+
+- Metric owners sign off each view
+
+**Outcome.** Reuses existing BI logic for Cortex Analyst and agents.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)

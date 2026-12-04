@@ -2,6 +2,8 @@
 
 Talent, policy and workforce analytics, with strict PII governance.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=hr">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -16,6 +18,7 @@ Talent, policy and workforce analytics, with strict PII governance.
 | [Employee policy & benefits assistant](#hr-policy-assistant) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Workforce & attrition analytics](#workforce-analytics) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 | [Skills-based internal mobility & recruiting](#talent-matching) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`AI Functions`](../products/ai-functions.md) |
+| [Skills inference & learning recommendations](#skills-learning) | [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Employee policy & benefits assistant { #hr-policy-assistant }
 
@@ -42,6 +45,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=hr&amp;uc=hr-policy-assistant">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -82,6 +87,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=hr&amp;uc=workforce-analytics">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
@@ -121,6 +128,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=hr&amp;uc=talent-matching">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
@@ -132,3 +141,43 @@ flowchart LR
 **Related quickstarts**
 
 - [Multi-Index Cortex Search: Build a Retail Catalog Search App](https://www.snowflake.com/en/developers/guides/multi-index-cortex-search-build-a-retail-catalog-search-app/)
+
+## Skills inference & learning recommendations { #skills-learning }
+
+**Problem.** Skills data is stale, so learning offers are generic.
+
+**Value.** Infer skills from roles, projects and CVs, and recommend learning paths with employee consent.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• HRIS<br/>• Project history<br/>• Learning catalog"]
+  ING["<b>② Ingest</b><br/>• Openflow - HRIS"]
+  STO["<b>③ Store & transform</b><br/>• Skills graph with masking"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - skills<br/>• Cortex Search - courses<br/>• AI_COMPLETE - learning plan"]
+  SRV["<b>⑤ Serve</b><br/>• Employee portal via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Employees<br/>• L&D"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=hr&amp;uc=skills-learning">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Agents REST API`](../products/agents-rest-api.md) [`Horizon Governance`](../products/horizon.md) |
+| Cortex AI & ML | AI_EXTRACT - skills · Cortex Search - courses · AI_COMPLETE - learning plan |
+| KPIs | Internal mobility · Course completion |
+
+**Related quickstarts**
+
+- [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)

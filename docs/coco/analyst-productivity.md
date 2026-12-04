@@ -13,6 +13,7 @@ Ad-hoc SQL, notebooks, charts and scheduled insight delivery for analysts.
 | [Build an analysis notebook with charts](#coco-notebook-analysis) | Analyst, Data scientist | Snowsight |
 | [Scheduled KPI insight reports](#coco-scheduled-insights) | Analyst, Business lead | Automations |
 | [Turn a spreadsheet model into governed tables](#coco-spreadsheet-to-model) | Analyst, Finance analyst | Snowsight, Desktop |
+| [Weekly executive KPI briefing](#coco-exec-briefing) | Business analyst | Automations, Snowsight |
 
 ## Natural-language to SQL in Workspaces { #coco-adhoc-sql }
 
@@ -123,6 +124,36 @@ Ad-hoc SQL, notebooks, charts and scheduled insight delivery for analysts.
 - Data owner sign-off
 
 **Outcome.** Shadow spreadsheets become governed data.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Weekly executive KPI briefing { #coco-exec-briefing }
+
+| | |
+|---|---|
+| **Personas** | Business analyst |
+| **Surfaces** | Automations, Snowsight |
+| **Skills** | Built-in analytics skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+
+!!! example "Example prompt"
+    Every Monday at 7am, summarize the business KPIs vs plan with 3 notable drivers and email the leadership list.
+
+**What CoCo does**
+
+1. Queries semantic views for KPIs
+2. Detects notable changes and drivers
+3. Writes a narrative with a chart
+4. Emails recipients via a notification integration
+
+**Controls**
+
+- Read-only role
+- Recipient list reviewed
+
+**Outcome.** Consistent leadership briefings without manual prep.
 
 **Learn & build**
 

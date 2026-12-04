@@ -2,6 +2,8 @@
 
 Manufacturers combine sensor time series with manuals, work orders and quality reports. Agents give technicians and engineers one place to diagnose problems and act.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=manufacturing">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -18,6 +20,7 @@ Manufacturers combine sensor time series with manuals, work orders and quality r
 | [Warranty & field-quality text mining](#warranty-quality) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 | [Supplier risk & disruption response](#supply-disruption) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) |
 | [Engineering knowledge & design-spec search](#engineering-knowledge) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Visual quality inspection with images](#visual-inspection) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Predictive maintenance & technician co-pilot { #predictive-maintenance }
 
@@ -44,6 +47,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=predictive-maintenance">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -86,6 +91,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=golden-batch">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
@@ -125,6 +132,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=warranty-quality">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
@@ -163,6 +172,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=supply-disruption">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -206,6 +217,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=engineering-knowledge">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
@@ -217,3 +230,43 @@ flowchart LR
 **Related quickstarts**
 
 - [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)
+
+## Visual quality inspection with images { #visual-inspection }
+
+**Problem.** Manual inspection is slow and inconsistent across shifts.
+
+**Value.** Classify defect images, link them to process parameters and summarize root-cause hypotheses.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Line camera images<br/>• MES process data<br/>• Defect catalog"]
+  ING["<b>② Ingest</b><br/>• Stage - images<br/>• Snowpipe Streaming - MES"]
+  STO["<b>③ Store & transform</b><br/>• Image metadata and process tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_CLASSIFY - defect type on images<br/>• Custom vision model on SPCS<br/>• Cortex Agent - quality engineer"]
+  SRV["<b>⑤ Serve</b><br/>• Quality dashboard (Streamlit)"]
+  CON["<b>⑥ Consume</b><br/>• Quality engineers<br/>• Line supervisors"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=manufacturing&amp;uc=visual-inspection">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L2 · Act with approval |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Snowpark Container Services`](../products/spcs.md) |
+| Cortex AI & ML | AI_CLASSIFY - defect type on images · Custom vision model on SPCS · Cortex Agent - quality engineer |
+| KPIs | Escape rate · Inspection cost per unit |
+
+**Related quickstarts**
+
+- [Snowflake for Manufacturing: AI & Data Engineering Guides](https://www.snowflake.com/en/developers/guides/manufacturing/)

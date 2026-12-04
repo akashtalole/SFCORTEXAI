@@ -4,400 +4,674 @@
   icon: finance
   intro: Close, planning, spend and audit use cases that apply in every industry.
   use_cases:
-    - id: fpa-copilot
-      title: FP&A planning co-pilot
-      problem: Budget-vs-actual questions and reforecasts consume analyst time every month.
-      value: Natural-language variance analysis over certified finance semantics, with drafted commentary.
-      patterns: [text2sql, agentic, predictive]
-      autonomy: L1
-      sources: [ERP GL, Planning system, HR headcount]
-      ingest: [Openflow CDC]
-      store: [Finance marts]
-      ai: [Semantic view - actuals vs plan, Snowflake ML FORECAST, Cortex Agent - FP&A]
-      serve: [CoWork, Excel / BI]
-      consume: [FP&A, Business finance partners]
-      quickstarts: [analyst, ml_forecast]
-      kpis: [Reforecast cycle time, Forecast accuracy]
-      deep_dive: ../use-cases/financial-close.md
-    - id: invoice-ap-automation
-      title: Accounts payable invoice automation
-      problem: AP clerks key in invoices and chase mismatches by hand.
-      value: Extract invoice fields, 3-way match against POs and receipts, and route exceptions.
-      patterns: [docintel, agentic]
-      autonomy: L2
-      sources: [Supplier invoices PDF, ERP POs and receipts]
-      ingest: [Stage - invoices, Openflow CDC]
-      store: [Dynamic Tables - invoice fields]
-      ai: [AI_EXTRACT - invoice fields, AI_CLASSIFY - exception type, Cortex Agent - exception resolver]
-      serve: [AP exception Streamlit app, ERP via MCP gateway]
-      consume: [AP team, Controllers]
-      quickstarts: [agentic_app]
-      kpis: [Touchless rate, Cost per invoice, Days payable accuracy]
-    - id: spend-analytics
-      title: Spend & contract compliance analytics
-      problem: Off-contract spend and duplicate payments go unnoticed.
-      value: Classify spend lines to a taxonomy, compare them with contract terms, and flag leakage.
-      patterns: [docintel, rag, text2sql]
-      autonomy: L1
-      sources: [AP lines, Contracts, Supplier master]
-      ingest: [Openflow, Stage - contracts]
-      store: [Spend cube]
-      ai: [AI_CLASSIFY - spend taxonomy, AI_EXTRACT - contract terms, Cortex Search - contracts, Semantic view - spend]
-      serve: [CoWork, Procurement dashboards]
-      consume: [Procurement, Finance]
-      quickstarts: [review_hex, analyst]
-      kpis: [Addressable leakage, Contract coverage]
-    - id: audit-evidence
-      title: Internal audit & SOX evidence assistant
-      problem: Auditors spend weeks gathering evidence and testing controls.
-      value: The agent pulls access logs, change tickets and approvals per control and drafts test workpapers.
-      patterns: [agentic, text2sql, rag]
-      autonomy: L1
-      sources: [ACCESS_HISTORY, Change tickets, Control matrix]
-      ingest: [ACCOUNT_USAGE views, Openflow - ITSM]
-      store: [Controls evidence tables]
-      ai: [Semantic view - controls, Cortex Search - policies, Cortex Agent - audit, Code sandbox - sampling]
-      serve: [Audit workbench]
-      consume: [Internal audit, External auditors]
-      quickstarts: [agents]
-      kpis: [Hours per control test, Findings rework]
-
+  - id: fpa-copilot
+    title: FP&A planning co-pilot
+    problem: Budget-vs-actual questions and reforecasts consume analyst time every month.
+    value: Natural-language variance analysis over certified finance semantics, with drafted commentary.
+    patterns: [text2sql, agentic, predictive]
+    autonomy: L1
+    sources: [ERP GL, Planning system, HR headcount]
+    ingest: [Openflow CDC]
+    store: [Finance marts]
+    ai: [Semantic view - actuals vs plan, Snowflake ML FORECAST, Cortex Agent - FP&A]
+    serve: [CoWork, Excel / BI]
+    consume: [FP&A, Business finance partners]
+    quickstarts: [analyst, ml_forecast]
+    kpis: [Reforecast cycle time, Forecast accuracy]
+    deep_dive: ../use-cases/financial-close.md
+  - id: invoice-ap-automation
+    title: Accounts payable invoice automation
+    problem: AP clerks key in invoices and chase mismatches by hand.
+    value: Extract invoice fields, 3-way match against POs and receipts, and route exceptions.
+    patterns: [docintel, agentic]
+    autonomy: L2
+    sources: [Supplier invoices PDF, ERP POs and receipts]
+    ingest: [Stage - invoices, Openflow CDC]
+    store: [Dynamic Tables - invoice fields]
+    ai: [AI_EXTRACT - invoice fields, AI_CLASSIFY - exception type, Cortex Agent - exception resolver]
+    serve: [AP exception Streamlit app, ERP via MCP gateway]
+    consume: [AP team, Controllers]
+    quickstarts: [agentic_app]
+    kpis: [Touchless rate, Cost per invoice, Days payable accuracy]
+  - id: spend-analytics
+    title: Spend & contract compliance analytics
+    problem: Off-contract spend and duplicate payments go unnoticed.
+    value: Classify spend lines to a taxonomy, compare them with contract terms, and flag leakage.
+    patterns: [docintel, rag, text2sql]
+    autonomy: L1
+    sources: [AP lines, Contracts, Supplier master]
+    ingest: [Openflow, Stage - contracts]
+    store: [Spend cube]
+    ai: [AI_CLASSIFY - spend taxonomy, AI_EXTRACT - contract terms, Cortex Search - contracts, Semantic view - spend]
+    serve: [CoWork, Procurement dashboards]
+    consume: [Procurement, Finance]
+    quickstarts: [review_hex, analyst]
+    kpis: [Addressable leakage, Contract coverage]
+  - id: audit-evidence
+    title: Internal audit & SOX evidence assistant
+    problem: Auditors spend weeks gathering evidence and testing controls.
+    value: The agent pulls access logs, change tickets and approvals per control and drafts test workpapers.
+    patterns: [agentic, text2sql, rag]
+    autonomy: L1
+    sources: [ACCESS_HISTORY, Change tickets, Control matrix]
+    ingest: [ACCOUNT_USAGE views, Openflow - ITSM]
+    store: [Controls evidence tables]
+    ai: [Semantic view - controls, Cortex Search - policies, Cortex Agent - audit, Code sandbox - sampling]
+    serve: [Audit workbench]
+    consume: [Internal audit, External auditors]
+    quickstarts: [agents]
+    kpis: [Hours per control test, Findings rework]
+  - id: cash-application
+    title: Cash application & collections
+    problem: Unmatched remittances delay cash posting and inflate DSO.
+    value: Extract remittance details, match them to open invoices and draft collector follow-ups.
+    patterns: [docintel, agentic]
+    autonomy: L2
+    sources: [Bank statements, Remittance emails / PDFs, AR ledger]
+    ingest: [Openflow - bank, Stage]
+    store: [AR tables]
+    ai: [AI_EXTRACT - remittance lines, Cortex Agent - matcher, AI_COMPLETE - dunning email]
+    serve: [AR Streamlit, ERP via MCP gateway]
+    consume: [AR team]
+    quickstarts: [agentic_app]
+    kpis: [Auto-match rate, DSO]
 - slug: hr
   name: HR & People
   icon: account-group
   intro: Talent, policy and workforce analytics, with strict PII governance.
   use_cases:
-    - id: hr-policy-assistant
-      title: Employee policy & benefits assistant
-      problem: HR teams answer the same policy and benefits questions repeatedly.
-      value: Grounded answers from policy documents, personalized by eligibility, with HR escalation.
-      patterns: [rag, text2sql]
-      autonomy: L0
-      sources: [HR policies, Benefits plans, HRIS eligibility]
-      ingest: [Openflow - Workday / SharePoint]
-      store: [Stage - policies, HRIS tables with masking]
-      ai: [Cortex Search - policies, Semantic view - eligibility, Cortex Agent, Cortex AI Guardrails]
-      serve: [Teams / Slack via MCP, CoWork]
-      consume: [Employees, HR business partners]
-      quickstarts: [coco_rag, mcp]
-      kpis: [HR ticket deflection, Answer accuracy]
-    - id: workforce-analytics
-      title: Workforce & attrition analytics
-      problem: Leaders ask ad-hoc headcount and attrition questions that need HR analysts.
-      value: Governed natural-language analytics with an aggregation-only view of sensitive data.
-      patterns: [text2sql, predictive]
-      autonomy: L0
-      sources: [HRIS, Engagement surveys, Payroll]
-      ingest: [Openflow]
-      store: [People marts with row access and masking]
-      ai: [Semantic view - workforce, Snowflake ML - attrition risk, AI_AGG - survey themes]
-      serve: [CoWork]
-      consume: [People leaders, Executives]
-      quickstarts: [analyst, ml_forecast]
-      kpis: [Regretted attrition, Time to insight]
-    - id: talent-matching
-      title: Skills-based internal mobility & recruiting
-      problem: Matching people to roles relies on keywords and recruiter memory.
-      value: Extract skills from CVs and job descriptions, rank matches by semantic similarity, and explain each match.
-      patterns: [docintel, rag]
-      autonomy: L1
-      sources: [CVs, Job descriptions, Learning records]
-      ingest: [Stage uploads, Openflow - ATS]
-      store: [Skills graph tables]
-      ai: [AI_EXTRACT - skills, AI_EMBED + AI_SIMILARITY, AI_COMPLETE - match rationale]
-      serve: [Recruiter app]
-      consume: [Recruiters, Employees]
-      quickstarts: [catalog_search]
-      kpis: [Time to fill, Internal fill rate]
-
+  - id: hr-policy-assistant
+    title: Employee policy & benefits assistant
+    problem: HR teams answer the same policy and benefits questions repeatedly.
+    value: Grounded answers from policy documents, personalized by eligibility, with HR escalation.
+    patterns: [rag, text2sql]
+    autonomy: L0
+    sources: [HR policies, Benefits plans, HRIS eligibility]
+    ingest: [Openflow - Workday / SharePoint]
+    store: [Stage - policies, HRIS tables with masking]
+    ai: [Cortex Search - policies, Semantic view - eligibility, Cortex Agent, Cortex AI Guardrails]
+    serve: [Teams / Slack via MCP, CoWork]
+    consume: [Employees, HR business partners]
+    quickstarts: [coco_rag, mcp]
+    kpis: [HR ticket deflection, Answer accuracy]
+  - id: workforce-analytics
+    title: Workforce & attrition analytics
+    problem: Leaders ask ad-hoc headcount and attrition questions that need HR analysts.
+    value: Governed natural-language analytics with an aggregation-only view of sensitive data.
+    patterns: [text2sql, predictive]
+    autonomy: L0
+    sources: [HRIS, Engagement surveys, Payroll]
+    ingest: [Openflow]
+    store: [People marts with row access and masking]
+    ai: [Semantic view - workforce, Snowflake ML - attrition risk, AI_AGG - survey themes]
+    serve: [CoWork]
+    consume: [People leaders, Executives]
+    quickstarts: [analyst, ml_forecast]
+    kpis: [Regretted attrition, Time to insight]
+  - id: talent-matching
+    title: Skills-based internal mobility & recruiting
+    problem: Matching people to roles relies on keywords and recruiter memory.
+    value: Extract skills from CVs and job descriptions, rank matches by semantic similarity, and explain each match.
+    patterns: [docintel, rag]
+    autonomy: L1
+    sources: [CVs, Job descriptions, Learning records]
+    ingest: [Stage uploads, Openflow - ATS]
+    store: [Skills graph tables]
+    ai: [AI_EXTRACT - skills, AI_EMBED + AI_SIMILARITY, AI_COMPLETE - match rationale]
+    serve: [Recruiter app]
+    consume: [Recruiters, Employees]
+    quickstarts: [catalog_search]
+    kpis: [Time to fill, Internal fill rate]
+  - id: skills-learning
+    title: Skills inference & learning recommendations
+    problem: Skills data is stale, so learning offers are generic.
+    value: Infer skills from roles, projects and CVs, and recommend learning paths with employee consent.
+    patterns: [rag, predictive]
+    autonomy: L0
+    sources: [HRIS, Project history, Learning catalog]
+    ingest: [Openflow - HRIS]
+    store: [Skills graph with masking]
+    ai: [AI_EXTRACT - skills, Cortex Search - courses, AI_COMPLETE - learning plan]
+    serve: [Employee portal via REST API]
+    consume: [Employees, L&D]
+    quickstarts: [coco_rag]
+    kpis: [Internal mobility, Course completion]
 - slug: sales-marketing
   name: Sales & Marketing
   icon: bullhorn
   intro: Revenue-team use cases across pipeline, campaigns and customer insight.
   use_cases:
-    - id: account-research
-      title: Account research & meeting prep agent
-      problem: Reps spend hours researching accounts before meetings.
-      value: The agent combines CRM, product usage, support history and web news into a meeting brief.
-      patterns: [agentic, rag, text2sql]
-      autonomy: L0
-      sources: [CRM, Product usage, Support tickets, Web news]
-      ingest: [Openflow - Salesforce, Snowpipe Streaming]
-      store: [Account 360]
-      ai: [Semantic view - accounts, Cortex Search - tickets and notes, Cortex Agent - web search enabled]
-      serve: [CoWork, CRM via MCP]
-      consume: [Account executives, CSMs]
-      quickstarts: [agents, sales_calls]
-      kpis: [Prep time, Win rate]
-    - id: lead-scoring
-      title: Lead scoring & next-best-action
-      problem: Marketing hands sales too many low-quality leads.
-      value: An ML propensity model with AI-written reasons and suggested outreach.
-      patterns: [predictive, docintel]
-      autonomy: L1
-      sources: [Marketing automation, Web analytics, CRM]
-      ingest: [Openflow, Marketplace data - firmographics]
-      store: [Feature Store]
-      ai: [Snowflake ML - propensity, AI_COMPLETE - reasons and email draft]
-      serve: [CRM fields, Streamlit]
-      consume: [SDRs, Marketing ops]
-      quickstarts: [ml_forecast]
-      kpis: [MQL→SQL conversion, Pipeline per lead]
-    - id: content-generation
-      title: Governed marketing content generation
-      problem: Content teams need on-brand, compliant copy at scale.
-      value: Generate segment-specific copy grounded in product facts, with brand and compliance checks.
-      patterns: [docintel, rag]
-      autonomy: L2
-      sources: [Product catalog, Brand guidelines, Segment data]
-      ingest: [Openflow, Stage - guidelines]
-      store: [Content tables]
-      ai: [Cortex Search - brand and claims library, AI_COMPLETE - copy, AI_FILTER - compliance check]
-      serve: [Approval app, Marketing platform via MCP]
-      consume: [Marketers, Legal review]
-      quickstarts: [streamlit_ai]
-      kpis: [Content throughput, Compliance rejects]
-
+  - id: account-research
+    title: Account research & meeting prep agent
+    problem: Reps spend hours researching accounts before meetings.
+    value: The agent combines CRM, product usage, support history and web news into a meeting brief.
+    patterns: [agentic, rag, text2sql]
+    autonomy: L0
+    sources: [CRM, Product usage, Support tickets, Web news]
+    ingest: [Openflow - Salesforce, Snowpipe Streaming]
+    store: [Account 360]
+    ai: [Semantic view - accounts, Cortex Search - tickets and notes, Cortex Agent - web search enabled]
+    serve: [CoWork, CRM via MCP]
+    consume: [Account executives, CSMs]
+    quickstarts: [agents, sales_calls]
+    kpis: [Prep time, Win rate]
+  - id: lead-scoring
+    title: Lead scoring & next-best-action
+    problem: Marketing hands sales too many low-quality leads.
+    value: An ML propensity model with AI-written reasons and suggested outreach.
+    patterns: [predictive, docintel]
+    autonomy: L1
+    sources: [Marketing automation, Web analytics, CRM]
+    ingest: [Openflow, Marketplace data - firmographics]
+    store: [Feature Store]
+    ai: [Snowflake ML - propensity, AI_COMPLETE - reasons and email draft]
+    serve: [CRM fields, Streamlit]
+    consume: [SDRs, Marketing ops]
+    quickstarts: [ml_forecast]
+    kpis: [MQL→SQL conversion, Pipeline per lead]
+  - id: content-generation
+    title: Governed marketing content generation
+    problem: Content teams need on-brand, compliant copy at scale.
+    value: Generate segment-specific copy grounded in product facts, with brand and compliance checks.
+    patterns: [docintel, rag]
+    autonomy: L2
+    sources: [Product catalog, Brand guidelines, Segment data]
+    ingest: [Openflow, Stage - guidelines]
+    store: [Content tables]
+    ai: [Cortex Search - brand and claims library, AI_COMPLETE - copy, AI_FILTER - compliance check]
+    serve: [Approval app, Marketing platform via MCP]
+    consume: [Marketers, Legal review]
+    quickstarts: [streamlit_ai]
+    kpis: [Content throughput, Compliance rejects]
+  - id: marketing-mix
+    title: Marketing mix & budget co-pilot
+    problem: Budget allocation relies on last-touch attribution.
+    value: Run MMM models and let marketers ask what-if questions about channel budgets.
+    patterns: [predictive, text2sql, agentic]
+    autonomy: L0
+    sources: [Spend by channel, Sales, External factors]
+    ingest: [Openflow, Marketplace]
+    store: [Marketing mart]
+    ai: [Snowflake ML - MMM, Semantic view - spend and ROI, Cortex Agent - planner (code sandbox)]
+    serve: [CoWork]
+    consume: [CMO office, Marketing analysts]
+    quickstarts: [ml_forecast]
+    kpis: [Marketing ROI, Plan cycle time]
+  - id: competitive-intel
+    title: Competitive intelligence digest
+    problem: Win/loss notes, call transcripts and web news on competitors are scattered.
+    value: Extract competitor mentions and objections and publish a weekly battlecard update.
+    patterns: [rag, docintel]
+    autonomy: L0
+    sources: [Call transcripts, CRM win/loss, News]
+    ingest: [Stage - audio, Openflow - CRM]
+    store: [Competitive tables]
+    ai: [AI_TRANSCRIBE, AI_EXTRACT - competitor claims, AI_AGG - weekly digest, Cortex Search - battlecards]
+    serve: [CoWork, Slack]
+    consume: [Sales, Product marketing]
+    quickstarts: [sales_calls]
+    kpis: [Win rate vs competitor, Battlecard freshness]
 - slug: customer-service
   name: Customer Service & Support
   icon: headset
   intro: Contact-center and support use cases that span industries.
   use_cases:
-    - id: agent-assist
-      title: Real-time agent assist & after-call summaries
-      problem: Agents search KBs during calls and write notes afterwards.
-      value: Suggested answers during the interaction, plus auto-summaries and dispositions.
-      patterns: [rag, multimodal]
-      autonomy: L1
-      sources: [Call audio / chat, Knowledge base, Customer 360]
-      ingest: [Snowpipe Streaming, Stage - audio]
-      store: [Interaction tables]
-      ai: [AI_TRANSCRIBE, Cortex Search - KB, AI_SUMMARIZE, AI_CLASSIFY - disposition]
-      serve: [Agent desktop via REST API]
-      consume: [Contact-center agents]
-      quickstarts: [health_payer, telco_aisql]
-      kpis: [AHT, After-call work time]
-    - id: qa-compliance
-      title: 100% interaction QA & compliance scoring
-      problem: QA teams sample about 2% of calls.
-      value: Score every interaction against a rubric and flag compliance breaches for review.
-      patterns: [multimodal, docintel]
-      autonomy: L1
-      sources: [Call recordings, QA rubric]
-      ingest: [Stage - audio]
-      store: [Transcripts, QA scores]
-      ai: [AI_TRANSCRIBE, AI_COMPLETE - rubric scoring, AI_FILTER - compliance phrases]
-      serve: [QA dashboards]
-      consume: [QA analysts, Compliance]
-      quickstarts: [sales_calls]
-      kpis: [QA coverage, Compliance incidents]
-    - id: resolution-actions
-      title: Resolution agent with governed actions
-      problem: Simple resolutions (credits, replacements) wait in queues.
-      value: An agent diagnoses the issue and executes policy-limited actions through the MCP gateway.
-      patterns: [agentic]
-      autonomy: L3
-      sources: [CRM, Billing, Ticketing]
-      ingest: [Openflow]
-      store: [Customer 360]
-      ai: [Cortex Agent - resolution, Policy SP - entitlements]
-      serve: [Support console, SaaS actions via MCP gateway]
-      consume: [Support reps, Customers]
-      quickstarts: [agents, mcp]
-      kpis: [First-contact resolution, Cost per contact]
-      deep_dive: ../use-cases/customer-360-actions.md
-
+  - id: agent-assist
+    title: Real-time agent assist & after-call summaries
+    problem: Agents search KBs during calls and write notes afterwards.
+    value: Suggested answers during the interaction, plus auto-summaries and dispositions.
+    patterns: [rag, multimodal]
+    autonomy: L1
+    sources: [Call audio / chat, Knowledge base, Customer 360]
+    ingest: [Snowpipe Streaming, Stage - audio]
+    store: [Interaction tables]
+    ai: [AI_TRANSCRIBE, Cortex Search - KB, AI_SUMMARIZE, AI_CLASSIFY - disposition]
+    serve: [Agent desktop via REST API]
+    consume: [Contact-center agents]
+    quickstarts: [health_payer, telco_aisql]
+    kpis: [AHT, After-call work time]
+  - id: qa-compliance
+    title: 100% interaction QA & compliance scoring
+    problem: QA teams sample about 2% of calls.
+    value: Score every interaction against a rubric and flag compliance breaches for review.
+    patterns: [multimodal, docintel]
+    autonomy: L1
+    sources: [Call recordings, QA rubric]
+    ingest: [Stage - audio]
+    store: [Transcripts, QA scores]
+    ai: [AI_TRANSCRIBE, AI_COMPLETE - rubric scoring, AI_FILTER - compliance phrases]
+    serve: [QA dashboards]
+    consume: [QA analysts, Compliance]
+    quickstarts: [sales_calls]
+    kpis: [QA coverage, Compliance incidents]
+  - id: resolution-actions
+    title: Resolution agent with governed actions
+    problem: Simple resolutions (credits, replacements) wait in queues.
+    value: An agent diagnoses the issue and executes policy-limited actions through the MCP gateway.
+    patterns: [agentic]
+    autonomy: L3
+    sources: [CRM, Billing, Ticketing]
+    ingest: [Openflow]
+    store: [Customer 360]
+    ai: [Cortex Agent - resolution, Policy SP - entitlements]
+    serve: [Support console, SaaS actions via MCP gateway]
+    consume: [Support reps, Customers]
+    quickstarts: [agents, mcp]
+    kpis: [First-contact resolution, Cost per contact]
+    deep_dive: ../use-cases/customer-360-actions.md
+  - id: voice-analytics
+    title: Voice-of-customer call analytics
+    problem: Supervisors listen to a small sample of calls.
+    value: Transcribe 100% of calls, auto-score them and reveal top contact drivers.
+    patterns: [multimodal, text2sql]
+    autonomy: L0
+    sources: [Call recordings, Case outcomes]
+    ingest: [Stage - audio]
+    store: [Contact analytics tables]
+    ai: [AI_TRANSCRIBE, AI_CLASSIFY - drivers, AI_SENTIMENT, Semantic view - contact center]
+    serve: [CoWork, QA dashboards]
+    consume: [Service leaders]
+    quickstarts: [sales_calls]
+    kpis: [QA coverage, Repeat contact rate]
 - slug: legal-compliance
   name: Legal, Risk & Compliance
   icon: scale-balance
   intro: Contract, regulatory and policy use cases with strong citation requirements.
   use_cases:
-    - id: contract-intelligence
-      title: Contract intelligence & obligation tracking
-      problem: Obligations, renewals and risky clauses are buried in thousands of contracts.
-      value: Extract key terms and obligations, search clauses, and alert on renewals and deviations.
-      patterns: [docintel, rag, agentic]
-      autonomy: L1
-      sources: [Contract repository, Clause library]
-      ingest: [Openflow - SharePoint / CLM]
-      store: [Stage - contracts, Obligations table]
-      ai: [AI_PARSE_DOCUMENT, AI_EXTRACT - terms, Cortex Search - clauses, Cortex Agent - legal]
-      serve: [CoWork, Legal app]
-      consume: [Legal ops, Procurement]
-      quickstarts: [agentic_app, coco_rag]
-      kpis: [Review time per contract, Missed renewals]
-    - id: reg-change
-      title: Regulatory change management
-      problem: New regulations must be mapped to policies and controls quickly.
-      value: Summarize regulatory updates, map them to internal policies, and draft gap analyses.
-      patterns: [rag, agentic]
-      autonomy: L1
-      sources: [Regulator publications, Internal policies, Control library]
-      ingest: [Marketplace data, Openflow]
-      store: [Stage - regulations]
-      ai: [Cortex Search - regulations and policies, Cortex Agent - gap analysis]
-      serve: [GRC tool via MCP, CoWork]
-      consume: [Compliance officers]
-      quickstarts: [agents]
-      kpis: [Time to impact assessment]
-    - id: ediscovery
-      title: eDiscovery & investigation triage
-      problem: Reviewing large communication sets for matters is slow and costly.
-      value: Classify relevance and privilege, cluster themes and summarize threads for reviewers.
-      patterns: [docintel, rag]
-      autonomy: L1
-      sources: [Email exports, Chat exports, Documents]
-      ingest: [Stage uploads]
-      store: [Message tables with legal hold]
-      ai: [AI_CLASSIFY - relevance and privilege, AI_SUMMARIZE, Cortex Search]
-      serve: [Review app]
-      consume: [Legal reviewers]
-      quickstarts: [review_hex]
-      kpis: [Documents reviewed per hour, Review cost]
-
+  - id: contract-intelligence
+    title: Contract intelligence & obligation tracking
+    problem: Obligations, renewals and risky clauses are buried in thousands of contracts.
+    value: Extract key terms and obligations, search clauses, and alert on renewals and deviations.
+    patterns: [docintel, rag, agentic]
+    autonomy: L1
+    sources: [Contract repository, Clause library]
+    ingest: [Openflow - SharePoint / CLM]
+    store: [Stage - contracts, Obligations table]
+    ai: [AI_PARSE_DOCUMENT, AI_EXTRACT - terms, Cortex Search - clauses, Cortex Agent - legal]
+    serve: [CoWork, Legal app]
+    consume: [Legal ops, Procurement]
+    quickstarts: [agentic_app, coco_rag]
+    kpis: [Review time per contract, Missed renewals]
+  - id: reg-change
+    title: Regulatory change management
+    problem: New regulations must be mapped to policies and controls quickly.
+    value: Summarize regulatory updates, map them to internal policies, and draft gap analyses.
+    patterns: [rag, agentic]
+    autonomy: L1
+    sources: [Regulator publications, Internal policies, Control library]
+    ingest: [Marketplace data, Openflow]
+    store: [Stage - regulations]
+    ai: [Cortex Search - regulations and policies, Cortex Agent - gap analysis]
+    serve: [GRC tool via MCP, CoWork]
+    consume: [Compliance officers]
+    quickstarts: [agents]
+    kpis: [Time to impact assessment]
+  - id: ediscovery
+    title: eDiscovery & investigation triage
+    problem: Reviewing large communication sets for matters is slow and costly.
+    value: Classify relevance and privilege, cluster themes and summarize threads for reviewers.
+    patterns: [docintel, rag]
+    autonomy: L1
+    sources: [Email exports, Chat exports, Documents]
+    ingest: [Stage uploads]
+    store: [Message tables with legal hold]
+    ai: [AI_CLASSIFY - relevance and privilege, AI_SUMMARIZE, Cortex Search]
+    serve: [Review app]
+    consume: [Legal reviewers]
+    quickstarts: [review_hex]
+    kpis: [Documents reviewed per hour, Review cost]
+  - id: privacy-dsar
+    title: Privacy DSAR fulfilment
+    problem: Data subject requests require hunting across many systems.
+    value: Locate a person's data with classification tags, compile the response and propose deletions for approval.
+    patterns: [agentic, text2sql]
+    autonomy: L1
+    sources: [Classified tables (tags), Request intake, System inventory]
+    ingest: [Openflow - ticketing]
+    store: [DSAR case tables]
+    ai: [Horizon classification lookup, Cortex Agent - DSAR (SQL tools), AI_COMPLETE - response letter]
+    serve: [Privacy workbench Streamlit]
+    consume: [Privacy office]
+    quickstarts: [horizon]
+    kpis: [Days to fulfil, Requests per FTE]
 - slug: it-security
   name: IT, Security & SOC
   icon: security
   intro: Security analytics, IT operations and data-platform operations use cases.
   use_cases:
-    - id: soc-copilot
-      title: SOC threat-hunting co-pilot
-      problem: Analysts write complex queries over huge log volumes during investigations.
-      value: Natural-language hunting over a security semantic model, with enrichment and an incident narrative.
-      patterns: [text2sql, agentic, streaming]
-      autonomy: L1
-      sources: [EDR / firewall logs, Identity logs, Threat intel]
-      ingest: [Snowpipe Streaming, Marketplace data - threat intel]
-      store: [Security data lake - Iceberg]
-      ai: [Semantic view - security events, Cortex Agent - hunt, Code sandbox - detections, AI_COMPLETE - incident narrative]
-      serve: [SOC console, SOAR via MCP gateway]
-      consume: [SOC analysts]
-      quickstarts: [agents]
-      kpis: [MTTD, MTTR, Analyst queries per incident]
-    - id: itsm-triage
-      title: IT service desk triage & resolution
-      problem: Tickets are misrouted, and known fixes are re-discovered.
-      value: Classify and route tickets, suggest fixes from resolved tickets, and auto-resolve simple requests.
-      patterns: [rag, docintel, agentic]
-      autonomy: L2
-      sources: [ITSM tickets, KB, CMDB]
-      ingest: [Openflow - ServiceNow]
-      store: [Ticket tables]
-      ai: [AI_CLASSIFY - routing, Cortex Search - resolved tickets, Cortex Agent]
-      serve: [ITSM via MCP gateway]
-      consume: [IT support]
-      quickstarts: [coco_rag]
-      kpis: [Mean time to resolve, Auto-resolution rate]
-    - id: ai-governance-tower
-      title: AI usage control tower
-      problem: AI usage spreads across tools without central visibility.
-      value: Monitor gateway, agent and MCP telemetry. Recommend and enforce cost, security and quality policies.
-      patterns: [agentic, text2sql]
-      autonomy: L2
-      sources: [AI Gateway usage, Agent usage, Observability events]
-      ingest: [ACCOUNT_USAGE views]
-      store: [Dynamic Tables - ai-ops]
-      ai: [Semantic view - AI ops, Cortex Agents - FinOps and security]
-      serve: [CoWork, Admin app]
-      consume: [CISO, Platform owners]
-      quickstarts: [ai_cost, guardrails]
-      kpis: [Unmanaged agents, AI spend per outcome]
-      deep_dive: ../use-cases/ai-control-tower.md
-
+  - id: soc-copilot
+    title: SOC threat-hunting co-pilot
+    problem: Analysts write complex queries over huge log volumes during investigations.
+    value: Natural-language hunting over a security semantic model, with enrichment and an incident narrative.
+    patterns: [text2sql, agentic, streaming]
+    autonomy: L1
+    sources: [EDR / firewall logs, Identity logs, Threat intel]
+    ingest: [Snowpipe Streaming, Marketplace data - threat intel]
+    store: [Security data lake - Iceberg]
+    ai: [Semantic view - security events, Cortex Agent - hunt, Code sandbox - detections, AI_COMPLETE - incident narrative]
+    serve: [SOC console, SOAR via MCP gateway]
+    consume: [SOC analysts]
+    quickstarts: [agents]
+    kpis: [MTTD, MTTR, Analyst queries per incident]
+  - id: itsm-triage
+    title: IT service desk triage & resolution
+    problem: Tickets are misrouted, and known fixes are re-discovered.
+    value: Classify and route tickets, suggest fixes from resolved tickets, and auto-resolve simple requests.
+    patterns: [rag, docintel, agentic]
+    autonomy: L2
+    sources: [ITSM tickets, KB, CMDB]
+    ingest: [Openflow - ServiceNow]
+    store: [Ticket tables]
+    ai: [AI_CLASSIFY - routing, Cortex Search - resolved tickets, Cortex Agent]
+    serve: [ITSM via MCP gateway]
+    consume: [IT support]
+    quickstarts: [coco_rag]
+    kpis: [Mean time to resolve, Auto-resolution rate]
+  - id: ai-governance-tower
+    title: AI usage control tower
+    problem: AI usage spreads across tools without central visibility.
+    value: Monitor gateway, agent and MCP telemetry. Recommend and enforce cost, security and quality policies.
+    patterns: [agentic, text2sql]
+    autonomy: L2
+    sources: [AI Gateway usage, Agent usage, Observability events]
+    ingest: [ACCOUNT_USAGE views]
+    store: [Dynamic Tables - ai-ops]
+    ai: [Semantic view - AI ops, Cortex Agents - FinOps and security]
+    serve: [CoWork, Admin app]
+    consume: [CISO, Platform owners]
+    quickstarts: [ai_cost, guardrails]
+    kpis: [Unmanaged agents, AI spend per outcome]
+    deep_dive: ../use-cases/ai-control-tower.md
+  - id: vuln-prioritization
+    title: Vulnerability prioritization agent
+    problem: Scanners produce thousands of CVEs, and teams patch by CVSS alone.
+    value: Combine exploit intelligence, asset criticality and exposure to rank fixes and draft tickets.
+    patterns: [predictive, agentic, rag]
+    autonomy: L1
+    sources: [Scanner findings, Asset inventory, Threat intel (Marketplace)]
+    ingest: [Openflow, Marketplace]
+    store: [Security data lake]
+    ai: [Snowflake ML - exploit likelihood, Cortex Search - advisories, Cortex Agent - vuln analyst]
+    serve: [ITSM via MCP gateway]
+    consume: [Vulnerability management]
+    quickstarts: [agents]
+    kpis: [Mean time to remediate critical, Risk reduced]
+  - id: access-review
+    title: Access certification assistant
+    problem: Managers rubber-stamp quarterly access reviews.
+    value: Summarize each user's access, flag toxic combinations and unused privileges, and recommend revocations.
+    patterns: [text2sql, agentic]
+    autonomy: L1
+    sources: [GRANTS_TO_USERS / IdP groups, Login history, SoD rules]
+    ingest: [ACCOUNT_USAGE views, Openflow - IdP]
+    store: [Access tables]
+    ai: [Semantic view - entitlements, Cortex Agent - reviewer assistant]
+    serve: [Review Streamlit]
+    consume: [Managers, IAM team]
+    quickstarts: [horizon]
+    kpis: [Revocation rate, Review completion time]
 - slug: supply-chain-ops
   name: Supply Chain & Procurement
   icon: truck
   intro: Planning, sourcing and logistics use cases common to product companies.
   use_cases:
-    - id: supplier-onboarding
-      title: Supplier onboarding & risk screening
-      problem: Supplier onboarding involves many documents and manual risk checks.
-      value: Extract certificates and terms, screen against risk data, and summarize for approvers.
-      patterns: [docintel, agentic]
-      autonomy: L2
-      sources: [Supplier documents, Risk data, Sanctions lists]
-      ingest: [Stage uploads, Marketplace data]
-      store: [Supplier master]
-      ai: [AI_EXTRACT - certificates, Cortex Agent - risk screening]
-      serve: [Procurement workflow via MCP]
-      consume: [Procurement, Compliance]
-      quickstarts: [agentic_app]
-      kpis: [Onboarding time, Risk incidents]
-    - id: inventory-optimization
-      title: Inventory optimization assistant
-      problem: Planners balance service levels and working capital with spreadsheets.
-      value: Forecast-driven safety stock, with agent explanations and what-if simulation.
-      patterns: [predictive, agentic]
-      autonomy: L1
-      sources: [Inventory, Demand history, Lead times]
-      ingest: [Openflow]
-      store: [Supply marts]
-      ai: [Snowflake ML FORECAST, Code sandbox - optimization, Cortex Agent - planner]
-      serve: [CoWork, Planning app]
-      consume: [Supply planners]
-      quickstarts: [ml_forecast]
-      kpis: [Inventory turns, Fill rate]
-    - id: disruption-war-room
-      title: Disruption war room
-      problem: Disruption impact analysis takes days.
-      value: Event-triggered impact quantification and scenario simulation.
-      patterns: [streaming, agentic]
-      autonomy: L2
-      sources: [Risk feeds, ERP orders, BOM]
-      ingest: [Openflow Endpoints]
-      store: [Supply tables]
-      ai: [Cortex Agent - impact, Code sandbox - optimization]
-      serve: [CoWork war room]
-      consume: [Supply planners]
-      quickstarts: [agents]
-      kpis: [Time to impact]
-      deep_dive: ../use-cases/supply-chain.md
-
+  - id: supplier-onboarding
+    title: Supplier onboarding & risk screening
+    problem: Supplier onboarding involves many documents and manual risk checks.
+    value: Extract certificates and terms, screen against risk data, and summarize for approvers.
+    patterns: [docintel, agentic]
+    autonomy: L2
+    sources: [Supplier documents, Risk data, Sanctions lists]
+    ingest: [Stage uploads, Marketplace data]
+    store: [Supplier master]
+    ai: [AI_EXTRACT - certificates, Cortex Agent - risk screening]
+    serve: [Procurement workflow via MCP]
+    consume: [Procurement, Compliance]
+    quickstarts: [agentic_app]
+    kpis: [Onboarding time, Risk incidents]
+  - id: inventory-optimization
+    title: Inventory optimization assistant
+    problem: Planners balance service levels and working capital with spreadsheets.
+    value: Forecast-driven safety stock, with agent explanations and what-if simulation.
+    patterns: [predictive, agentic]
+    autonomy: L1
+    sources: [Inventory, Demand history, Lead times]
+    ingest: [Openflow]
+    store: [Supply marts]
+    ai: [Snowflake ML FORECAST, Code sandbox - optimization, Cortex Agent - planner]
+    serve: [CoWork, Planning app]
+    consume: [Supply planners]
+    quickstarts: [ml_forecast]
+    kpis: [Inventory turns, Fill rate]
+  - id: disruption-war-room
+    title: Disruption war room
+    problem: Disruption impact analysis takes days.
+    value: Event-triggered impact quantification and scenario simulation.
+    patterns: [streaming, agentic]
+    autonomy: L2
+    sources: [Risk feeds, ERP orders, BOM]
+    ingest: [Openflow Endpoints]
+    store: [Supply tables]
+    ai: [Cortex Agent - impact, Code sandbox - optimization]
+    serve: [CoWork war room]
+    consume: [Supply planners]
+    quickstarts: [agents]
+    kpis: [Time to impact]
+    deep_dive: ../use-cases/supply-chain.md
 - slug: data-platform
   name: Data & Analytics Platform
   icon: database-cog
   intro: Use cases for data teams themselves. Many are delivered with Snowflake CoCo.
   use_cases:
-    - id: self-service-analytics
-      title: Enterprise self-service analytics
-      problem: The BI backlog grows faster than the team.
-      value: CoWork agents over certified semantic views per domain.
-      patterns: [text2sql, agentic]
-      autonomy: L0
-      sources: [All curated marts]
-      ingest: [Existing pipelines]
-      store: [Certified marts]
-      ai: [Semantic views per domain, Cortex Agents per domain]
-      serve: [CoWork, Teams via MCP]
-      consume: [Business users]
-      quickstarts: [retail_cowork, cowork_multi]
-      kpis: [BI tickets, Self-service adoption]
-    - id: data-catalog-enrichment
-      title: AI-generated data catalog & documentation
-      problem: Undocumented tables slow analysts and reduce agent accuracy.
-      value: CoCo generates descriptions, owners and glossary terms, with steward review.
-      patterns: [docintel]
-      autonomy: L2
-      sources: [Information schema, dbt manifests, Query history]
-      ingest: [ACCOUNT_USAGE views]
-      store: [Object comments, Glossary tables]
-      ai: [CoCo - documentation skill, AI_COMPLETE - descriptions]
-      serve: [Horizon catalog]
-      consume: [Analysts, Data stewards]
-      quickstarts: [coco_foundations]
-      kpis: [Documented object coverage]
-    - id: pipeline-reliability
-      title: Self-healing pipelines
-      problem: On-call engineers fight pipeline breakages at night.
-      value: Diagnose failures and propose fixes as PRs.
-      patterns: [agentic, streaming]
-      autonomy: L2
-      sources: [Task history, DQ results, Git]
-      ingest: [ACCOUNT_USAGE views]
-      store: [Ops tables]
-      ai: [CoCo cloud agents, Cortex Agent - reliability]
-      serve: [Git PRs, Slack via MCP]
-      consume: [Data engineers]
-      quickstarts: [coco_sdk]
-      kpis: [MTTR, After-hours pages]
-      deep_dive: ../use-cases/self-healing-pipelines.md
+  - id: self-service-analytics
+    title: Enterprise self-service analytics
+    problem: The BI backlog grows faster than the team.
+    value: CoWork agents over certified semantic views per domain.
+    patterns: [text2sql, agentic]
+    autonomy: L0
+    sources: [All curated marts]
+    ingest: [Existing pipelines]
+    store: [Certified marts]
+    ai: [Semantic views per domain, Cortex Agents per domain]
+    serve: [CoWork, Teams via MCP]
+    consume: [Business users]
+    quickstarts: [retail_cowork, cowork_multi]
+    kpis: [BI tickets, Self-service adoption]
+  - id: data-catalog-enrichment
+    title: AI-generated data catalog & documentation
+    problem: Undocumented tables slow analysts and reduce agent accuracy.
+    value: CoCo generates descriptions, owners and glossary terms, with steward review.
+    patterns: [docintel]
+    autonomy: L2
+    sources: [Information schema, dbt manifests, Query history]
+    ingest: [ACCOUNT_USAGE views]
+    store: [Object comments, Glossary tables]
+    ai: [CoCo - documentation skill, AI_COMPLETE - descriptions]
+    serve: [Horizon catalog]
+    consume: [Analysts, Data stewards]
+    quickstarts: [coco_foundations]
+    kpis: [Documented object coverage]
+  - id: pipeline-reliability
+    title: Self-healing pipelines
+    problem: On-call engineers fight pipeline breakages at night.
+    value: Diagnose failures and propose fixes as PRs.
+    patterns: [agentic, streaming]
+    autonomy: L2
+    sources: [Task history, DQ results, Git]
+    ingest: [ACCOUNT_USAGE views]
+    store: [Ops tables]
+    ai: [CoCo cloud agents, Cortex Agent - reliability]
+    serve: [Git PRs, Slack via MCP]
+    consume: [Data engineers]
+    quickstarts: [coco_sdk]
+    kpis: [MTTR, After-hours pages]
+    deep_dive: ../use-cases/self-healing-pipelines.md
+  - id: dq-agent
+    title: Data quality triage agent
+    problem: Data metric function alerts fire, but nobody knows the impact or the fix.
+    value: The agent explains failed checks, traces lineage to affected dashboards and suggests fixes.
+    patterns: [agentic, text2sql]
+    autonomy: L1
+    sources: [Data metric function results, Lineage, Query history]
+    ingest: [ACCOUNT_USAGE views]
+    store: [DQ results tables]
+    ai: [Cortex Agent - DQ triage, AI_COMPLETE - impact summary]
+    serve: [Slack / Teams via MCP]
+    consume: [Data engineers, Data owners]
+    quickstarts: [agents]
+    kpis: [Mean time to detect, Mean time to repair]
+  - id: finops-agent
+    title: Snowflake FinOps agent
+    problem: Credit spikes are explained days later.
+    value: Answer cost questions, detect anomalies and recommend warehouse and query fixes.
+    patterns: [text2sql, predictive, agentic]
+    autonomy: L1
+    sources: [METERING_HISTORY, Query history, Budgets]
+    ingest: [ACCOUNT_USAGE views]
+    store: [FinOps mart]
+    ai: [Semantic view - cost, ANOMALY_DETECTION - credits, Cortex Agent - FinOps]
+    serve: [CoWork, Alerts]
+    consume: [Platform team, Finance]
+    quickstarts: [ai_cost]
+    kpis: [Credits per workload, Anomalies caught]
+- slug: procurement
+  name: Procurement & Sourcing
+  icon: cart-arrow-down
+  intro: Sourcing events, supplier risk and negotiations.
+  use_cases:
+  - id: rfp-evaluation
+    title: Supplier bid evaluation
+    problem: Comparing supplier bids across long documents is slow and inconsistent.
+    value: Extract bid terms into a comparison matrix, score them against criteria and flag deviations.
+    patterns: [docintel, agentic]
+    autonomy: L1
+    sources: [Supplier bids, RFQ criteria]
+    ingest: [Stage - bids]
+    store: [Sourcing event tables]
+    ai: [AI_EXTRACT - prices and terms, AI_COMPLETE - deviation notes, Cortex Agent - evaluator]
+    serve: [Sourcing Streamlit]
+    consume: [Category managers]
+    quickstarts: [agentic_app]
+    kpis: [Cycle time per event, Savings]
+  - id: supplier-risk
+    title: Supplier risk monitoring
+    problem: Supplier distress and sanctions hits are noticed too late.
+    value: Monitor financial, news and ESG signals per supplier and summarize risk changes weekly.
+    patterns: [rag, predictive]
+    autonomy: L1
+    sources: [Supplier master, Risk data (Marketplace), News]
+    ingest: [Marketplace, Openflow]
+    store: [Supplier risk tables]
+    ai: [Cortex Search - news, Snowflake ML - risk score, AI_AGG - weekly digest]
+    serve: [CoWork, Alerts]
+    consume: [Procurement risk]
+    quickstarts: [agents]
+    kpis: [Risk events caught early, Single-source exposure]
+  - id: negotiation-prep
+    title: Negotiation preparation brief
+    problem: Buyers enter negotiations without full spend and performance history.
+    value: Generate a brief with spend, price trends, performance and contract levers per supplier.
+    patterns: [text2sql, rag, agentic]
+    autonomy: L0
+    sources: [Spend cube, Contracts, Supplier scorecards]
+    ingest: [Openflow]
+    store: [Procurement mart]
+    ai: [Semantic view - spend, Cortex Search - contracts, Cortex Agent - negotiation prep]
+    serve: [CoWork]
+    consume: [Buyers]
+    quickstarts: [analyst]
+    kpis: [Negotiated savings, Prep time]
+- slug: esg-sustainability
+  name: ESG & Sustainability
+  icon: leaf
+  intro: Emissions accounting, disclosures and supplier sustainability.
+  use_cases:
+  - id: scope3-emissions
+    title: Scope 3 emissions estimation
+    problem: Scope 3 relies on spend-based guesses and supplier surveys.
+    value: Classify spend to emission factors, ingest supplier PCFs and compute auditable emissions.
+    patterns: [docintel, text2sql]
+    autonomy: L1
+    sources: [AP spend, Supplier PCF documents, Emission factor databases (Marketplace)]
+    ingest: [Marketplace, Stage]
+    store: [Emissions ledger]
+    ai: [AI_CLASSIFY - spend category, AI_EXTRACT - PCF values, Semantic view - emissions]
+    serve: [CoWork, Disclosure tooling]
+    consume: [Sustainability team]
+    quickstarts: [review_hex]
+    kpis: [Primary-data coverage, Close time]
+  - id: esg-disclosure
+    title: ESG disclosure drafting (CSRD / ISSB)
+    problem: Disclosure drafting pulls data and narrative from dozens of owners.
+    value: Map datapoints to standards, check completeness and draft narrative sections with citations.
+    patterns: [rag, text2sql, agentic]
+    autonomy: L1
+    sources: [ESG datapoints, Policies, Prior reports]
+    ingest: [Openflow, Stage]
+    store: [Disclosure tables]
+    ai: [Cortex Search - policies and reports, Semantic view - ESG metrics, Cortex Agent - disclosure drafter]
+    serve: [Review Streamlit]
+    consume: [Sustainability and finance]
+    quickstarts: [agents]
+    kpis: [Datapoint completeness, Drafting time]
+  - id: supplier-esg
+    title: Supplier ESG screening
+    problem: Supplier questionnaires are long and rarely compared.
+    value: Extract answers, score against policy, and flag missing evidence and controversies.
+    patterns: [docintel, rag]
+    autonomy: L1
+    sources: [Supplier questionnaires, Certificates, Controversy news]
+    ingest: [Stage, Marketplace]
+    store: [Supplier ESG tables]
+    ai: [AI_EXTRACT - answers, Cortex Search - controversies, AI_CLASSIFY - risk tier]
+    serve: [Procurement portal]
+    consume: [Procurement, Sustainability]
+    quickstarts: [agentic_app]
+    kpis: [Suppliers screened, High-risk suppliers engaged]
+- slug: product-rnd
+  name: Product & R&D
+  icon: flask-outline
+  intro: Product feedback, experimentation and technical knowledge.
+  use_cases:
+  - id: feature-feedback
+    title: Product feedback synthesis
+    problem: Feedback is spread across tickets, reviews, calls and community posts.
+    value: Cluster feedback into themes linked to accounts and revenue, and draft PRD inputs.
+    patterns: [rag, text2sql]
+    autonomy: L0
+    sources: [Support tickets, App reviews, Call transcripts, CRM]
+    ingest: [Openflow, Stage - audio]
+    store: [Feedback tables]
+    ai: [AI_CLASSIFY - themes, AI_AGG - theme summaries, Semantic view - feedback x revenue]
+    serve: [CoWork, Product tools via MCP]
+    consume: [Product managers]
+    quickstarts: [review_hex]
+    kpis: [Time to insight, Roadmap items backed by data]
+  - id: experiment-analysis
+    title: Experimentation analyst
+    problem: A/B test analysis waits on scarce data scientists.
+    value: Compute experiment results with guardrail metrics and explain them in plain language.
+    patterns: [text2sql, predictive]
+    autonomy: L0
+    sources: [Exposure and event logs, Metric definitions]
+    ingest: [Snowpipe Streaming]
+    store: [Experiment tables]
+    ai: [Semantic view - experiment metrics, Cortex Agent - stats (code sandbox)]
+    serve: [CoWork, Notebooks]
+    consume: [Product teams]
+    quickstarts: [analyst]
+    kpis: [Experiments analyzed per week, Analysis errors]
+  - id: patent-landscape
+    title: Patent & prior-art landscape
+    problem: Prior-art searches are expensive and slow.
+    value: Search patents semantically, cluster them by technology and summarize white space.
+    patterns: [rag, agentic]
+    autonomy: L0
+    sources: [Patent databases (Marketplace), Invention disclosures]
+    ingest: [Marketplace, Stage]
+    store: [IP tables]
+    ai: [Cortex Search - patents, AI_CLASSIFY - technology clusters, Cortex Agent - IP analyst]
+    serve: [CoWork]
+    consume: [R&D, IP counsel]
+    quickstarts: [coco_rag]
+    kpis: [Search cost, Time to landscape]

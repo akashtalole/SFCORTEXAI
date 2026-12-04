@@ -13,6 +13,7 @@ Find expensive queries, right-size warehouses and control AI spend.
 | [Right-size warehouses and schedules](#coco-warehouse-rightsizing) | Platform engineer, FinOps | CLI, Automations |
 | [Speed up long-running dbt builds](#coco-dbt-performance) | Analytics engineer | CLI, Cloud agents |
 | [Analyze and control AI spend](#coco-ai-spend) | FinOps, Platform owner | Snowsight, Automations |
+| [Build cost attribution by team and app](#coco-cost-attribution) | Platform engineer, FinOps | Snowsight, Automations |
 
 ## Diagnose and optimize slow queries { #coco-query-optimization }
 
@@ -130,3 +131,32 @@ Find expensive queries, right-size warehouses and control AI spend.
 **Learn & build**
 
 - [Cortex AI Cost Dashboard](https://www.snowflake.com/en/developers/guides/ai-cost-dashboard/)
+
+## Build cost attribution by team and app { #coco-cost-attribution }
+
+| | |
+|---|---|
+| **Personas** | Platform engineer, FinOps |
+| **Surfaces** | Snowsight, Automations |
+| **Skills** | Built-in cost skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Attribute last month's credits to teams using query tags, warehouses and object tags, and create a showback dashboard.
+
+**What CoCo does**
+
+1. Analyzes tagging coverage
+2. Builds attribution views with allocation rules
+3. Creates a Streamlit showback app
+4. Proposes tagging fixes for untagged spend
+
+**Controls**
+
+- Finance agrees on allocation rules
+
+**Outcome.** Transparent showback and fewer cost surprises.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)

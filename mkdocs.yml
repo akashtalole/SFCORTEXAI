@@ -55,6 +55,7 @@ nav:
           - Predictive ML + GenAI: reference-architectures/patterns/predictive.md
           - Real-time / event-driven: reference-architectures/patterns/streaming.md
       - Quickstarts index: reference-architectures/quickstarts.md
+  - Boards: boards.md
   - Explorer: explorer.md
   - Products:
       - products/index.md
@@ -120,6 +121,10 @@ nav:
       - Automotive & Mobility: industries/automotive-mobility.md
       - Agriculture & Food: industries/agriculture-food.md
       - Gaming & Interactive Entertainment: industries/gaming.md
+      - Real Estate & Construction: industries/real-estate-construction.md
+      - Professional Services: industries/professional-services.md
+      - Mining, Oil & Gas: industries/natural-resources.md
+      - Sports & Live Entertainment: industries/sports-entertainment.md
   - Functions:
       - functions/index.md
       - Finance & FP&A: functions/finance.md
@@ -130,6 +135,9 @@ nav:
       - IT, Security & SOC: functions/it-security.md
       - Supply Chain & Procurement: functions/supply-chain-ops.md
       - Data & Analytics Platform: functions/data-platform.md
+      - Procurement & Sourcing: functions/procurement.md
+      - ESG & Sustainability: functions/esg-sustainability.md
+      - Product & R&D: functions/product-rnd.md
   - Build AI apps:
       - build/index.md
       - 1. Governed knowledge assistant: build/governed-rag-app.md

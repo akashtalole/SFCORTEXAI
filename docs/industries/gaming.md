@@ -2,6 +2,8 @@
 
 Studios analyze massive telemetry, player feedback and economies, often in real time.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=gaming">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -15,6 +17,8 @@ Studios analyze massive telemetry, player feedback and economies, often in real 
 |---|---|---|---|
 | [Player feedback & sentiment intelligence](#player-feedback) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) | L0 · Inform | [`AI Functions`](../products/ai-functions.md) |
 | [Live-ops & economy analyst agent](#liveops-analyst) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Player chat toxicity moderation](#toxicity-moderation) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L2 · Act with approval | [`AI Functions`](../products/ai-functions.md) |
+| [In-game economy & monetization analyst](#economy-monetization) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 
 ## Player feedback & sentiment intelligence { #player-feedback }
 
@@ -41,6 +45,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=player-feedback">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -80,6 +86,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=liveops-analyst">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -87,6 +95,86 @@ flowchart LR
 | Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) |
 | Cortex AI & ML | Semantic view - player metrics · ANOMALY_DETECTION · Cortex Agent |
 | KPIs | D7 retention · ARPDAU |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/)
+
+## Player chat toxicity moderation { #toxicity-moderation }
+
+**Problem.** Toxic chat drives players away, and human moderation can't scale.
+
+**Value.** Classify chat in near real time, escalate severe cases and summarize offender history for moderators.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• In-game chat<br/>• Reports<br/>• Sanction history"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming"]
+  STO["<b>③ Store & transform</b><br/>• Chat event tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_CLASSIFY - toxicity categories<br/>• AI_COMPLETE - case summary"]
+  SRV["<b>⑤ Serve</b><br/>• Moderation console (Streamlit)<br/>• Game backend via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Trust & safety"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=toxicity-moderation">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
+| Autonomy | L2 · Act with approval |
+| Products | [`AI Functions`](../products/ai-functions.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | AI_CLASSIFY - toxicity categories · AI_COMPLETE - case summary |
+| KPIs | Time to action · Repeat offense rate |
+
+**Related quickstarts**
+
+- [Build an AI Assistant for Telco using AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-telco-with-aisql-and-snowflake-intelligence/)
+
+## In-game economy & monetization analyst { #economy-monetization }
+
+**Problem.** Designers can't easily see inflation, sinks and sources in the economy, or offer performance.
+
+**Value.** Ask questions in natural language over economy telemetry, with anomaly alerts on currency flows.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Economy transactions<br/>• Store purchases<br/>• Player segments"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming"]
+  STO["<b>③ Store & transform</b><br/>• Economy mart"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Semantic view - economy<br/>• Cortex Analyst<br/>• ANOMALY_DETECTION - currency flows"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Slack alerts"]
+  CON["<b>⑥ Consume</b><br/>• Economy designers<br/>• Monetization"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=gaming&amp;uc=economy-monetization">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) |
+| Cortex AI & ML | Semantic view - economy · Cortex Analyst · ANOMALY_DETECTION - currency flows |
+| KPIs | ARPDAU · Economy health index |
 
 **Related quickstarts**
 

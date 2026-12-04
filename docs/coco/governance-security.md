@@ -14,6 +14,8 @@ Classify data, author policies, audit access and harden accounts.
 | [Implement row-level security for multi-tenant data](#coco-row-access) | Data engineer, Security engineer | CLI |
 | [Account security posture review](#coco-security-posture) | Security engineer | CLI, Automations |
 | [Enable AI guardrails and gateway policies](#coco-guardrails-setup) | Platform owner | CLI |
+| [Roll out network and authentication policies](#coco-network-policy-rollout) | Security engineer | CLI |
+| [Find PII leaking into AI prompts and logs](#coco-pii-in-prompts) | Security engineer, Privacy | CLI, Automations |
 
 ## Classify sensitive data and apply masking policies { #coco-classify-mask }
 
@@ -159,3 +161,63 @@ Classify data, author policies, audit access and harden accounts.
 **Learn & build**
 
 - [AI Guardrails with Snowflake Cortex REST API](https://www.snowflake.com/en/developers/guides/cortex-rest-api-guardrails/)
+
+## Roll out network and authentication policies { #coco-network-policy-rollout }
+
+| | |
+|---|---|
+| **Personas** | Security engineer |
+| **Surfaces** | CLI |
+| **Skills** | Built-in security skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Move all service users to key-pair auth with user-level network policies and block password sign-in for them.
+
+**What CoCo does**
+
+1. Inventories users by type and authentication method
+2. Generates key-pair rotation steps and policies
+3. Creates a phased rollout plan
+4. Verifies via login history
+
+**Controls**
+
+- Change window with rollback
+- Break-glass tested
+
+**Outcome.** Removes a top source of credential risk.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Find PII leaking into AI prompts and logs { #coco-pii-in-prompts }
+
+| | |
+|---|---|
+| **Personas** | Security engineer, Privacy |
+| **Surfaces** | CLI, Automations |
+| **Skills** | Built-in governance skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`AI Functions`](../products/ai-functions.md) [`AI Observability & Evals`](../products/ai-observability.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Check whether any AI_COMPLETE calls or agent traces in the last 30 days included unmasked PII columns.
+
+**What CoCo does**
+
+1. Joins access history with classification tags
+2. Scans observability events for PII patterns
+3. Lists apps and roles at risk
+4. Proposes masking or redaction fixes
+
+**Controls**
+
+- Read-only role
+- Findings go to the privacy office
+
+**Outcome.** Closes a common AI privacy gap.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)

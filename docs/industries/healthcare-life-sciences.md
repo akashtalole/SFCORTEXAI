@@ -2,6 +2,8 @@
 
 Payers, providers and pharma face strict privacy rules (HIPAA, GxP) and vast unstructured clinical text. Patterns here emphasize PHI masking, region-pinned models and human-in-the-loop decisions.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=healthcare-life-sciences">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -18,6 +20,8 @@ Payers, providers and pharma face strict privacy rules (HIPAA, GxP) and vast uns
 | [Clinical trial design & site-selection assistant](#clinical-trials) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Pharmacovigilance adverse-event extraction](#pharmacovigilance) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Clinical documentation summarization](#provider-documentation) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Medical coding assistant (ICD-10 / CPT)](#medical-coding) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Scientific literature & target discovery agent](#literature-discovery) | [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Payer contact-center agent { #payer-contact-center }
 
@@ -44,6 +48,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=payer-contact-center">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -83,6 +89,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=prior-auth">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -126,6 +134,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=clinical-trials">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -166,6 +176,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=pharmacovigilance">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) |
@@ -205,6 +217,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=provider-documentation">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
@@ -216,3 +230,84 @@ flowchart LR
 **Related quickstarts**
 
 - [Building an AI Agent for Healthcare (payer contact center)](https://www.snowflake.com/en/developers/guides/ai-agent-health-payers-cc/)
+
+## Medical coding assistant (ICD-10 / CPT) { #medical-coding }
+
+**Problem.** Coders read long encounter notes, and denials come from under- or mis-coding.
+
+**Value.** Suggest codes with evidence spans from the note, flag documentation gaps and route complex charts.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Encounter notes (EHR)<br/>• Code sets<br/>• Payer rules"]
+  ING["<b>② Ingest</b><br/>• Openflow - EHR / HL7 FHIR"]
+  STO["<b>③ Store & transform</b><br/>• Encounters with PHI policies"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - diagnoses and procedures<br/>• Cortex Search - code descriptions<br/>• AI_COMPLETE - code suggestions with evidence"]
+  SRV["<b>⑤ Serve</b><br/>• Coder workbench (Streamlit)"]
+  CON["<b>⑥ Consume</b><br/>• Coders<br/>• CDI specialists"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=medical-coding">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | AI_EXTRACT - diagnoses and procedures · Cortex Search - code descriptions · AI_COMPLETE - code suggestions with evidence |
+| KPIs | Coder throughput · Denial rate |
+
+**Related quickstarts**
+
+- [Building an AI Agent for Healthcare (payer contact center)](https://www.snowflake.com/en/developers/guides/ai-agent-health-payers-cc/)
+
+## Scientific literature & target discovery agent { #literature-discovery }
+
+**Problem.** Scientists can't keep up with papers, patents and internal assay results.
+
+**Value.** An agent searches literature and internal data, extracts entities and summarizes evidence for target hypotheses.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• PubMed / patents (Marketplace)<br/>• ELN notes<br/>• Assay results"]
+  ING["<b>② Ingest</b><br/>• Marketplace<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Research knowledge tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - genes and compounds<br/>• Cortex Search - literature<br/>• Semantic view - assays<br/>• Cortex Agent - research"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Notebooks"]
+  CON["<b>⑥ Consume</b><br/>• Discovery scientists"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=healthcare-life-sciences&amp;uc=literature-discovery">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
+| Cortex AI & ML | AI_EXTRACT - genes and compounds · Cortex Search - literature · Semantic view - assays · Cortex Agent - research |
+| KPIs | Time to evidence summary · Hypotheses screened |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+- [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)

@@ -16,6 +16,8 @@ Build, test and maintain ingestion and transformation pipelines from natural-lan
 | [Orchestrate dbt with Airflow Cosmos (Core or Fusion)](#coco-dbt-orchestration) | Data engineer, Platform engineer | CLI |
 | [Set up Iceberg tables and catalog integration](#coco-iceberg-lakehouse) | Data engineer, Architect | CLI, Snowsight |
 | [Add data-quality checks and data metric functions](#coco-data-quality) | Data engineer, Data steward | Snowsight, CLI |
+| [Troubleshoot an Openflow connector](#coco-openflow-troubleshoot) | Data engineer | Snowsight, CLI |
+| [Build a Snowpipe Streaming pipeline](#coco-streaming-pipeline) | Data engineer | CLI |
 
 ## Build an ingestion pipeline from a source description { #coco-ingest-pipeline }
 
@@ -223,3 +225,62 @@ Build, test and maintain ingestion and transformation pipelines from natural-lan
 **Learn & build**
 
 - [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Troubleshoot an Openflow connector { #coco-openflow-troubleshoot }
+
+| | |
+|---|---|
+| **Personas** | Data engineer |
+| **Surfaces** | Snowsight, CLI |
+| **Skills** | Built-in Openflow skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Openflow`](../products/openflow.md) |
+
+!!! example "Example prompt"
+    Why is the Postgres CDC connector lagging 2 hours behind since yesterday?
+
+**What CoCo does**
+
+1. Reads connector status and event logs
+2. Checks source replication slots and throughput
+3. Identifies the bottleneck (e.g. a large transaction)
+4. Recommends configuration changes
+
+**Controls**
+
+- Changes applied by the owner role only
+
+**Outcome.** Faster recovery without deep connector expertise.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Build a Snowpipe Streaming pipeline { #coco-streaming-pipeline }
+
+| | |
+|---|---|
+| **Personas** | Data engineer |
+| **Surfaces** | CLI |
+| **Skills** | Built-in data-engineering skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) |
+
+!!! example "Example prompt"
+    Create a Snowpipe Streaming ingest for our Kafka clickstream topic, with a 1-minute Dynamic Table sessionization.
+
+**What CoCo does**
+
+1. Generates the streaming client or connector config
+2. Creates target tables and channels
+3. Builds sessionization Dynamic Tables
+4. Adds freshness monitoring
+
+**Controls**
+
+- Secrets via a secret manager
+- Load-test in DEV
+
+**Outcome.** Real-time pipeline scaffolded with best practices.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)

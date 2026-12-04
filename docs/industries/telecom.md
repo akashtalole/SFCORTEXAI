@@ -2,6 +2,8 @@
 
 Telcos join network telemetry with customer interactions. Cortex AI helps NOC teams and customer care find root causes and act before customers churn.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=telecom">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -17,6 +19,8 @@ Telcos join network telemetry with customer interactions. Cortex AI helps NOC te
 | [Care analytics & churn prevention](#churn-care) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 | [Field technician co-pilot](#field-tech) | [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
 | [Billing dispute resolution assistant](#telco-billing-disputes) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L3 · Act within limits | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Network capacity planning](#capacity-planning) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [B2B quote & solution assistant](#b2b-quote-assistant) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Network operations assistant { #network-ops }
 
@@ -43,6 +47,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=network-ops">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -83,6 +89,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=churn-care">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -121,6 +129,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=field-tech">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -161,6 +171,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=telco-billing-disputes">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
@@ -172,3 +184,84 @@ flowchart LR
 **Related quickstarts**
 
 - [Build an AI Assistant for Telco using AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-telco-with-aisql-and-snowflake-intelligence/)
+
+## Network capacity planning { #capacity-planning }
+
+**Problem.** Cell sites congest before upgrades arrive.
+
+**Value.** Forecast traffic per site, rank upgrades by revenue at risk and explain plans in natural language.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Network KPIs<br/>• Subscriber usage<br/>• Site inventory"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Network time-series tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML FORECAST - traffic<br/>• Semantic view - capacity<br/>• Cortex Analyst"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Planning dashboards"]
+  CON["<b>⑥ Consume</b><br/>• RAN planners"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=capacity-planning">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) |
+| Cortex AI & ML | Snowflake ML FORECAST - traffic · Semantic view - capacity · Cortex Analyst |
+| KPIs | Congested-hour share · Capex efficiency |
+
+**Related quickstarts**
+
+- [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+- [Optimizing Network Operations with Snowflake Cortex AI](https://quickstarts.snowflake.com/guide/optimizing-network-operations-with-cortex-ai-call-transcripts-and-tower-data-analysis/index.html)
+
+## B2B quote & solution assistant { #b2b-quote-assistant }
+
+**Problem.** Enterprise quotes take days because product rules and prior deals are scattered.
+
+**Value.** An agent assembles compliant bundles from the catalog rules and similar won deals, then drafts the proposal.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Product catalog and rules<br/>• CRM opportunities<br/>• Past proposals"]
+  ING["<b>② Ingest</b><br/>• Openflow - CRM<br/>• Stage - proposals"]
+  STO["<b>③ Store & transform</b><br/>• Sales mart"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Cortex Search - proposals<br/>• Semantic view - deals<br/>• Cortex Agent - quoting"]
+  SRV["<b>⑤ Serve</b><br/>• CRM via MCP<br/>• CoWork"]
+  CON["<b>⑥ Consume</b><br/>• Enterprise sales"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=telecom&amp;uc=b2b-quote-assistant">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`Openflow`](../products/openflow.md) [`Managed MCP Servers`](../products/managed-mcp.md) |
+| Cortex AI & ML | Cortex Search - proposals · Semantic view - deals · Cortex Agent - quoting |
+| KPIs | Quote turnaround · Win rate |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)

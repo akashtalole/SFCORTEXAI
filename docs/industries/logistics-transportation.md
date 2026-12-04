@@ -2,6 +2,8 @@
 
 Carriers, 3PLs and shippers run on events (scans, telematics, ETAs) and documents (bills of lading, customs forms, invoices). AI turns both into proactive exception management.
 
+<a class="md-button md-button--primary" href="../../app/board.html?board=logistics-transportation">:material-view-dashboard-variant: Open the interactive architecture board</a>
+
 !!! info "How to read these architectures"
     Each use case follows the [swim-lane framework](../reference-architectures/framework.md):
     **Sources → Ingest → Store & transform → Cortex AI & ML → Serve → Consume**, with governance
@@ -16,6 +18,8 @@ Carriers, 3PLs and shippers run on events (scans, telematics, ETAs) and document
 | [Shipment exception management agent](#shipment-exceptions) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 | [Freight document processing (BOL, customs, invoices)](#freight-docs) | [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L2 · Act with approval | [`AI Functions`](../products/ai-functions.md) |
 | [Fleet maintenance & driver safety insights](#fleet-maintenance) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Predictive ETA & proactive notifications](#eta-prediction) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L2 · Act with approval | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Customs HS-code classification](#customs-classification) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Shipment exception management agent { #shipment-exceptions }
 
@@ -42,6 +46,8 @@ flowchart LR
   style CON fill:#fce4ec,stroke:#f06292,text-align:left
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
+
+<a class="sf-board-link" href="../../app/board.html?board=logistics-transportation&amp;uc=shipment-exceptions">Open this use case on the interactive board →</a>
 
 | Aspect | Detail |
 |---|---|
@@ -82,6 +88,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=logistics-transportation&amp;uc=freight-docs">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
@@ -120,6 +128,8 @@ flowchart LR
   style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
 ```
 
+<a class="sf-board-link" href="../../app/board.html?board=logistics-transportation&amp;uc=fleet-maintenance">Open this use case on the interactive board →</a>
+
 | Aspect | Detail |
 |---|---|
 | Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
@@ -132,3 +142,83 @@ flowchart LR
 
 - [AI-Powered Predictive Maintenance on Snowflake](https://www.snowflake.com/en/developers/guides/predictive-maintenance-with-snowflake-cortex/)
 - [Build a RAG-Based Equipment Maintenance App Using Snowflake Cortex](https://quickstarts.snowflake.com/guide/build_rag_based_equipment_maintenance_app_using_snowflake_cortex/index.html)
+
+## Predictive ETA & proactive notifications { #eta-prediction }
+
+**Problem.** Customers call to ask "where is my shipment?" because ETAs are wrong.
+
+**Value.** Predict ETAs from telematics and history, and notify proactively with reason codes.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• GPS telematics<br/>• Shipment events<br/>• Weather / traffic (Marketplace)"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming<br/>• Marketplace"]
+  STO["<b>③ Store & transform</b><br/>• Dynamic Tables - live positions"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - ETA model<br/>• AI_COMPLETE - customer message"]
+  SRV["<b>⑤ Serve</b><br/>• Notifications via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Customers<br/>• Customer service"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=logistics-transportation&amp;uc=eta-prediction">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) |
+| Autonomy | L2 · Act with approval |
+| Products | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | Snowflake ML - ETA model · AI_COMPLETE - customer message |
+| KPIs | ETA accuracy · WISMO call volume |
+
+**Related quickstarts**
+
+- [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+
+## Customs HS-code classification { #customs-classification }
+
+**Problem.** Wrong tariff codes cause fines and delays.
+
+**Value.** Suggest HS codes from product descriptions and invoices with rationale and reference rulings.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Commercial invoices<br/>• Product master<br/>• Rulings database"]
+  ING["<b>② Ingest</b><br/>• Stage - invoices<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Trade compliance tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - line items<br/>• Cortex Search - rulings<br/>• AI_CLASSIFY - HS chapter"]
+  SRV["<b>⑤ Serve</b><br/>• Broker review Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Customs brokers<br/>• Trade compliance"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+<a class="sf-board-link" href="../../app/board.html?board=logistics-transportation&amp;uc=customs-classification">Open this use case on the interactive board →</a>
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | AI_EXTRACT - line items · Cortex Search - rulings · AI_CLASSIFY - HS chapter |
+| KPIs | Classification accuracy · Clearance time |
+
+**Related quickstarts**
+
+- [Build an Agentic Application in Snowflake](https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html)

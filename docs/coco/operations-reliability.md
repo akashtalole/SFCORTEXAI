@@ -13,6 +13,7 @@ Triage failures, monitor data health and automate run-books.
 | [Morning data-health digest automation](#coco-data-health-email) | Data platform lead | Automations |
 | [Incident timeline and post-mortem drafts](#coco-incident-summary) | On-call, Data platform lead | CLI, Desktop |
 | [Turn run-books into skills](#coco-runbook-automation) | Platform engineer | CLI, Desktop |
+| [Create freshness SLAs and alerts](#coco-alert-on-sla) | Data engineer | Snowsight, Automations |
 
 ## Root-cause failed tasks and pipelines { #coco-task-failure-triage }
 
@@ -132,3 +133,32 @@ Triage failures, monitor data health and automate run-books.
 **Learn & build**
 
 - [Docs: CoCo CLI plugins](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-plugins)
+
+## Create freshness SLAs and alerts { #coco-alert-on-sla }
+
+| | |
+|---|---|
+| **Personas** | Data engineer |
+| **Surfaces** | Snowsight, Automations |
+| **Skills** | Built-in data-engineering skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Every gold table must be fresher than 2 hours on business days. Set that up with alerts to the owning team.
+
+**What CoCo does**
+
+1. Discovers gold tables and owners from tags
+2. Creates data metric functions for freshness
+3. Creates alerts routed to each owner channel
+4. Builds an SLA report
+
+**Controls**
+
+- Owner tags required
+
+**Outcome.** SLA breaches detected before stakeholders notice.
+
+**Learn & build**
+
+- [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)

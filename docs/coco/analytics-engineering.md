@@ -12,6 +12,7 @@ Author semantic views, metrics and verified queries that make text-to-SQL trustw
 | [Author a semantic view from existing marts](#coco-semantic-view) | Analytics engineer | Snowsight, CLI |
 | [Mine query history to suggest verified queries](#coco-verified-queries) | Analytics engineer | CLI, Automations |
 | [Reconcile metric definitions across BI, dbt and semantic views](#coco-metric-consistency) | Analytics engineer, Data governance | CLI, Desktop |
+| [Tune a semantic view from Cortex Analyst failures](#coco-semantic-view-tuning) | Analytics engineer | Snowsight, CLI |
 
 ## Author a semantic view from existing marts { #coco-semantic-view }
 
@@ -100,3 +101,33 @@ Author semantic views, metrics and verified queries that make text-to-SQL trustw
 **Learn & build**
 
 - [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Tune a semantic view from Cortex Analyst failures { #coco-semantic-view-tuning }
+
+| | |
+|---|---|
+| **Personas** | Analytics engineer |
+| **Surfaces** | Snowsight, CLI |
+| **Skills** | Built-in semantic-view skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Observability & Evals`](../products/ai-observability.md) |
+
+!!! example "Example prompt"
+    Look at last week's Cortex Analyst questions that failed or got thumbs-down and fix the semantic view.
+
+**What CoCo does**
+
+1. Pulls the Analyst request history and feedback
+2. Clusters failure reasons
+3. Adds synonyms, descriptions and verified queries
+4. Re-runs failed questions to confirm
+
+**Controls**
+
+- Changes through a PR
+- Eval set must not regress
+
+**Outcome.** Steady accuracy gains driven by real usage.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)
