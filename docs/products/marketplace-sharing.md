@@ -4,9 +4,9 @@ Third-party data, secure sharing and privacy-safe collaboration.
 
 [:octicons-book-24: Learn more](../use-cases/marketplace-agents.md) · [:material-filter: Open in explorer](../explorer.md#product=marketplace-sharing)
 
-**44 use cases** use Marketplace, Sharing & Clean Rooms.
+**45 use cases** use Marketplace, Sharing & Clean Rooms.
 
-## Industry use cases (31)
+## Industry use cases (32)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -29,6 +29,7 @@ Third-party data, secure sharing and privacy-safe collaboration.
 | [Catastrophe exposure & event response](../industries/insurance.md#cat-exposure) | Insurance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Openflow |
 | [Claims fraud detection & SIU referral](../industries/insurance.md#fraud-siu) | Insurance | Cortex Agents, AI Functions, Snowflake ML, Openflow |
 | [Commercial underwriting submission triage](../industries/insurance.md#underwriting-triage) | Insurance | Cortex Agents, AI Functions, Snowflake ML, Openflow, Managed MCP Servers |
+| [Book-of-business persistency & cross-sell](../industries/insurance-distribution.md#book-persistency) | Insurance Distribution (IMO / FMO / Agencies) | AI Functions, Snowflake ML, Openflow, Agents REST API, Horizon Governance |
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowflake ML, Snowpipe Streaming, Dynamic Tables, Agents REST API |
 | [Supplier risk & disruption response](../industries/manufacturing.md#supply-disruption) | Manufacturing & Industrial | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Managed MCP Servers |
 | [Warranty & field-quality text mining](../industries/manufacturing.md#warranty-quality) | Manufacturing & Industrial | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Openflow |

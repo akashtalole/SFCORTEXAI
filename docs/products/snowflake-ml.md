@@ -4,9 +4,9 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/predictive.md) · [:material-filter: Open in explorer](../explorer.md#product=snowflake-ml)
 
-**54 use cases** use Snowflake ML.
+**58 use cases** use Snowflake ML.
 
-## Industry use cases (40)
+## Industry use cases (43)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -27,6 +27,9 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [Claims fraud detection & SIU referral](../industries/insurance.md#fraud-siu) | Insurance | Cortex Agents, AI Functions, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Commercial underwriting submission triage](../industries/insurance.md#underwriting-triage) | Insurance | Cortex Agents, AI Functions, Openflow, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Subrogation opportunity detection](../industries/insurance.md#subrogation-recovery) | Insurance | AI Functions, Openflow, Streamlit in Snowflake |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, AI Functions, Openflow, Snowpipe Streaming |
+| [Book-of-business persistency & cross-sell](../industries/insurance-distribution.md#book-persistency) | Insurance Distribution (IMO / FMO / Agencies) | AI Functions, Openflow, Marketplace, Sharing & Clean Rooms, Agents REST API, Horizon Governance |
+| [Lead scoring & licensed-agent routing](../industries/insurance-distribution.md#lead-routing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Snowpipe Streaming, Dynamic Tables |
 | [Fleet maintenance & driver safety insights](../industries/logistics-transportation.md#fleet-maintenance) | Logistics & Transportation | Snowflake CoWork, Cortex Search, AI Functions, Snowpipe Streaming |
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowpipe Streaming, Dynamic Tables, Marketplace, Sharing & Clean Rooms, Agents REST API |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Openflow, Snowpipe Streaming, Dynamic Tables |
@@ -74,8 +77,9 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [Set up model monitoring and drift alerts](../coco/data-science-ml.md#coco-ml-monitoring) | CoCo · Data science & ML | Snowflake CoCo, AI Observability & Evals |
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowpark Container Services, AI Observability & Evals |
 
-## Blueprint use cases (1)
+## Blueprint use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: custom model service on SPCS](../build/spcs-genai-app.md) | Build guide | Snowpark Container Services, Horizon Governance |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

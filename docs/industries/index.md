@@ -1,11 +1,12 @@
 # Industry reference architectures
 
-**20 industries · 101 use cases.** Each is drawn on the same [swim-lane framework](../reference-architectures/framework.md) and mapped to Snowflake products, patterns and official quickstarts. Use the [Use-case explorer](../explorer.md) to filter by product.
+**21 industries · 113 use cases.** Each is drawn on the same [swim-lane framework](../reference-architectures/framework.md) and mapped to Snowflake products, patterns and official quickstarts. Use the [Use-case explorer](../explorer.md) to filter by product.
 
 | Domain | Use cases |
 |---|---|
 | :material-bank: **[Financial Services (Banking & Capital Markets)](financial-services.md)** | [AML / fraud alert investigation co-pilot](financial-services.md#aml-alert-triage) · [Research, filings & earnings-call intelligence](financial-services.md#research-intelligence) · [Wealth advisor co-pilot](financial-services.md#wealth-advisor) · [Liquidity, risk & regulatory reporting assistant](financial-services.md#liquidity-regulatory) · [Commercial credit memo generation](financial-services.md#credit-memo) · [Complaints & conduct-risk analytics](financial-services.md#complaints-conduct) · [Real-time payments fraud scoring & analyst co-pilot](financial-services.md#payments-fraud-rt) · [Communications & trade surveillance triage](financial-services.md#trade-surveillance) · [Collections & hardship assistant](financial-services.md#collections-assistant) |
 | :material-shield: **[Insurance](insurance.md)** | [Claims intake & adjudication agent](insurance.md#claims-agent) · [Commercial underwriting submission triage](insurance.md#underwriting-triage) · [Policyholder service assistant](insurance.md#policy-servicing) · [Claims fraud detection & SIU referral](insurance.md#fraud-siu) · [Subrogation opportunity detection](insurance.md#subrogation-recovery) · [Catastrophe exposure & event response](insurance.md#cat-exposure) |
+| :material-account-network: **[Insurance Distribution (IMO / FMO / Agencies)](insurance-distribution.md)** | [Producer sales co-pilot (products, underwriting, quoting)](insurance-distribution.md#producer-copilot) · [Agent onboarding, contracting & licensing automation](insurance-distribution.md#contracting-licensing) · [Commission statement ingestion & reconciliation](insurance-distribution.md#commission-reconciliation) · [Lead scoring & licensed-agent routing](insurance-distribution.md#lead-routing) · [Sales call compliance (Medicare, TCPA, suitability)](insurance-distribution.md#sales-call-compliance) · [Annuity suitability & best-interest case review](insurance-distribution.md#suitability-review) · [Marketing material generation & compliance pre-review](insurance-distribution.md#marketing-content-review) · [New-business case status & NIGO resolution agent](insurance-distribution.md#case-status-nigo) · [Upline & agency production analytics](insurance-distribution.md#upline-analytics) · [Agent activation, retention & recruiting insights](insurance-distribution.md#agent-retention) · [Agent service desk agent (commissions, contracting, cases)](insurance-distribution.md#agent-service-desk) · [Book-of-business persistency & cross-sell](insurance-distribution.md#book-persistency) |
 | :material-hospital: **[Healthcare & Life Sciences](healthcare-life-sciences.md)** | [Payer contact-center agent](healthcare-life-sciences.md#payer-contact-center) · [Prior-authorization review automation](healthcare-life-sciences.md#prior-auth) · [Clinical trial design & site-selection assistant](healthcare-life-sciences.md#clinical-trials) · [Pharmacovigilance adverse-event extraction](healthcare-life-sciences.md#pharmacovigilance) · [Clinical documentation summarization](healthcare-life-sciences.md#provider-documentation) · [Medical coding assistant (ICD-10 / CPT)](healthcare-life-sciences.md#medical-coding) · [Scientific literature & target discovery agent](healthcare-life-sciences.md#literature-discovery) |
 | :material-cart: **[Retail & Consumer Goods](retail-cpg.md)** | [Retail intelligence agent for business users](retail-cpg.md#retail-intelligence-agent) · [Voice-of-customer & review intelligence](retail-cpg.md#voc-reviews) · [Real-time recommendations & agentic commerce](retail-cpg.md#realtime-reco) · [Product catalog search & enrichment](retail-cpg.md#catalog-enrichment) · [Demand forecasting with explainable narratives](retail-cpg.md#demand-forecast) · [Store operations assistant](retail-cpg.md#store-ops-assistant) · [Markdown & promo pricing co-pilot](retail-cpg.md#markdown-pricing) |
 | :material-factory: **[Manufacturing & Industrial](manufacturing.md)** | [Predictive maintenance & technician co-pilot](manufacturing.md#predictive-maintenance) · [Golden batch & process optimization](manufacturing.md#golden-batch) · [Warranty & field-quality text mining](manufacturing.md#warranty-quality) · [Supplier risk & disruption response](manufacturing.md#supply-disruption) · [Engineering knowledge & design-spec search](manufacturing.md#engineering-knowledge) · [Visual quality inspection with images](manufacturing.md#visual-inspection) |
@@ -31,6 +32,7 @@
 |---|---|---|---|---|---|---|---|
 | [Financial Services (Banking & Capital Markets)](financial-services.md) | 5 | 5 | 3 | 6 | 2 | 3 | 1 |
 | [Insurance](insurance.md) | 2 | 3 | 4 | 5 | 1 | 3 | 1 |
+| [Insurance Distribution (IMO / FMO / Agencies)](insurance-distribution.md) | 4 | 5 | 6 | 10 | 1 | 3 | 1 |
 | [Healthcare & Life Sciences](healthcare-life-sciences.md) | 6 | 3 | 4 | 4 | 1 |  | 1 |
 | [Retail & Consumer Goods](retail-cpg.md) | 3 | 4 | 2 | 4 | 1 | 3 | 1 |
 | [Manufacturing & Industrial](manufacturing.md) | 2 | 2 | 2 | 4 | 1 | 4 | 2 |
@@ -54,23 +56,23 @@
 
 | Product | Use cases |
 |---|---|
-| [Openflow](../products/openflow.md) | 77 |
-| [AI Functions](../products/ai-functions.md) | 64 |
-| [Cortex Agents](../products/cortex-agents.md) | 63 |
-| [Cortex Analyst](../products/cortex-analyst.md) | 52 |
-| [Semantic Views](../products/semantic-views.md) | 52 |
-| [Snowflake CoWork](../products/cowork.md) | 51 |
-| [Cortex Search](../products/cortex-search.md) | 48 |
-| [Snowflake ML](../products/snowflake-ml.md) | 40 |
-| [Snowpipe Streaming](../products/snowpipe-streaming.md) | 32 |
-| [Marketplace, Sharing & Clean Rooms](../products/marketplace-sharing.md) | 31 |
-| [Streamlit in Snowflake](../products/streamlit.md) | 25 |
-| [Agents REST API](../products/agents-rest-api.md) | 21 |
-| [Managed MCP Servers](../products/managed-mcp.md) | 20 |
-| [Dynamic Tables](../products/dynamic-tables.md) | 9 |
-| [Horizon Governance](../products/horizon.md) | 9 |
-| [MCP Gateway](../products/mcp-gateway.md) | 7 |
-| [Cortex AI Guardrails](../products/guardrails.md) | 3 |
+| [Openflow](../products/openflow.md) | 87 |
+| [AI Functions](../products/ai-functions.md) | 74 |
+| [Cortex Agents](../products/cortex-agents.md) | 71 |
+| [Cortex Analyst](../products/cortex-analyst.md) | 57 |
+| [Semantic Views](../products/semantic-views.md) | 57 |
+| [Snowflake CoWork](../products/cowork.md) | 53 |
+| [Cortex Search](../products/cortex-search.md) | 52 |
+| [Snowflake ML](../products/snowflake-ml.md) | 43 |
+| [Snowpipe Streaming](../products/snowpipe-streaming.md) | 34 |
+| [Marketplace, Sharing & Clean Rooms](../products/marketplace-sharing.md) | 32 |
+| [Streamlit in Snowflake](../products/streamlit.md) | 31 |
+| [Agents REST API](../products/agents-rest-api.md) | 30 |
+| [Managed MCP Servers](../products/managed-mcp.md) | 22 |
+| [Horizon Governance](../products/horizon.md) | 13 |
+| [Dynamic Tables](../products/dynamic-tables.md) | 12 |
+| [MCP Gateway](../products/mcp-gateway.md) | 9 |
+| [Cortex AI Guardrails](../products/guardrails.md) | 7 |
 | [Iceberg Tables](../products/iceberg.md) | 2 |
 | [Snowpark Container Services](../products/spcs.md) | 2 |
 | [AI Observability & Evals](../products/ai-observability.md) | 2 |

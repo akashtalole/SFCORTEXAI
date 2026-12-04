@@ -113,3 +113,10 @@
   products: [coco, cortex-agents, semantic-views, ai-observability, streamlit, horizon]
   patterns: [agentic]
   autonomy: L0
+- title: Insurance distribution (IMO / FMO) agent network
+  domain: Insurance distribution
+  md: use-cases/insurance-distribution.md
+  summary: Six specialist agents for a national independent-agent network, with signed-context identity at scale, hierarchy row access, commissions, contracting, lead routing and compliance.
+  products: [cortex-agents, agents-rest-api, cortex-search, cortex-analyst, semantic-views, ai-functions, snowflake-ml, dynamic-tables, openflow, snowpipe-streaming, streamlit, horizon, guardrails, ai-gateway, mcp-gateway]
+  patterns: [agentic, rag, text2sql, docintel, predictive]
+  autonomy: L2

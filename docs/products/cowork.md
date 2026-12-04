@@ -4,9 +4,9 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 
 [:octicons-book-24: Learn more](../platform/cowork-coco.md) · [:material-filter: Open in explorer](../explorer.md#product=cowork)
 
-**78 use cases** use Snowflake CoWork.
+**80 use cases** use Snowflake CoWork.
 
-## Industry use cases (51)
+## Industry use cases (53)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -34,6 +34,8 @@ Business-user agent surface (formerly Snowflake Intelligence) with orchestration
 | [Scientific literature & target discovery agent](../industries/healthcare-life-sciences.md#literature-discovery) | Healthcare & Life Sciences | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Catastrophe exposure & event response](../industries/insurance.md#cat-exposure) | Insurance | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Marketplace, Sharing & Clean Rooms |
 | [Claims intake & adjudication agent](../industries/insurance.md#claims-agent) | Insurance | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Sales call compliance (Medicare, TCPA, suitability)](../industries/insurance-distribution.md#sales-call-compliance) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, AI Functions, Openflow, Streamlit in Snowflake |
+| [Upline & agency production analytics](../industries/insurance-distribution.md#upline-analytics) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, Openflow, Agents REST API |
 | [Fleet maintenance & driver safety insights](../industries/logistics-transportation.md#fleet-maintenance) | Logistics & Transportation | Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
 | [Engineering knowledge & design-spec search](../industries/manufacturing.md#engineering-knowledge) | Manufacturing & Industrial | Cortex Search, AI Functions, Openflow |
 | [Golden batch & process optimization](../industries/manufacturing.md#golden-batch) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Openflow |

@@ -4,9 +4,9 @@ Managed hybrid vector and keyword retrieval for RAG.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/rag.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-search)
 
-**78 use cases** use Cortex Search.
+**83 use cases** use Cortex Search.
 
-## Industry use cases (48)
+## Industry use cases (52)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -34,6 +34,10 @@ Managed hybrid vector and keyword retrieval for RAG.
 | [Scientific literature & target discovery agent](../industries/healthcare-life-sciences.md#literature-discovery) | Healthcare & Life Sciences | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Claims intake & adjudication agent](../industries/insurance.md#claims-agent) | Insurance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Policyholder service assistant](../industries/insurance.md#policy-servicing) | Insurance | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
+| [Agent service desk agent (commissions, contracting, cases)](../industries/insurance-distribution.md#agent-service-desk) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Openflow, Agents REST API, Cortex AI Guardrails |
+| [Annuity suitability & best-interest case review](../industries/insurance-distribution.md#suitability-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Streamlit in Snowflake, Cortex AI Guardrails, Horizon Governance |
+| [Marketing material generation & compliance pre-review](../industries/insurance-distribution.md#marketing-content-review) | Insurance Distribution (IMO / FMO / Agencies) | AI Functions, Streamlit in Snowflake, Agents REST API, Cortex AI Guardrails |
+| [Producer sales co-pilot (products, underwriting, quoting)](../industries/insurance-distribution.md#producer-copilot) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
 | [Customs HS-code classification](../industries/logistics-transportation.md#customs-classification) | Logistics & Transportation | AI Functions, Openflow, Streamlit in Snowflake |
 | [Fleet maintenance & driver safety insights](../industries/logistics-transportation.md#fleet-maintenance) | Logistics & Transportation | Snowflake CoWork, AI Functions, Snowflake ML, Snowpipe Streaming |
 | [Engineering knowledge & design-spec search](../industries/manufacturing.md#engineering-knowledge) | Manufacturing & Industrial | Snowflake CoWork, AI Functions, Openflow |
@@ -89,7 +93,7 @@ Managed hybrid vector and keyword retrieval for RAG.
 | [Build a Cortex Agent end to end from the terminal](../coco/ai-apps-agents.md#coco-build-agent) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views |
 | [Create a RAG pipeline and Cortex Search service over documents](../coco/ai-apps-agents.md#coco-rag-service) | CoCo · AI apps & agents | Snowflake CoCo, AI Functions |
 
-## Blueprint use cases (10)
+## Blueprint use cases (11)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -102,4 +106,5 @@ Managed hybrid vector and keyword retrieval for RAG.
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex AI Gateway |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, AI Functions, Cortex AI Guardrails, Horizon Governance |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
 | [Supply-chain disruption war room](../use-cases/supply-chain.md) | Manufacturing | Cortex Agents, Snowflake CoWork, Semantic Views, Openflow, Cortex AI Gateway |

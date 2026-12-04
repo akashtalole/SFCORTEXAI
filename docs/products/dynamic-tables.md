@@ -4,15 +4,18 @@ Declarative, incrementally refreshed pipelines.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=dynamic-tables)
 
-**21 use cases** use Dynamic Tables.
+**25 use cases** use Dynamic Tables.
 
-## Industry use cases (9)
+## Industry use cases (12)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Outage response & customer communications](../industries/energy-utilities.md#outage-comms) | Energy & Utilities | Cortex Agents, AI Functions, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [AML / fraud alert investigation co-pilot](../industries/financial-services.md#aml-alert-triage) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Real-time payments fraud scoring & analyst co-pilot](../industries/financial-services.md#payments-fraud-rt) | Financial Services (Banking & Capital Markets) | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Commission statement ingestion & reconciliation](../industries/insurance-distribution.md#commission-reconciliation) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
+| [Lead scoring & licensed-agent routing](../industries/insurance-distribution.md#lead-routing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [New-business case status & NIGO resolution agent](../industries/insurance-distribution.md#case-status-nigo) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Managed MCP Servers, Agents REST API |
 | [Predictive ETA & proactive notifications](../industries/logistics-transportation.md#eta-prediction) | Logistics & Transportation | AI Functions, Snowflake ML, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Agents REST API |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
@@ -39,10 +42,11 @@ Declarative, incrementally refreshed pipelines.
 | [Create freshness SLAs and alerts](../coco/operations-reliability.md#coco-alert-on-sla) | CoCo · Operations & reliability | Snowflake CoCo, Horizon Governance |
 | [Speed up long-running dbt builds](../coco/performance-cost.md#coco-dbt-performance) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, dbt Projects on Snowflake |
 
-## Blueprint use cases (3)
+## Blueprint use cases (4)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake, Cortex AI Guardrails |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Cortex AI Gateway, MCP Gateway, Cortex AI Guardrails |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

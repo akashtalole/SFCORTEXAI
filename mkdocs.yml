@@ -107,6 +107,7 @@ nav:
       - industries/index.md
       - Financial Services (Banking & Capital Markets): industries/financial-services.md
       - Insurance: industries/insurance.md
+      - Insurance Distribution (IMO / FMO / Agencies): industries/insurance-distribution.md
       - Healthcare & Life Sciences: industries/healthcare-life-sciences.md
       - Retail & Consumer Goods: industries/retail-cpg.md
       - Manufacturing & Industrial: industries/manufacturing.md
@@ -167,6 +168,7 @@ nav:
       - 8. AI control tower: use-cases/ai-control-tower.md
       - 9. Cross-platform copilot: use-cases/cross-platform-copilot.md
       - 10. Marketplace agent products: use-cases/marketplace-agents.md
+      - 11. Insurance distribution (IMO): use-cases/insurance-distribution.md
   - Deep research:
       - Platform:
           - Agentic stack overview: platform/stack.md

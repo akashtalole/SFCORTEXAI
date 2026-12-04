@@ -4,9 +4,9 @@ Python apps running inside Snowflake.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=streamlit)
 
-**39 use cases** use Streamlit in Snowflake.
+**46 use cases** use Streamlit in Snowflake.
 
-## Industry use cases (25)
+## Industry use cases (31)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -23,6 +23,12 @@ Python apps running inside Snowflake.
 | [Medical coding assistant (ICD-10 / CPT)](../industries/healthcare-life-sciences.md#medical-coding) | Healthcare & Life Sciences | Cortex Search, AI Functions, Openflow |
 | [Claims intake & adjudication agent](../industries/insurance.md#claims-agent) | Insurance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Subrogation opportunity detection](../industries/insurance.md#subrogation-recovery) | Insurance | AI Functions, Snowflake ML, Openflow |
+| [Agent activation, retention & recruiting insights](../industries/insurance-distribution.md#agent-retention) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Analyst, Semantic Views, AI Functions, Snowflake ML, Openflow |
+| [Agent onboarding, contracting & licensing automation](../industries/insurance-distribution.md#contracting-licensing) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, AI Functions, Openflow, Managed MCP Servers, MCP Gateway |
+| [Annuity suitability & best-interest case review](../industries/insurance-distribution.md#suitability-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, AI Functions, Cortex AI Guardrails, Horizon Governance |
+| [Commission statement ingestion & reconciliation](../industries/insurance-distribution.md#commission-reconciliation) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
+| [Marketing material generation & compliance pre-review](../industries/insurance-distribution.md#marketing-content-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Search, AI Functions, Agents REST API, Cortex AI Guardrails |
+| [Sales call compliance (Medicare, TCPA, suitability)](../industries/insurance-distribution.md#sales-call-compliance) | Insurance Distribution (IMO / FMO / Agencies) | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Openflow |
 | [Customs HS-code classification](../industries/logistics-transportation.md#customs-classification) | Logistics & Transportation | Cortex Search, AI Functions, Openflow |
 | [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
 | [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
@@ -56,7 +62,7 @@ Python apps running inside Snowflake.
 | [Package an agent as a Native App](../coco/ai-apps-agents.md#coco-native-app-package) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms |
 | [Build cost attribution by team and app](../coco/performance-cost.md#coco-cost-attribution) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, Horizon Governance |
 
-## Blueprint use cases (4)
+## Blueprint use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -64,3 +70,4 @@ Python apps running inside Snowflake.
 | [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, MCP Gateway |
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Cortex AI Guardrails |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

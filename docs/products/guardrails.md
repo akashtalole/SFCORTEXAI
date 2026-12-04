@@ -4,14 +4,18 @@ Prompt, jailbreak and indirect injection protection.
 
 [:octicons-book-24: Learn more](../security/agent-tool-security.md) · [:material-filter: Open in explorer](../explorer.md#product=guardrails)
 
-**12 use cases** use Cortex AI Guardrails.
+**17 use cases** use Cortex AI Guardrails.
 
-## Industry use cases (3)
+## Industry use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Campus services assistant](../industries/education.md#campus-assistant) | Education | Cortex Analyst, Semantic Views, Cortex Search, Openflow, Agents REST API |
 | [Clinical documentation summarization](../industries/healthcare-life-sciences.md#provider-documentation) | Healthcare & Life Sciences | Cortex Search, AI Functions, Openflow, Agents REST API, Horizon Governance |
+| [Agent service desk agent (commissions, contracting, cases)](../industries/insurance-distribution.md#agent-service-desk) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, Openflow, Agents REST API |
+| [Annuity suitability & best-interest case review](../industries/insurance-distribution.md#suitability-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Search, AI Functions, Streamlit in Snowflake, Horizon Governance |
+| [Marketing material generation & compliance pre-review](../industries/insurance-distribution.md#marketing-content-review) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Search, AI Functions, Streamlit in Snowflake, Agents REST API |
+| [Producer sales co-pilot (products, underwriting, quoting)](../industries/insurance-distribution.md#producer-copilot) | Insurance Distribution (IMO / FMO / Agencies) | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Constituent services assistant](../industries/public-sector.md#constituent-services) | Public Sector | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
 
 ## Function use cases (1)
@@ -28,7 +32,7 @@ Prompt, jailbreak and indirect injection protection.
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Cortex AI Gateway |
 | [Turn run-books into skills](../coco/operations-reliability.md#coco-runbook-automation) | CoCo · Operations & reliability | Snowflake CoCo |
 
-## Blueprint use cases (5)
+## Blueprint use cases (6)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -37,3 +41,4 @@ Prompt, jailbreak and indirect injection protection.
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, MCP Gateway |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Horizon Governance |
+| [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

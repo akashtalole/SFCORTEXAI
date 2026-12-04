@@ -229,6 +229,199 @@
     consume: [Cat modelers, Claims leadership]
     quickstarts: [analyst]
     kpis: [Time to exposure estimate, Proactive contacts]
+- slug: insurance-distribution
+  name: Insurance Distribution (IMO / FMO / Agencies)
+  icon: account-network
+  intro: Insurance marketing organizations (IMOs, FMOs, BGAs) and large agency networks distribute many carriers' life, annuity, health and Medicare products through hundreds of thousands to millions of independent agents across all 50 states. The data is hierarchical (uplines and downlines), document-heavy (contracting, commission statements, applications) and highly regulated (state licensing, Medicare marketing, TCPA, suitability and best interest). Snowflake gives one governed hub for carrier, agent and client data. Cortex AI agents serve agents at scale without each agent needing a Snowflake user. See the [insurance distribution blueprint](../use-cases/insurance-distribution.md).
+  use_cases:
+  - id: producer-copilot
+    title: Producer sales co-pilot (products, underwriting, quoting)
+    problem: Independent agents sell many carriers' products and can't keep up with product rules, state availability and underwriting guidelines. Wrong answers cause declines and complaints.
+    value: A mobile or portal co-pilot answers product and field-underwriting questions with citations, compares eligible products for a client profile, and pre-fills quote requests.
+    patterns: [rag, text2sql, agentic]
+    autonomy: L1
+    sources: [Carrier product guides and rate books, Field underwriting guidelines, State product availability, Quote engine APIs]
+    ingest: [Stage - carrier PDFs, Openflow - carrier feeds]
+    store: [Product and availability tables]
+    ai: [AI_PARSE_DOCUMENT - guides, Cortex Search - product and UW guides (by carrier and state), Semantic view - product availability, Cortex Agent - producer co-pilot]
+    serve: [Agent portal and mobile app via Agents REST API]
+    consume: [Independent agents, Agency managers]
+    quickstarts: [agents, agents_react, coco_rag]
+    kpis: [Quote-to-app rate, Not-in-good-order (NIGO) rate, Time to answer]
+    deep_dive: ../use-cases/insurance-distribution.md#1-producer-co-pilot
+    products: [cortex-agents, agents-rest-api, cortex-search, semantic-views, guardrails]
+  - id: contracting-licensing
+    title: Agent onboarding, contracting & licensing automation
+    problem: Onboarding thousands of agents a month means checking licenses, appointments, E&O and AML training across 50 states and dozens of carriers by hand.
+    value: Extract onboarding documents, verify licenses and lines of authority against licensing data, track carrier appointments, and route exceptions. Contracting staff approve.
+    patterns: [docintel, agentic]
+    autonomy: L2
+    sources: [Contracting packets (PDF), NIPR / state licensing data, E&O certificates, AML and product training records, Carrier appointment feeds]
+    ingest: [Stage - documents, Openflow - licensing and LMS feeds]
+    store: [Producer master with license and appointment history]
+    ai: ['AI_EXTRACT - license, E&O and training fields', AI_CLASSIFY - document type, Cortex Agent - contracting (validation tools)]
+    serve: [Contracting workbench (Streamlit), Carrier submission via MCP gateway]
+    consume: [Contracting team, Agents]
+    quickstarts: [agentic_app, insurance_claims]
+    kpis: [Days to ready-to-sell, Contracting cost per agent, Appointment errors]
+    deep_dive: ../use-cases/insurance-distribution.md#2-contracting-licensing
+    products: [ai-functions, cortex-agents, streamlit, mcp-gateway, horizon]
+  - id: commission-reconciliation
+    title: Commission statement ingestion & reconciliation
+    problem: Carriers send hundreds of commission statement formats. Mismatches, missing overrides and chargebacks across deep hierarchies cause disputes and agent churn.
+    value: Extract statements into one ledger, reconcile against expected commission schedules and the hierarchy, explain variances, and answer "why was I paid this?" for each agent.
+    patterns: [docintel, text2sql, agentic]
+    autonomy: L1
+    sources: ['Carrier commission statements (PDF, CSV, EDI)', Commission schedules and contracts, Hierarchy (upline / downline), Policy placement data]
+    ingest: [Stage - statements, Openflow - carrier feeds]
+    store: [Commission ledger and Dynamic Tables - expected vs paid]
+    ai: [AI_EXTRACT - statement lines, AI_CLASSIFY - adjustment type, Semantic view - commissions, Cortex Agent - commission analyst]
+    serve: [Agent portal via REST API, Finance Streamlit]
+    consume: [Commission ops, Agents, Finance]
+    quickstarts: [fsi_aisql, analyst]
+    kpis: [Auto-reconciled share, Disputes per 1k agents, Days to pay]
+    deep_dive: ../use-cases/insurance-distribution.md#3-commissions
+    products: [ai-functions, dynamic-tables, semantic-views, cortex-analyst, cortex-agents, agents-rest-api]
+  - id: lead-routing
+    title: Lead scoring & licensed-agent routing
+    problem: Leads go to agents who aren't licensed or appointed for the state or product, or who are already overloaded. Speed-to-lead suffers and compliance risk rises.
+    value: Score leads, then route each to the best eligible agent (license, appointment, product certification, capacity, conversion history) in seconds, with consent checks.
+    patterns: [predictive, streaming, agentic]
+    autonomy: L3
+    sources: [Web and call-center leads, Consent records (TCPA), Producer licenses and appointments, Agent capacity and outcomes]
+    ingest: [Snowpipe Streaming - leads, Openflow CDC]
+    store: [Dynamic Tables - eligible-agent matrix]
+    ai: [Snowflake ML - conversion propensity, Cortex Agent - routing rules (deterministic procedure), AI_CLASSIFY - lead intent]
+    serve: [CRM and dialer via REST API]
+    consume: [Agents, Call centers, Marketing]
+    quickstarts: [ml_forecast, agentic_app]
+    kpis: [Speed to lead, Lead-to-app conversion, Ineligible assignments (target 0)]
+    deep_dive: ../use-cases/insurance-distribution.md#4-lead-routing
+    products: [snowpipe-streaming, dynamic-tables, snowflake-ml, agents-rest-api]
+  - id: sales-call-compliance
+    title: Sales call compliance (Medicare, TCPA, suitability)
+    problem: Regulated sales calls (Medicare Advantage, annuities) need scripted disclosures and recordings, but QA samples only a tiny fraction.
+    value: Transcribe every call, check required disclosures and prohibited statements, score risk and route flagged calls to compliance with evidence timestamps.
+    patterns: [multimodal, docintel]
+    autonomy: L1
+    sources: [Call recordings, Enrollment records, Disclosure scripts and rules]
+    ingest: [Stage - audio, Openflow - telephony]
+    store: [Call compliance tables]
+    ai: [AI_TRANSCRIBE - calls, AI_CLASSIFY - disclosure present / missing, AI_COMPLETE - evidence summary, Semantic view - compliance KPIs]
+    serve: [Compliance review Streamlit, CoWork]
+    consume: [Compliance, Agency managers]
+    quickstarts: [sales_calls]
+    kpis: [Calls reviewed (target 100%), Disclosure miss rate, Complaints and rapid disenrollments]
+    deep_dive: ../use-cases/insurance-distribution.md#5-compliance
+    products: [ai-functions, streamlit, cowork, semantic-views]
+  - id: suitability-review
+    title: Annuity suitability & best-interest case review
+    problem: Annuity and life cases need suitability and best-interest documentation. Reviewers re-read long applications, fact-finders and replacement forms.
+    value: Extract client facts, check them against suitability rules and product features, flag replacement and senior-investor risks, and draft the reviewer note.
+    patterns: [docintel, rag, agentic]
+    autonomy: L1
+    sources: [Applications and fact-finders, Replacement forms, Product features, Suitability policies]
+    ingest: [Stage - case documents]
+    store: [Case tables with PII masking]
+    ai: [AI_EXTRACT - client profile and replacement data, Cortex Search - suitability policies and product features, Cortex Agent - case reviewer]
+    serve: [Principal review Streamlit]
+    consume: [Suitability principals, Agents]
+    quickstarts: [fsi_aisql, agents]
+    kpis: [Review time per case, Exceptions caught pre-submission]
+    deep_dive: ../use-cases/insurance-distribution.md#5-compliance
+    products: [ai-functions, cortex-search, cortex-agents, horizon, guardrails]
+  - id: marketing-content-review
+    title: Marketing material generation & compliance pre-review
+    problem: Agents create their own ads, mailers and social posts. Most aren't filed for approval, and approvals take weeks.
+    value: Generate on-brand, pre-approved templates per product and state, pre-screen agent-submitted material against carrier and regulatory rules, and track filing IDs.
+    patterns: [docintel, rag, agentic]
+    autonomy: L1
+    sources: [Agent-submitted materials, Carrier marketing rules, Regulatory marketing guidelines, Approved template library]
+    ingest: [Stage - uploads]
+    store: [Material review tables]
+    ai: [AI_PARSE_DOCUMENT, AI_CLASSIFY - rule violations, Cortex Search - rules and approved templates, AI_COMPLETE - compliant rewrite suggestions]
+    serve: [Agent portal via REST API, Compliance queue (Streamlit)]
+    consume: [Agents, Marketing compliance]
+    quickstarts: [agentic_app]
+    kpis: [Approval cycle time, Non-compliant material in market]
+    products: [ai-functions, cortex-search, agents-rest-api, streamlit, guardrails]
+  - id: case-status-nigo
+    title: New-business case status & NIGO resolution agent
+    problem: Agents and back offices chase carriers for pending requirements. Not-in-good-order (NIGO) applications delay placement and commissions.
+    value: Normalize carrier status feeds, explain each case's pending requirements in plain language, and draft follow-ups to clients and underwriters.
+    patterns: [agentic, docintel]
+    autonomy: L2
+    sources: [Carrier case status feeds, Requirement letters, Application images]
+    ingest: [Openflow - carrier feeds, Stage - letters]
+    store: [Case pipeline Dynamic Tables]
+    ai: [AI_EXTRACT - requirements, AI_CLASSIFY - NIGO reason, Cortex Agent - case manager]
+    serve: [Agent portal via REST API, Email and SMS via MCP gateway]
+    consume: [Agents, Case managers]
+    quickstarts: [agents]
+    kpis: [Days to placement, NIGO rate, Placement ratio]
+    products: [ai-functions, dynamic-tables, cortex-agents, agents-rest-api, mcp-gateway]
+  - id: upline-analytics
+    title: Upline & agency production analytics
+    problem: Agency owners with large downlines can't answer simple production, persistency or recruiting questions without spreadsheets.
+    value: Natural-language analytics over production, persistency and recruiting, scoped automatically to each upline's hierarchy.
+    patterns: [text2sql, agentic]
+    autonomy: L0
+    sources: [Production and placement data, Hierarchy closure table, Recruiting pipeline]
+    ingest: [Openflow CDC]
+    store: [Production mart with hierarchy row access]
+    ai: ['Semantic view - production, persistency and recruiting', Cortex Analyst, Cortex Agent - agency analyst]
+    serve: [Agency portal via REST API, CoWork for IMO staff]
+    consume: [Agency owners, Field marketing, IMO executives]
+    quickstarts: [analyst, agents_react]
+    kpis: [Self-serve answers share, Report requests to ops]
+    deep_dive: ../use-cases/insurance-distribution.md#rbac-hierarchy
+    products: [semantic-views, cortex-analyst, cortex-agents, agents-rest-api, cowork, horizon]
+  - id: agent-retention
+    title: Agent activation, retention & recruiting insights
+    problem: Most contracted agents write little or no business. Recruiting spend is wasted, and producing agents leave quietly.
+    value: Predict activation and attrition, explain the drivers, and give agency managers next-best actions (training, leads, case support).
+    patterns: [predictive, text2sql]
+    autonomy: L1
+    sources: [Producer master, Production history, Portal engagement, Training completions]
+    ingest: [Openflow, Snowpipe Streaming - portal events]
+    store: [Producer 360]
+    ai: [Snowflake ML - activation and attrition models, Semantic view - producer health, AI_COMPLETE - outreach suggestions]
+    serve: [Manager dashboards (Streamlit), CRM via REST API]
+    consume: [Agency managers, Recruiting]
+    quickstarts: [ml_forecast]
+    kpis: [Writing-agent ratio, Producer retention, Cost per productive agent]
+    products: [snowflake-ml, semantic-views, streamlit]
+  - id: agent-service-desk
+    title: Agent service desk agent (commissions, contracting, cases)
+    problem: Service centers get millions of agent calls and chats about commissions, contracting status and cases.
+    value: A self-service agent answers from governed data for the signed-in agent only, files tickets with context, and hands off to humans.
+    patterns: [agentic, rag, text2sql]
+    autonomy: L2
+    sources: [Service knowledge base, Commission ledger, Contracting status, Case pipeline]
+    ingest: [Openflow - ticketing]
+    store: [Service tables]
+    ai: [Cortex Search - KB, 'Owner-rights tools - my commissions, my contracting, my cases', Cortex Agent - service desk]
+    serve: [Portal chat and IVR via REST API]
+    consume: [Agents, Service reps]
+    quickstarts: [agents_react, agents]
+    kpis: [Containment rate, Average handle time, CSAT]
+    deep_dive: ../use-cases/insurance-distribution.md#identity-at-scale
+    products: [cortex-agents, cortex-search, agents-rest-api, guardrails]
+  - id: book-persistency
+    title: Book-of-business persistency & cross-sell
+    problem: Lapses and missed renewals erode agents' books, and cross-sell opportunities go unnoticed.
+    value: Predict lapse risk and life events in each agent's book, then suggest compliant outreach and cross-sell, consent-aware.
+    patterns: [predictive, agentic]
+    autonomy: L1
+    sources: [In-force policies, Billing and payment events, Client consent and preferences, Third-party life-event data (Marketplace)]
+    ingest: [Openflow, Marketplace]
+    store: [Book of business with masking]
+    ai: [Snowflake ML - lapse and cross-sell propensity, AI_COMPLETE - outreach drafts (approved templates)]
+    serve: [Agent portal via REST API, Marketing automation]
+    consume: [Agents, Carrier partners]
+    quickstarts: [ml_forecast, retail_reco]
+    kpis: [13-month persistency, Cross-sell rate, Retained premium]
+    products: [snowflake-ml, marketplace-sharing, agents-rest-api, horizon]
 - slug: healthcare-life-sciences
   name: Healthcare & Life Sciences
   icon: hospital
