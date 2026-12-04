@@ -4,12 +4,13 @@ Traces, monitoring and LLM-judge evaluations.
 
 [:octicons-book-24: Learn more](../governance/observability.md) · [:material-filter: Open in explorer](../explorer.md#product=ai-observability)
 
-**8 use cases** use AI Observability & Evals.
+**12 use cases** use AI Observability & Evals.
 
-## Industry use cases (1)
+## Industry use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Course feedback & curriculum insights](../industries/education.md#course-feedback) | Education | Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions, Openflow |
 | [AI control tower (FinOps & security for agents)](../industries/technology-saas.md#ai-control-tower) | Technology & SaaS | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Dynamic Tables |
 
 ## Function use cases (1)
@@ -18,12 +19,15 @@ Traces, monitoring and LLM-judge evaluations.
 |---|---|---|
 | [AI usage control tower](../functions/it-security.md#ai-governance-tower) | IT, Security & SOC | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Dynamic Tables |
 
-## CoCo use cases (2)
+## CoCo use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Create and run an agent evaluation suite](../coco/ai-apps-agents.md#coco-agent-evals) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo |
+| [Tune a semantic view from Cortex Analyst failures](../coco/analytics-engineering.md#coco-semantic-view-tuning) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Cortex Analyst, Semantic Views |
+| [Set up model monitoring and drift alerts](../coco/data-science-ml.md#coco-ml-monitoring) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML |
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML, Snowpark Container Services |
+| [Find PII leaking into AI prompts and logs](../coco/governance-security.md#coco-pii-in-prompts) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Horizon Governance |
 
 ## Blueprint use cases (4)
 

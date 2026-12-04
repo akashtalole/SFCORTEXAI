@@ -16,6 +16,8 @@ Security analytics, IT operations and data-platform operations use cases.
 | [SOC threat-hunting co-pilot](#soc-copilot) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 | [IT service desk triage & resolution](#itsm-triage) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [AI usage control tower](#ai-governance-tower) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Vulnerability prioritization agent](#vuln-prioritization) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Access certification assistant](#access-review) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## SOC threat-hunting co-pilot { #soc-copilot }
 
@@ -134,3 +136,79 @@ flowchart LR
 
 !!! tip "Deep dive"
     A detailed blueprint for this scenario is in [Advanced use cases](../use-cases/ai-control-tower.md).
+
+## Vulnerability prioritization agent { #vuln-prioritization }
+
+**Problem.** Scanners produce thousands of CVEs, and teams patch by CVSS alone.
+
+**Value.** Combine exploit intelligence, asset criticality and exposure to rank fixes and draft tickets.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Scanner findings<br/>• Asset inventory<br/>• Threat intel (Marketplace)"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Marketplace"]
+  STO["<b>③ Store & transform</b><br/>• Security data lake"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - exploit likelihood<br/>• Cortex Search - advisories<br/>• Cortex Agent - vuln analyst"]
+  SRV["<b>⑤ Serve</b><br/>• ITSM via MCP gateway"]
+  CON["<b>⑥ Consume</b><br/>• Vulnerability management"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`MCP Gateway`](../products/mcp-gateway.md) |
+| Cortex AI & ML | Snowflake ML - exploit likelihood · Cortex Search - advisories · Cortex Agent - vuln analyst |
+| KPIs | Mean time to remediate critical · Risk reduced |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+
+## Access certification assistant { #access-review }
+
+**Problem.** Managers rubber-stamp quarterly access reviews.
+
+**Value.** Summarize each user's access, flag toxic combinations and unused privileges, and recommend revocations.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• GRANTS_TO_USERS / IdP groups<br/>• Login history<br/>• SoD rules"]
+  ING["<b>② Ingest</b><br/>• ACCOUNT_USAGE views<br/>• Openflow - IdP"]
+  STO["<b>③ Store & transform</b><br/>• Access tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Semantic view - entitlements<br/>• Cortex Agent - reviewer assistant"]
+  SRV["<b>⑤ Serve</b><br/>• Review Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Managers<br/>• IAM team"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | Semantic view - entitlements · Cortex Agent - reviewer assistant |
+| KPIs | Revocation rate · Review completion time |
+
+**Related quickstarts**
+
+- [Getting Started with Horizon Data Governance](https://github.com/Snowflake-Labs/sfguide-getting-started-with-horizon-data-governance-in-snowflake)

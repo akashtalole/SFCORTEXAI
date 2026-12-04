@@ -18,7 +18,7 @@
 
     ---
 
-    16 industries and 59 use cases, each with a lane diagram, Cortex services, autonomy level, KPIs and quickstarts.
+    20 industries and 101 use cases, each with a lane diagram, Cortex services, autonomy level, KPIs and quickstarts.
 
     [:octicons-arrow-right-24: Browse catalog](industries/index.md)
 
@@ -42,7 +42,7 @@
 
     ---
 
-    Filter all 151 use cases by **Snowflake product**, type, domain, pattern and autonomy.
+    Filter all 227 use cases by **Snowflake product**, type, domain, pattern and autonomy.
 
     [:octicons-arrow-right-24: Open explorer](explorer.md)
 
@@ -58,7 +58,7 @@
 
     ---
 
-    51 Snowflake CoCo use cases across 12 categories, with example prompts, skills, surfaces and controls.
+    66 Snowflake CoCo use cases across 12 categories, with example prompts, skills, surfaces and controls.
 
     [:octicons-arrow-right-24: CoCo catalog](coco/index.md)
 
@@ -66,7 +66,7 @@
 
     ---
 
-    25 cross-industry use cases for finance, HR, sales, service, legal, IT, operations and the data platform.
+    44 cross-industry use cases across 11 functions: finance, HR, sales, service, legal, IT, procurement, ESG, R&D, operations and the data platform.
 
     [:octicons-arrow-right-24: Browse functions](functions/index.md)
 

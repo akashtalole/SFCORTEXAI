@@ -4,12 +4,13 @@ Run containers (model serving, custom services) inside Snowflake.
 
 [:octicons-book-24: Learn more](../build/spcs-genai-app.md) · [:material-filter: Open in explorer](../explorer.md#product=spcs)
 
-**3 use cases** use Snowpark Container Services.
+**4 use cases** use Snowpark Container Services.
 
-## Industry use cases (1)
+## Industry use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Visual quality inspection with images](../industries/manufacturing.md#visual-inspection) | Manufacturing & Industrial | Cortex Agents, AI Functions, Snowpipe Streaming, Streamlit in Snowflake |
 | [Real-time recommendations & agentic commerce](../industries/retail-cpg.md#realtime-reco) | Retail & Consumer Goods | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Snowpipe Streaming |
 
 ## CoCo use cases (1)

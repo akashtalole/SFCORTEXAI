@@ -17,6 +17,8 @@ Insurers run on documents: FNOL forms, adjuster notes, medical bills, submission
 | [Commercial underwriting submission triage](#underwriting-triage) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 | [Policyholder service assistant](#policy-servicing) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
 | [Claims fraud detection & SIU referral](#fraud-siu) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Subrogation opportunity detection](#subrogation-recovery) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Catastrophe exposure & event response](#cat-exposure) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Claims intake & adjudication agent { #claims-agent }
 
@@ -174,3 +176,79 @@ flowchart LR
 
 - [Insurance Claims Agent](https://www.snowflake.com/en/developers/guides/insurance-claims-agent/)
 - [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+
+## Subrogation opportunity detection { #subrogation-recovery }
+
+**Problem.** Recoverable claims go unpursued because liability clues hide in notes.
+
+**Value.** Read adjuster notes and police reports, score recovery potential and draft demand letters.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Claim notes<br/>• Police reports PDF<br/>• Payments"]
+  ING["<b>② Ingest</b><br/>• Stage - documents<br/>• Openflow CDC"]
+  STO["<b>③ Store & transform</b><br/>• Claims lakehouse"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - liability facts<br/>• Snowflake ML - recovery score<br/>• AI_COMPLETE - demand letter draft"]
+  SRV["<b>⑤ Serve</b><br/>• Recovery queue (Streamlit)"]
+  CON["<b>⑥ Consume</b><br/>• Subrogation unit"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | AI_EXTRACT - liability facts · Snowflake ML - recovery score · AI_COMPLETE - demand letter draft |
+| KPIs | Recovery rate · Leakage avoided |
+
+**Related quickstarts**
+
+- [Insurance Claims Agent](https://www.snowflake.com/en/developers/guides/insurance-claims-agent/)
+
+## Catastrophe exposure & event response { #cat-exposure }
+
+**Problem.** During a hurricane, carriers can't quickly see exposed policies and expected claims.
+
+**Value.** Join live hazard footprints with the policy book, and give an agent for exposure Q&A and proactive outreach.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Hazard feeds (Marketplace)<br/>• Policy and location data<br/>• Reinsurance treaties"]
+  ING["<b>② Ingest</b><br/>• Marketplace<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Geospatial exposure tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Semantic view - exposure<br/>• Cortex Analyst<br/>• Cortex Agent - cat response"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Outreach lists to CRM"]
+  CON["<b>⑥ Consume</b><br/>• Cat modelers<br/>• Claims leadership"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) |
+| Cortex AI & ML | Semantic view - exposure · Cortex Analyst · Cortex Agent - cat response |
+| KPIs | Time to exposure estimate · Proactive contacts |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/)

@@ -16,6 +16,7 @@ Contract, regulatory and policy use cases with strong citation requirements.
 | [Contract intelligence & obligation tracking](#contract-intelligence) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Regulatory change management](#reg-change) | [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) |
 | [eDiscovery & investigation triage](#ediscovery) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Privacy DSAR fulfilment](#privacy-dsar) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Contract intelligence & obligation tracking { #contract-intelligence }
 
@@ -131,3 +132,41 @@ flowchart LR
 **Related quickstarts**
 
 - [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/)
+
+## Privacy DSAR fulfilment { #privacy-dsar }
+
+**Problem.** Data subject requests require hunting across many systems.
+
+**Value.** Locate a person's data with classification tags, compile the response and propose deletions for approval.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Classified tables (tags)<br/>• Request intake<br/>• System inventory"]
+  ING["<b>② Ingest</b><br/>• Openflow - ticketing"]
+  STO["<b>③ Store & transform</b><br/>• DSAR case tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Horizon classification lookup<br/>• Cortex Agent - DSAR (SQL tools)<br/>• AI_COMPLETE - response letter"]
+  SRV["<b>⑤ Serve</b><br/>• Privacy workbench Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Privacy office"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Horizon Governance`](../products/horizon.md) |
+| Cortex AI & ML | Horizon classification lookup · Cortex Agent - DSAR (SQL tools) · AI_COMPLETE - response letter |
+| KPIs | Days to fulfil · Requests per FTE |
+
+**Related quickstarts**
+
+- [Getting Started with Horizon Data Governance](https://github.com/Snowflake-Labs/sfguide-getting-started-with-horizon-data-governance-in-snowflake)

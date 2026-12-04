@@ -70,4 +70,4 @@ flowchart LR
 4. [Automating CoCo with the Python Agent SDK](https://www.snowflake.com/en/developers/guides/automating-cortex-code-with-agent-sdk/).
 5. Docs: [bundled skills](https://docs.snowflake.com/en/user-guide/cortex-code/bundled-skills) · [plugins](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-plugins) · [Agent SDK quickstart](https://docs.snowflake.com/en/user-guide/cortex-code-agent-sdk/quickstart).
 
-Then browse the **[CoCo use-case catalog](index.md)**: about 50 use cases across 12 categories.
+Then browse the **[CoCo use-case catalog](index.md)**: 66 use cases across 12 categories.

@@ -13,6 +13,7 @@ Embed CoCo in pipelines with the Agent SDK for reviews, tests and deployments.
 | [Generate unit and data tests for changed models](#coco-test-generation) | Analytics engineer | Agent SDK, CLI |
 | [Agent that finds and fixes bugs in pipeline scripts](#coco-pipeline-bugfix-sdk) | Data engineer | Agent SDK |
 | [Promote objects across DEV → TEST → PROD](#coco-deploy-environments) | Platform engineer | CLI, Agent SDK |
+| [Generate Terraform for Snowflake resources](#coco-terraform-iac) | Platform engineer | CLI, Desktop |
 
 ## Automated SQL and dbt PR review in CI { #coco-pr-review }
 
@@ -125,6 +126,36 @@ Embed CoCo in pipelines with the Agent SDK for reviews, tests and deployments.
 - Approval gate before PROD
 
 **Outcome.** Safer, repeatable deployments.
+
+**Learn & build**
+
+- [Getting Started with Cortex Code (CoCo) CLI](https://github.com/Snowflake-Labs/sfquickstarts/blob/master/site/sfguides/src/getting-started-with-cortex-code-cli/getting-started-with-cortex-code-cli.md)
+
+## Generate Terraform for Snowflake resources { #coco-terraform-iac }
+
+| | |
+|---|---|
+| **Personas** | Platform engineer |
+| **Surfaces** | CLI, Desktop |
+| **Skills** | Built-in IaC skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Generate Terraform for our warehouses, roles and grants from the current account state and open a PR.
+
+**What CoCo does**
+
+1. Reads the current objects and grants
+2. Generates provider resources and modules
+3. Plans against the account to show zero drift
+4. Opens a PR with docs
+
+**Controls**
+
+- Plan reviewed before apply
+- State stored securely
+
+**Outcome.** Account configuration becomes reviewable code.
 
 **Learn & build**
 

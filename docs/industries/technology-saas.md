@@ -17,6 +17,7 @@ Software companies build Cortex AI into products and go-to-market operations: em
 | [Support ticket deflection & agent assist](#support-deflection) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Sales call & pipeline intelligence](#sales-intelligence) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [AI control tower (FinOps & security for agents)](#ai-control-tower) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Product-qualified leads & expansion signals](#product-qualified-leads) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 
 ## Embedded "ask your data" for SaaS tenants { #embedded-analytics }
 
@@ -179,3 +180,41 @@ flowchart LR
 
 !!! tip "Deep dive"
     A detailed blueprint for this scenario is in [Advanced use cases](../use-cases/ai-control-tower.md).
+
+## Product-qualified leads & expansion signals { #product-qualified-leads }
+
+**Problem.** Sales misses accounts that show expansion intent in product usage.
+
+**Value.** Score usage patterns, explain the signals and draft personalized outreach for reps.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Product telemetry<br/>• CRM<br/>• Billing"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming<br/>• Openflow - CRM"]
+  STO["<b>③ Store & transform</b><br/>• Account usage mart"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - PQL score<br/>• Semantic view - usage<br/>• Cortex Agent - expansion"]
+  SRV["<b>⑤ Serve</b><br/>• CRM via MCP gateway"]
+  CON["<b>⑥ Consume</b><br/>• Account executives<br/>• Growth"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`MCP Gateway`](../products/mcp-gateway.md) |
+| Cortex AI & ML | Snowflake ML - PQL score · Semantic view - usage · Cortex Agent - expansion |
+| KPIs | Expansion pipeline · PQL conversion |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/)

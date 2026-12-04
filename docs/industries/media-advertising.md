@@ -16,6 +16,8 @@ Media companies manage large content libraries and audience data, often shared t
 | [Content metadata enrichment & discovery](#content-enrichment) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L2 · Act with approval | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Natural-language audience & clean-room insights](#audience-insights) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Campaign performance agent](#campaign-agent) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Rights, licensing & royalty intelligence](#rights-royalties) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
+| [Subscriber churn & win-back](#subscriber-churn) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
 
 ## Content metadata enrichment & discovery { #content-enrichment }
 
@@ -132,4 +134,80 @@ flowchart LR
 **Related quickstarts**
 
 - [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+- [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+
+## Rights, licensing & royalty intelligence { #rights-royalties }
+
+**Problem.** Rights windows and royalty terms are buried in contracts, causing leakage and takedowns.
+
+**Value.** Extract rights terms into tables, answer availability questions and reconcile royalty statements.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Licensing contracts<br/>• Usage logs<br/>• Royalty statements"]
+  ING["<b>② Ingest</b><br/>• Stage - contracts<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Rights tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - territories, windows and rates<br/>• Cortex Search - contracts<br/>• Semantic view - royalties"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Rights portal"]
+  CON["<b>⑥ Consume</b><br/>• Rights and finance teams"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) |
+| Cortex AI & ML | AI_EXTRACT - territories, windows and rates · Cortex Search - contracts · Semantic view - royalties |
+| KPIs | Royalty leakage · Clearance time |
+
+**Related quickstarts**
+
+- [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/)
+
+## Subscriber churn & win-back { #subscriber-churn }
+
+**Problem.** Streaming subscribers churn after content droughts, and retention offers are generic.
+
+**Value.** Churn propensity plus an engagement read of reviews and support chats, and an agent that tailors win-back offers.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Viewing events<br/>• Billing<br/>• Support chats"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming<br/>• Openflow"]
+  STO["<b>③ Store & transform</b><br/>• Subscriber 360"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - churn model<br/>• AI_SENTIMENT - support chats<br/>• Cortex Agent - retention"]
+  SRV["<b>⑤ Serve</b><br/>• Marketing automation via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Retention marketing"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | Snowflake ML - churn model · AI_SENTIMENT - support chats · Cortex Agent - retention |
+| KPIs | Monthly churn · Win-back rate |
+
+**Related quickstarts**
+
 - [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)

@@ -3,671 +3,791 @@
 # Skill names in backticks are bundled skills named in Snowflake docs (Dec 2026). Others are generic
 # descriptions ("built-in ... skills") or suggested *custom* skills/plugins you would author.
 categories:
-  - slug: data-engineering
-    name: Data engineering
-    icon: pipe
-    intro: Build, test and maintain ingestion and transformation pipelines from natural-language intent.
-  - slug: migration
-    name: Migration & modernization
-    icon: swap-horizontal
-    intro: Assess, convert and validate legacy warehouses, ETL and stored procedures.
-  - slug: analytics-engineering
-    name: Analytics engineering & semantics
-    icon: chart-box
-    intro: Author semantic views, metrics and verified queries that make text-to-SQL trustworthy.
-  - slug: ai-apps-agents
-    name: AI apps & agents
-    icon: robot
-    intro: Use CoCo to build Cortex Search services, Cortex Agents, MCP servers and Streamlit apps.
-  - slug: data-science-ml
-    name: Data science & ML
-    icon: flask
-    intro: EDA, feature engineering, training, registry and deployment, end to end in Snowflake.
-  - slug: performance-cost
-    name: Performance & cost (FinOps)
-    icon: cash-multiple
-    intro: Find expensive queries, right-size warehouses and control AI spend.
-  - slug: governance-security
-    name: Governance & security
-    icon: shield-lock
-    intro: Classify data, author policies, audit access and harden accounts.
-  - slug: operations-reliability
-    name: Operations & reliability
-    icon: lifebuoy
-    intro: Triage failures, monitor data health and automate run-books.
-  - slug: devops-cicd
-    name: DevOps & CI/CD automation
-    icon: source-branch
-    intro: Embed CoCo in pipelines with the Agent SDK for reviews, tests and deployments.
-  - slug: platform-admin
-    name: Platform administration
-    icon: cog
-    intro: Account setup, users and roles, networking, replication and resource controls.
-  - slug: docs-knowledge
-    name: Documentation & knowledge
-    icon: book-open-page-variant
-    intro: Generate and keep current the documentation, lineage explanations and onboarding material.
-  - slug: analyst-productivity
-    name: Analyst & business productivity
-    icon: account-search
-    intro: Ad-hoc SQL, notebooks, charts and scheduled insight delivery for analysts.
-
+- {slug: data-engineering, name: Data engineering, icon: pipe, intro: 'Build, test and maintain ingestion and transformation pipelines from natural-language intent.'}
+- {slug: migration, name: Migration & modernization, icon: swap-horizontal, intro: 'Assess, convert and validate legacy warehouses, ETL and stored procedures.'}
+- {slug: analytics-engineering, name: Analytics engineering & semantics, icon: chart-box, intro: 'Author semantic views, metrics and verified queries that make text-to-SQL trustworthy.'}
+- {slug: ai-apps-agents, name: AI apps & agents, icon: robot, intro: 'Use CoCo to build Cortex Search services, Cortex Agents, MCP servers and Streamlit apps.'}
+- {slug: data-science-ml, name: Data science & ML, icon: flask, intro: 'EDA, feature engineering, training, registry and deployment, end to end in Snowflake.'}
+- {slug: performance-cost, name: Performance & cost (FinOps), icon: cash-multiple, intro: 'Find expensive queries, right-size warehouses and control AI spend.'}
+- {slug: governance-security, name: Governance & security, icon: shield-lock, intro: 'Classify data, author policies, audit access and harden accounts.'}
+- {slug: operations-reliability, name: Operations & reliability, icon: lifebuoy, intro: 'Triage failures, monitor data health and automate run-books.'}
+- {slug: devops-cicd, name: DevOps & CI/CD automation, icon: source-branch, intro: 'Embed CoCo in pipelines with the Agent SDK for reviews, tests and deployments.'}
+- {slug: platform-admin, name: Platform administration, icon: cog, intro: 'Account setup, users and roles, networking, replication and resource controls.'}
+- {slug: docs-knowledge, name: Documentation & knowledge, icon: book-open-page-variant, intro: 'Generate and keep current the documentation, lineage explanations and onboarding material.'}
+- {slug: analyst-productivity, name: Analyst & business productivity, icon: account-search, intro: 'Ad-hoc SQL, notebooks, charts and scheduled insight delivery for analysts.'}
 use_cases:
-  # ---------------- data engineering ----------------
-  - id: coco-ingest-pipeline
-    category: data-engineering
-    title: Build an ingestion pipeline from a source description
-    personas: [Data engineer]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in data-engineering skills]
-    prompt: "Ingest the orders CSVs landing in s3://acme-raw/orders/ every hour into RAW.ORDERS, dedupe on order_id, and alert me if a file fails."
-    steps: [Inspects the stage and infers the schema, Creates the file format and external stage, Creates a Snowpipe or COPY task with error handling, Adds a dedupe Dynamic Table, Creates an alert on load errors]
-    controls: [Review generated DDL before execution, Run in a DEV database first]
-    outcome: Hours of boilerplate reduced to minutes, with consistent error handling.
-    products: [snowpipe-streaming, dynamic-tables]
-    quickstarts: [coco_foundations, coco_cli]
-  - id: coco-openflow-connector
-    category: data-engineering
-    title: Configure Openflow CDC from an operational database
-    personas: [Data engineer]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in data-engineering skills]
-    prompt: "Set up Openflow CDC from our Postgres orders DB into RAW_PG with soft deletes."
-    steps: [Checks the network rules and secrets needed, Generates Openflow connector configuration, Creates target schemas and roles, Validates the first sync row counts]
-    controls: [Secrets via Snowflake secrets only, Least-privilege service role]
-    outcome: Repeatable CDC setup without hand-written connector configs.
-    products: [openflow]
-    quickstarts: [coco_foundations]
-  - id: coco-dynamic-tables
-    category: data-engineering
-    title: Convert task-and-stream pipelines to Dynamic Tables
-    personas: [Data engineer]
-    surfaces: [CLI, Desktop]
-    skills: [Built-in data-engineering skills]
-    prompt: "Refactor the STG→MART task graph in schema SALES into Dynamic Tables with a 15-minute target lag."
-    steps: [Reads the task DAG and stream definitions, Proposes equivalent Dynamic Table SQL, Flags non-incremental constructs, Generates a cut-over and rollback plan]
-    controls: [Compare row counts and checksums before cut-over]
-    outcome: Simpler declarative pipelines and less orchestration code.
-    products: [dynamic-tables]
-    quickstarts: [coco_cli]
-  - id: coco-dbt-models
-    category: data-engineering
-    title: Generate dbt models, tests and docs
-    personas: [Analytics engineer, Data engineer]
-    surfaces: [CLI, Desktop, Cloud agents]
-    skills: ["`dbt-projects-on-snowflake`"]
-    prompt: "Create staging and mart models for the new SUBSCRIPTIONS source with not_null/unique tests and column docs."
-    steps: [Profiles the source tables, Scaffolds staging and mart models following project conventions, Adds schema tests and documentation, Runs dbt build in DEV and fixes failures]
-    controls: [Changes delivered as a Git branch or PR]
-    outcome: New sources modelled in hours with tests from day one.
-    products: [dbt-projects]
-    quickstarts: [coco_skills_docs, coco_cli]
-  - id: coco-dbt-orchestration
-    category: data-engineering
-    title: Orchestrate dbt with Airflow Cosmos (Core or Fusion)
-    personas: [Data engineer, Platform engineer]
-    surfaces: [CLI]
-    skills: ["`cosmos-dbt-fusion` and related Cosmos skills"]
-    prompt: "Create an Airflow DAG using Cosmos to run our dbt project on the TRANSFORM_WH warehouse with the Fusion engine."
-    steps: [Reads the dbt project and profiles, Generates the Cosmos DAG, Configures the warehouse and connection, Adds retries and SLAs]
-    controls: [Review the DAG in a non-prod Airflow]
-    outcome: Faster, standardized dbt orchestration.
-    products: [dbt-projects]
-    quickstarts: [coco_skills_docs]
-  - id: coco-iceberg-lakehouse
-    category: data-engineering
-    title: Set up Iceberg tables and catalog integration
-    personas: [Data engineer, Architect]
-    surfaces: [CLI, Snowsight]
-    skills: [Built-in data-engineering skills]
-    prompt: "Create Snowflake-managed Iceberg tables for the EVENTS domain on our S3 external volume and expose them to Spark via the catalog."
-    steps: [Creates the external volume and catalog integration, Generates Iceberg DDL, Explains catalog sync settings for external engines]
-    controls: [Storage IAM reviewed by the cloud team]
-    outcome: Interoperable open-format tables with less trial and error.
-    products: [iceberg]
-    quickstarts: [coco_foundations]
-  - id: coco-data-quality
-    category: data-engineering
-    title: Add data-quality checks and data metric functions
-    personas: [Data engineer, Data steward]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in data-engineering skills]
-    prompt: "Add freshness, null-rate and duplicate checks to all MART tables and notify #data-alerts on failure."
-    steps: [Inventories mart tables, Attaches data metric functions with thresholds, Creates alerts and notifications, Summarizes coverage]
-    controls: [Thresholds reviewed with data owners]
-    outcome: Broad DQ coverage in one session.
-    products: [horizon]
-    quickstarts: [coco_foundations]
-
-  # ---------------- migration ----------------
-  - id: coco-migration-assessment
-    category: migration
-    title: Assess a legacy warehouse for migration
-    personas: [Migration architect]
-    surfaces: [CLI, Desktop]
-    skills: ["`migration-guide`"]
-    prompt: "Assess our Teradata export: inventory objects, complexity, and propose migration waves."
-    steps: [Runs SnowConvert assessment through the migration-guide workflow, Classifies objects by conversion complexity, Proposes waves and effort, Lists manual-review hotspots]
-    controls: [Assessment artifacts stored in Git]
-    outcome: A defensible migration plan in days instead of weeks.
-    quickstarts: [coco_skills_docs]
-  - id: coco-sql-conversion
-    category: migration
-    title: Convert legacy SQL and stored procedures
-    personas: [Migration engineer]
-    surfaces: [CLI, Desktop]
-    skills: ["`migration-guide`"]
-    prompt: "Convert these Oracle PL/SQL packages to Snowflake Scripting and fix SnowConvert EWIs."
-    steps: [Runs schema and code conversion via SnowConvert, Resolves conversion warnings with context, Generates unit tests per procedure, Executes tests on sample data]
-    controls: [Human review of every converted procedure, Side-by-side result validation]
-    outcome: Fewer manual rewrites and consistent conversion quality.
-    quickstarts: [coco_skills_docs]
-  - id: coco-etl-to-dbt
-    category: migration
-    title: Modernize legacy ETL (e.g. Informatica) to dbt
-    personas: [Migration engineer, Analytics engineer]
-    surfaces: [CLI, Agent SDK]
-    skills: [Custom skill harvested from your conversion patterns]
-    prompt: "Convert the Informatica mapping m_load_customers.xml into a dbt model following our style guide."
-    steps: [Parses the mapping metadata, Maps transformations to SQL and dbt constructs, Generates models and tests, Batch-converts via the Agent SDK]
-    controls: [Golden-output comparison per mapping]
-    outcome: Partners report large reductions in conversion time with custom skills (anecdotal).
-    products: [dbt-projects]
-    quickstarts: [coco_sdk, coco_skills_docs]
-  - id: coco-migration-validation
-    category: migration
-    title: Validate migrated data and reports
-    personas: [Migration engineer, QA]
-    surfaces: [CLI, Cloud agents]
-    skills: ["`migration-guide`"]
-    prompt: "Compare row counts, sums and sample hashes between SOURCE_MIRROR and the migrated MART for all wave-2 tables."
-    steps: [Generates reconciliation queries, Runs them and tabulates diffs, Investigates mismatches and proposes fixes]
-    controls: [Sign-off report per wave]
-    outcome: Faster cut-over with evidence.
-    quickstarts: [coco_skills_docs]
-
-  # ---------------- analytics engineering ----------------
-  - id: coco-semantic-view
-    category: analytics-engineering
-    title: Author a semantic view from existing marts
-    personas: [Analytics engineer]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in semantic-view and agent skills]
-    prompt: "Create a semantic view for revenue analytics over MART.ORDERS and MART.CUSTOMERS with ARR, NRR and churn metrics."
-    steps: [Profiles the tables and relationships, Drafts dimensions, facts, metrics and synonyms, Adds verified queries for top questions, Tests with Cortex Analyst]
-    controls: [Metric definitions approved by the data owner]
-    outcome: Accurate text-to-SQL foundations without hand-writing YAML.
-    products: [semantic-views, cortex-analyst]
-    quickstarts: [coco_foundations, analyst]
-  - id: coco-verified-queries
-    category: analytics-engineering
-    title: Mine query history to suggest verified queries
-    personas: [Analytics engineer]
-    surfaces: [CLI, Automations]
-    skills: [Custom skill]
-    prompt: "From the last 90 days of BI query history, propose the 25 most common business questions as verified queries for SV_SALES."
-    steps: [Clusters frequent queries, Translates them into NL questions plus SQL, Validates them against the semantic view]
-    controls: [Owner approves each verified query]
-    outcome: Higher Analyst accuracy on real questions.
-    products: [semantic-views, cortex-analyst]
-    quickstarts: [analyst]
-  - id: coco-metric-consistency
-    category: analytics-engineering
-    title: Reconcile metric definitions across BI, dbt and semantic views
-    personas: [Analytics engineer, Data governance]
-    surfaces: [CLI, Desktop]
-    skills: [Custom skill]
-    prompt: "Find every definition of 'active customer' across dbt models, semantic views and BI extracts and report the differences."
-    steps: [Searches code and object definitions, Diffs the logic, Proposes a canonical definition and refactor plan]
-    controls: [Decision recorded in a metrics catalog]
-    outcome: One version of the truth for key metrics.
-    products: [semantic-views, dbt-projects]
-    quickstarts: [coco_foundations]
-
-  # ---------------- AI apps & agents ----------------
-  - id: coco-build-agent
-    category: ai-apps-agents
-    title: Build a Cortex Agent end to end from the terminal
-    personas: [AI engineer, Data engineer]
-    surfaces: [CLI, Snowsight]
-    skills: [Built-in agent-creation skill]
-    prompt: "Build a sales assistant agent over SV_SALES and a search service on call notes, then test it with five questions."
-    steps: [Creates the search service and semantic view if missing, Writes the agent spec with instructions and tools, Runs test questions and iterates on descriptions]
-    controls: [Agent created in DEV with a scoped role]
-    outcome: A working agent in one session.
-    products: [cortex-agents, cortex-search, semantic-views]
-    quickstarts: [agents, coco_foundations]
-  - id: coco-rag-service
-    category: ai-apps-agents
-    title: Create a RAG pipeline and Cortex Search service over documents
-    personas: [AI engineer]
-    surfaces: [CLI, Cloud agents]
-    skills: [Built-in AI skills]
-    prompt: "Parse the PDFs in @DOCS.POLICIES, chunk them, and create a Cortex Search service filterable by department."
-    steps: [Runs AI_PARSE_DOCUMENT, Chunks with overlap, Creates the search service with attributes, Runs retrieval tests]
-    controls: [ACL attribute mapped to roles]
-    outcome: Production-shaped RAG in under an hour.
-    products: [cortex-search, ai-functions]
-    quickstarts: [coco_rag]
-  - id: coco-mcp-server
-    category: ai-apps-agents
-    title: Expose an agent through a managed MCP server
-    personas: [AI engineer, Platform engineer]
-    surfaces: [CLI]
-    skills: [Built-in agent skills]
-    prompt: "Create an MCP server exposing only the REVENUE agent and set up OAuth for Claude Desktop."
-    steps: [Creates the MCP server spec, Creates the OAuth security integration, Grants usage to roles, Prints client config]
-    controls: [No SYSTEM_EXECUTE_SQL tool, Per-user OAuth]
-    outcome: Governed access from external AI tools.
-    products: [managed-mcp, cortex-agents]
-    quickstarts: [mcp]
-  - id: coco-streamlit-app
-    category: ai-apps-agents
-    title: Generate a Streamlit app on top of an agent or semantic view
-    personas: [Analyst, App developer]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in app skills]
-    prompt: "Build a Streamlit chat app for the SALES agent with charts and a feedback button."
-    steps: [Scaffolds the Streamlit app, Wires the Agents REST API with streaming, Adds charting and feedback logging, Deploys to Streamlit in Snowflake]
-    controls: [App role limited to agent usage]
-    outcome: Shareable AI app without frontend expertise.
-    products: [streamlit, cortex-agents, agents-rest-api]
-    quickstarts: [streamlit_ai, agents_react]
-  - id: coco-agent-evals
-    category: ai-apps-agents
-    title: Create and run an agent evaluation suite
-    personas: [AI engineer]
-    surfaces: [CLI, Automations]
-    skills: [Custom skill]
-    prompt: "Generate 50 evaluation questions with expected answers for the CLAIMS agent and run them nightly."
-    steps: [Generates golden and synthetic questions, Computes expected answers via SQL, Runs evaluations and tracks scores, Schedules nightly runs]
-    controls: [Gold answers reviewed by SMEs]
-    outcome: Regression protection for agent changes.
-    products: [ai-observability, cortex-agents]
-    quickstarts: [best_practices]
-  - id: coco-ai-functions-pipeline
-    category: ai-apps-agents
-    title: Build an AI Functions enrichment pipeline
-    personas: [Data engineer, Analyst]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in AI skills]
-    prompt: "Classify all support tickets by product area and sentiment incrementally, and store the results in MART.TICKET_AI."
-    steps: [Prototypes on a sample with several models, Picks the cheapest model meeting accuracy, Builds an incremental Dynamic Table, Adds cost monitoring]
-    controls: [Accuracy measured on a labelled sample]
-    outcome: SQL-native AI enrichment at controlled cost.
-    products: [ai-functions, dynamic-tables]
-    quickstarts: [review_hex]
-
-  # ---------------- data science & ML ----------------
-  - id: coco-eda
-    category: data-science-ml
-    title: Exploratory data analysis in notebooks
-    personas: [Data scientist]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in ML skills]
-    prompt: "Do EDA on TRANSACTIONS: distributions, missingness, leakage risks and candidate features for LTV."
-    steps: [Profiles the data, Produces charts and summaries, Flags leakage and data issues]
-    controls: [Runs on sampled data by default]
-    outcome: EDA in minutes, not days.
-    products: [snowflake-ml]
-    quickstarts: [coco_ds_ml]
-  - id: coco-train-register-deploy
-    category: data-science-ml
-    title: Train, register and deploy a model to SPCS
-    personas: [Data scientist, ML engineer]
-    surfaces: [CLI]
-    skills: [Built-in ML skills]
-    prompt: "Train an LTV model, log it to the Model Registry and deploy a real-time endpoint on SPCS."
-    steps: [Feature engineering, Training and evaluation, Registry logging with metrics, SPCS service deployment and test call]
-    controls: [Model card and metrics stored in the registry]
-    outcome: End-to-end ML without leaving Snowflake.
-    products: [snowflake-ml, spcs]
-    quickstarts: [coco_ds_ml]
-  - id: coco-forecasting
-    category: data-science-ml
-    title: Forecasting and anomaly detection with ML functions
-    personas: [Analyst, Data scientist]
-    surfaces: [Snowsight]
-    skills: [Built-in ML skills]
-    prompt: "Forecast weekly demand per SKU for 12 weeks and flag anomalies in the last month."
-    steps: [Prepares series data, Creates FORECAST and ANOMALY_DETECTION models, Writes results tables and charts]
-    controls: [Backtest error reported]
-    outcome: Baseline forecasts without custom ML code.
-    products: [snowflake-ml]
-    quickstarts: [ml_forecast]
-  - id: coco-feature-store
-    category: data-science-ml
-    title: Productionize features in the Feature Store
-    personas: [ML engineer]
-    surfaces: [CLI]
-    skills: [Built-in ML skills]
-    prompt: "Move the churn notebook features into Feature Store entities and feature views with daily refresh."
-    steps: [Extracts feature logic, Creates entities and feature views, Backfills and validates point-in-time correctness]
-    controls: [Point-in-time tests]
-    outcome: Reusable, consistent features.
-    products: [snowflake-ml, dynamic-tables]
-    quickstarts: [coco_ds_ml]
-
-  # ---------------- performance & cost ----------------
-  - id: coco-query-optimization
-    category: performance-cost
-    title: Diagnose and optimize slow queries
-    personas: [Data engineer, DBA]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in performance skills]
-    prompt: "Why did query 01b2... take 40 minutes? Suggest fixes."
-    steps: [Reads the query profile, Identifies spilling, pruning or exploding joins, Proposes rewrites, clustering or search optimization, Benchmarks the fix]
-    controls: [Test on a clone before applying]
-    outcome: Faster queries and lower credits.
-    quickstarts: [coco_foundations]
-  - id: coco-warehouse-rightsizing
-    category: performance-cost
-    title: Right-size warehouses and schedules
-    personas: [Platform engineer, FinOps]
-    surfaces: [CLI, Automations]
-    skills: [Built-in cost skills]
-    prompt: "Analyze the last 30 days of warehouse usage and recommend size, auto-suspend and multi-cluster settings."
-    steps: [Queries ACCOUNT_USAGE metering and queueing, Finds idle and over-provisioned warehouses, Produces recommendations with estimated savings]
-    controls: [Changes applied via approved PR or ticket]
-    outcome: Typical double-digit percentage compute savings (environment-dependent).
-    quickstarts: [coco_foundations]
-  - id: coco-dbt-performance
-    category: performance-cost
-    title: Speed up long-running dbt builds
-    personas: [Analytics engineer]
-    surfaces: [CLI, Cloud agents]
-    skills: [Custom dbt optimization skill]
-    prompt: "Our nightly dbt build takes 10 hours. Find the bottlenecks and propose incremental strategies."
-    steps: [Parses run artifacts, Ranks slow models, Proposes incremental or Dynamic Table conversions, Tests changes]
-    controls: [Results compared to the full-refresh baseline]
-    outcome: Practitioners report multi-hour runtime reductions (anecdotal).
-    products: [dbt-projects]
-    quickstarts: [coco_skills_docs]
-  - id: coco-ai-spend
-    category: performance-cost
-    title: Analyze and control AI spend
-    personas: [FinOps, Platform owner]
-    surfaces: [Snowsight, Automations]
-    skills: [Built-in cost skills]
-    prompt: "Break down AI credits by user, agent and model for October, and suggest where auto routing or smaller models would save money."
-    steps: [Queries agent and AI gateway usage history, Attributes cost by tags, Identifies expensive patterns, Proposes budgets and routing changes]
-    controls: [Budget changes approved by the platform owner]
-    outcome: Owned, explainable AI costs.
-    products: [ai-gateway, cortex-agents]
-    quickstarts: [ai_cost]
-
-  # ---------------- governance & security ----------------
-  - id: coco-classify-mask
-    category: governance-security
-    title: Classify sensitive data and apply masking policies
-    personas: [Data steward, Security engineer]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in governance skills]
-    prompt: "Classify PII in the CUSTOMER database, tag it, and apply role-based masking for analysts."
-    steps: [Runs classification, Reviews tags, Generates tag-based masking policies, Tests as different roles]
-    controls: [Steward approves tags before policies]
-    outcome: Consistent PII protection across schemas.
-    products: [horizon]
-    quickstarts: [horizon]
-  - id: coco-rbac-audit
-    category: governance-security
-    title: Audit roles, grants and least privilege
-    personas: [Security engineer]
-    surfaces: [CLI, Automations]
-    skills: [Built-in governance skills]
-    prompt: "Find users with ACCOUNTADMIN, unused roles, and grants that violate least privilege. Draft a remediation script."
-    steps: [Queries the grants and login history, Builds the role hierarchy graph, Flags risks, Generates a revoke script]
-    controls: [Script reviewed, never auto-executed]
-    outcome: Faster access reviews.
-    products: [horizon]
-    quickstarts: [horizon]
-  - id: coco-row-access
-    category: governance-security
-    title: Implement row-level security for multi-tenant data
-    personas: [Data engineer, Security engineer]
-    surfaces: [CLI]
-    skills: [Built-in governance skills]
-    prompt: "Add tenant isolation to APP.EVENTS using a mapping table and generate cross-tenant leakage tests."
-    steps: [Designs the row access policy, Applies it to tables, Generates adversarial tests, Runs them]
-    controls: [Leakage tests in CI]
-    outcome: Verified tenant isolation.
-    products: [horizon]
-    quickstarts: [horizon]
-  - id: coco-security-posture
-    category: governance-security
-    title: Account security posture review
-    personas: [Security engineer]
-    surfaces: [CLI, Automations]
-    skills: [Built-in security skills]
-    prompt: "Check MFA coverage, network policies, key-pair usage and Trust Center findings, and prioritize fixes."
-    steps: [Queries security views and Trust Center, Scores findings, Produces a prioritized plan]
-    controls: [Weekly automation, read-only]
-    outcome: Continuous security hygiene.
-    products: [horizon]
-    quickstarts: [coco_foundations]
-  - id: coco-guardrails-setup
-    category: governance-security
-    title: Enable AI guardrails and gateway policies
-    personas: [Platform owner]
-    surfaces: [CLI]
-    skills: [Built-in governance skills]
-    prompt: "Enable prompt-injection guardrails, revoke AI gateway usage from PUBLIC, and grant it to the AI_APPS role."
-    steps: [Generates AI_SETTINGS and grant changes, Explains the impact, Applies with approval]
-    controls: [Change ticket required]
-    outcome: AI governance baseline in minutes.
-    products: [guardrails, ai-gateway]
-    quickstarts: [guardrails]
-
-  # ---------------- operations & reliability ----------------
-  - id: coco-task-failure-triage
-    category: operations-reliability
-    title: Root-cause failed tasks and pipelines
-    personas: [Data engineer, On-call]
-    surfaces: [Snowsight, CLI, Cloud agents]
-    skills: [Built-in data-engineering skills]
-    prompt: "Why did the NIGHTLY_LOAD task fail last night? Fix it if it is safe."
-    steps: [Reads the task history and error, Checks upstream freshness and schema changes, Proposes and tests a fix on a clone, Opens a PR]
-    controls: [Production changes via PR only]
-    outcome: Lower MTTR.
-    quickstarts: [coco_foundations]
-    deep_dive: ../use-cases/self-healing-pipelines.md
-  - id: coco-data-health-email
-    category: operations-reliability
-    title: Morning data-health digest automation
-    personas: [Data platform lead]
-    surfaces: [Automations]
-    skills: [Built-in data-engineering skills]
-    prompt: "Every weekday at 7am, check freshness and DQ of executive dashboard tables and email a summary."
-    steps: [Scheduled automation runs read-only checks, Summarizes issues and impact, Sends an email or posts a message via a connected MCP server]
-    controls: [Read-only by default, MCP servers attached explicitly]
-    outcome: Issues surface before executives see stale dashboards.
-    quickstarts: [coco_foundations]
-  - id: coco-incident-summary
-    category: operations-reliability
-    title: Incident timeline and post-mortem drafts
-    personas: [On-call, Data platform lead]
-    surfaces: [CLI, Desktop]
-    skills: [Custom skill]
-    prompt: "Build an incident timeline for the 3 June revenue dashboard outage and draft a blameless post-mortem."
-    steps: [Collects query, task and login history, Correlates the events, Drafts the timeline and contributing factors]
-    controls: [Reviewed by the incident commander]
-    outcome: Post-mortems in hours instead of days.
-    quickstarts: [coco_cli]
-  - id: coco-runbook-automation
-    category: operations-reliability
-    title: Turn run-books into skills
-    personas: [Platform engineer]
-    surfaces: [CLI, Desktop]
-    skills: [Custom skill / plugin]
-    prompt: "Package our 'backfill a date range' run-book as a skill with guardrails."
-    steps: [Converts the run-book into a skill, Adds parameter validation and dry-run, Shares it as a plugin]
-    controls: [Max backfill window, Dry-run first]
-    outcome: Consistent operations across the team.
-    quickstarts: [coco_plugins_docs]
-
-  # ---------------- devops ----------------
-  - id: coco-pr-review
-    category: devops-cicd
-    title: Automated SQL and dbt PR review in CI
-    personas: [Analytics engineer, Platform engineer]
-    surfaces: [Agent SDK]
-    skills: [Custom review skill]
-    prompt: "(CI job) Review this PR for performance anti-patterns, missing tests and naming violations."
-    steps: [CI calls the Agent SDK with the diff, CoCo checks the rules and runs dbt compile, Posts review comments]
-    controls: [Advisory only, humans approve merges]
-    outcome: Consistent reviews and faster cycle time.
-    products: [dbt-projects]
-    quickstarts: [coco_sdk, coco_sdk_docs]
-  - id: coco-test-generation
-    category: devops-cicd
-    title: Generate unit and data tests for changed models
-    personas: [Analytics engineer]
-    surfaces: [Agent SDK, CLI]
-    skills: [Custom skill]
-    prompt: "(CI job) For each changed model, add missing tests and fixtures."
-    steps: [Detects changed models, Generates tests, Runs them on a zero-copy clone]
-    controls: [Tests committed to the PR branch]
-    outcome: Higher test coverage without extra toil.
-    products: [dbt-projects]
-    quickstarts: [coco_sdk]
-  - id: coco-pipeline-bugfix-sdk
-    category: devops-cicd
-    title: Agent that finds and fixes bugs in pipeline scripts
-    personas: [Data engineer]
-    surfaces: [Agent SDK]
-    skills: [Built-in data-engineering skills]
-    prompt: "(SDK) Scan the pipelines/ folder, find bugs, fix them and run the tests."
-    steps: [SDK session opens the repo, Runs tests and locates failures, Applies fixes and re-runs]
-    controls: [Runs in CI sandbox, output as a PR]
-    outcome: Automated maintenance of pipeline code.
-    quickstarts: [coco_sdk_docs]
-  - id: coco-deploy-environments
-    category: devops-cicd
-    title: Promote objects across DEV → TEST → PROD
-    personas: [Platform engineer]
-    surfaces: [CLI, Agent SDK]
-    skills: [Built-in DevOps skills]
-    prompt: "Generate a deployment plan and scripts to promote the SALES schema changes from DEV to PROD."
-    steps: [Diffs the environments, Generates ordered DDL and grants, Produces a rollback script, Runs in TEST]
-    controls: [Approval gate before PROD]
-    outcome: Safer, repeatable deployments.
-    quickstarts: [coco_cli]
-
-  # ---------------- platform admin ----------------
-  - id: coco-account-bootstrap
-    category: platform-admin
-    title: Bootstrap a new account or environment
-    personas: [Platform engineer]
-    surfaces: [CLI]
-    skills: [Built-in admin skills]
-    prompt: "Set up databases, warehouses, functional roles and resource monitors for a new analytics domain."
-    steps: [Generates a role hierarchy, Creates warehouses with monitors, Applies naming standards, Outputs Terraform or SQL]
-    controls: [Infrastructure-as-code review]
-    outcome: Standardized environments in minutes.
-    quickstarts: [coco_cli]
-  - id: coco-user-onboarding
-    category: platform-admin
-    title: User and service-account lifecycle
-    personas: [Platform engineer]
-    surfaces: [CLI, Automations]
-    skills: [Built-in admin skills]
-    prompt: "Create a service user for the claims app with key-pair auth, a network policy and a dedicated role."
-    steps: [Creates the user, role and network policy, Generates the key-pair setup, Documents ownership]
-    controls: [No passwords for service users]
-    outcome: Secure service identities and per-app cost attribution.
-    products: [horizon, ai-gateway]
-    quickstarts: [coco_foundations]
-  - id: coco-replication-dr
-    category: platform-admin
-    title: Configure replication and failover
-    personas: [Platform engineer]
-    surfaces: [CLI]
-    skills: [Built-in admin skills]
-    prompt: "Set up a failover group for the FINANCE databases to our secondary region and test failover."
-    steps: [Creates replication and failover groups, Schedules refresh, Writes a test plan]
-    controls: [DR test in a maintenance window]
-    outcome: Documented, tested DR.
-    quickstarts: [coco_cli]
-
-  # ---------------- docs & knowledge ----------------
-  - id: coco-auto-docs
-    category: docs-knowledge
-    title: Generate documentation for schemas and pipelines
-    personas: [Data engineer, Data steward]
-    surfaces: [CLI, Automations]
-    skills: [Custom skill]
-    prompt: "Document every table in MART with descriptions, grain, owners and lineage, and write the comments back."
-    steps: [Profiles the tables, Infers descriptions from code and data, Writes COMMENTs and a markdown catalog]
-    controls: [Owner review for critical tables]
-    outcome: A useful catalog that also improves agent accuracy.
-    products: [horizon]
-    quickstarts: [coco_foundations]
-  - id: coco-lineage-explain
-    category: docs-knowledge
-    title: Explain lineage and impact of a change
-    personas: [Analytics engineer, Analyst]
-    surfaces: [Snowsight, CLI]
-    skills: [Built-in governance skills]
-    prompt: "If I drop column DISCOUNT_CODE from STG_ORDERS, what breaks downstream?"
-    steps: [Traverses lineage, Lists affected models, dashboards and agents, Suggests a safe deprecation path]
-    controls: [Read-only]
-    outcome: Safer changes.
-    products: [horizon]
-    quickstarts: [coco_foundations]
-  - id: coco-onboarding-guide
-    category: docs-knowledge
-    title: New-joiner onboarding tour of the data platform
-    personas: [New engineer]
-    surfaces: [Snowsight, CLI]
-    skills: [Custom skill]
-    prompt: "Give me a tour of our data platform: key domains, pipelines, conventions and where to start."
-    steps: [Summarizes databases and owners, Explains conventions from the repo, Suggests starter tasks]
-    controls: [Respects the user's role visibility]
-    outcome: Faster ramp-up.
-    quickstarts: [coco_foundations]
-
-  # ---------------- analyst productivity ----------------
-  - id: coco-adhoc-sql
-    category: analyst-productivity
-    title: Natural-language to SQL in Workspaces
-    personas: [Analyst]
-    surfaces: [Snowsight]
-    skills: [Built-in SQL skills]
-    prompt: "Top 10 customers by revenue growth this quarter vs last, excluding internal accounts."
-    steps: [Finds the relevant tables, Writes and runs SQL, Explains the logic and caveats]
-    controls: [Runs as the analyst's role]
-    outcome: Faster analysis with explainable SQL.
-    quickstarts: [coco_foundations]
-  - id: coco-notebook-analysis
-    category: analyst-productivity
-    title: Build an analysis notebook with charts
-    personas: [Analyst, Data scientist]
-    surfaces: [Snowsight]
-    skills: [Built-in notebook skills]
-    prompt: "Create a notebook analyzing cohort retention by acquisition channel with charts."
-    steps: [Creates notebook cells, Runs the queries, Adds visualizations and narrative]
-    controls: [Shared via role-based access]
-    outcome: Reproducible analyses.
-    quickstarts: [coco_foundations]
-  - id: coco-scheduled-insights
-    category: analyst-productivity
-    title: Scheduled KPI insight reports
-    personas: [Analyst, Business lead]
-    surfaces: [Automations]
-    skills: [Built-in SQL skills]
-    prompt: "Every Monday, summarize last week's KPIs vs target with the three biggest movers and email the team."
-    steps: [Runs the KPI queries, Computes variances, Writes the narrative, Delivers via email]
-    controls: [Read-only automation]
-    outcome: Proactive insights without manual reporting.
-    quickstarts: [coco_foundations]
-  - id: coco-spreadsheet-to-model
-    category: analyst-productivity
-    title: Turn a spreadsheet model into governed tables
-    personas: [Analyst, Finance analyst]
-    surfaces: [Snowsight, Desktop]
-    skills: [Built-in data-engineering skills]
-    prompt: "Load this pricing spreadsheet, normalize it into tables, and create a view the BI team can use."
-    steps: [Uploads and parses the file, Designs a normalized schema, Creates tables and views, Documents them]
-    controls: [Data owner sign-off]
-    outcome: Shadow spreadsheets become governed data.
-    quickstarts: [coco_foundations]
+- id: coco-ingest-pipeline
+  category: data-engineering
+  title: Build an ingestion pipeline from a source description
+  personas: [Data engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in data-engineering skills]
+  prompt: Ingest the orders CSVs landing in s3://acme-raw/orders/ every hour into RAW.ORDERS, dedupe on order_id, and alert me if a file fails.
+  steps: [Inspects the stage and infers the schema, Creates the file format and external stage, Creates a Snowpipe or COPY task with error handling, Adds a dedupe Dynamic Table, Creates an alert on load errors]
+  controls: [Review generated DDL before execution, Run in a DEV database first]
+  outcome: Hours of boilerplate reduced to minutes, with consistent error handling.
+  products: [snowpipe-streaming, dynamic-tables]
+  quickstarts: [coco_foundations, coco_cli]
+- id: coco-openflow-connector
+  category: data-engineering
+  title: Configure Openflow CDC from an operational database
+  personas: [Data engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in data-engineering skills]
+  prompt: Set up Openflow CDC from our Postgres orders DB into RAW_PG with soft deletes.
+  steps: [Checks the network rules and secrets needed, Generates Openflow connector configuration, Creates target schemas and roles, Validates the first sync row counts]
+  controls: [Secrets via Snowflake secrets only, Least-privilege service role]
+  outcome: Repeatable CDC setup without hand-written connector configs.
+  products: [openflow]
+  quickstarts: [coco_foundations]
+- id: coco-dynamic-tables
+  category: data-engineering
+  title: Convert task-and-stream pipelines to Dynamic Tables
+  personas: [Data engineer]
+  surfaces: [CLI, Desktop]
+  skills: [Built-in data-engineering skills]
+  prompt: Refactor the STG→MART task graph in schema SALES into Dynamic Tables with a 15-minute target lag.
+  steps: [Reads the task DAG and stream definitions, Proposes equivalent Dynamic Table SQL, Flags non-incremental constructs, Generates a cut-over and rollback plan]
+  controls: [Compare row counts and checksums before cut-over]
+  outcome: Simpler declarative pipelines and less orchestration code.
+  products: [dynamic-tables]
+  quickstarts: [coco_cli]
+- id: coco-dbt-models
+  category: data-engineering
+  title: Generate dbt models, tests and docs
+  personas: [Analytics engineer, Data engineer]
+  surfaces: [CLI, Desktop, Cloud agents]
+  skills: ['`dbt-projects-on-snowflake`']
+  prompt: Create staging and mart models for the new SUBSCRIPTIONS source with not_null/unique tests and column docs.
+  steps: [Profiles the source tables, Scaffolds staging and mart models following project conventions, Adds schema tests and documentation, Runs dbt build in DEV and fixes failures]
+  controls: [Changes delivered as a Git branch or PR]
+  outcome: New sources modelled in hours with tests from day one.
+  products: [dbt-projects]
+  quickstarts: [coco_skills_docs, coco_cli]
+- id: coco-dbt-orchestration
+  category: data-engineering
+  title: Orchestrate dbt with Airflow Cosmos (Core or Fusion)
+  personas: [Data engineer, Platform engineer]
+  surfaces: [CLI]
+  skills: ['`cosmos-dbt-fusion` and related Cosmos skills']
+  prompt: Create an Airflow DAG using Cosmos to run our dbt project on the TRANSFORM_WH warehouse with the Fusion engine.
+  steps: [Reads the dbt project and profiles, Generates the Cosmos DAG, Configures the warehouse and connection, Adds retries and SLAs]
+  controls: [Review the DAG in a non-prod Airflow]
+  outcome: Faster, standardized dbt orchestration.
+  products: [dbt-projects]
+  quickstarts: [coco_skills_docs]
+- id: coco-iceberg-lakehouse
+  category: data-engineering
+  title: Set up Iceberg tables and catalog integration
+  personas: [Data engineer, Architect]
+  surfaces: [CLI, Snowsight]
+  skills: [Built-in data-engineering skills]
+  prompt: Create Snowflake-managed Iceberg tables for the EVENTS domain on our S3 external volume and expose them to Spark via the catalog.
+  steps: [Creates the external volume and catalog integration, Generates Iceberg DDL, Explains catalog sync settings for external engines]
+  controls: [Storage IAM reviewed by the cloud team]
+  outcome: Interoperable open-format tables with less trial and error.
+  products: [iceberg]
+  quickstarts: [coco_foundations]
+- id: coco-data-quality
+  category: data-engineering
+  title: Add data-quality checks and data metric functions
+  personas: [Data engineer, Data steward]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in data-engineering skills]
+  prompt: 'Add freshness, null-rate and duplicate checks to all MART tables and notify #data-alerts on failure.'
+  steps: [Inventories mart tables, Attaches data metric functions with thresholds, Creates alerts and notifications, Summarizes coverage]
+  controls: [Thresholds reviewed with data owners]
+  outcome: Broad DQ coverage in one session.
+  products: [horizon]
+  quickstarts: [coco_foundations]
+- id: coco-migration-assessment
+  category: migration
+  title: Assess a legacy warehouse for migration
+  personas: [Migration architect]
+  surfaces: [CLI, Desktop]
+  skills: ['`migration-guide`']
+  prompt: 'Assess our Teradata export: inventory objects, complexity, and propose migration waves.'
+  steps: [Runs SnowConvert assessment through the migration-guide workflow, Classifies objects by conversion complexity, Proposes waves and effort, Lists manual-review hotspots]
+  controls: [Assessment artifacts stored in Git]
+  outcome: A defensible migration plan in days instead of weeks.
+  quickstarts: [coco_skills_docs]
+- id: coco-sql-conversion
+  category: migration
+  title: Convert legacy SQL and stored procedures
+  personas: [Migration engineer]
+  surfaces: [CLI, Desktop]
+  skills: ['`migration-guide`']
+  prompt: Convert these Oracle PL/SQL packages to Snowflake Scripting and fix SnowConvert EWIs.
+  steps: [Runs schema and code conversion via SnowConvert, Resolves conversion warnings with context, Generates unit tests per procedure, Executes tests on sample data]
+  controls: [Human review of every converted procedure, Side-by-side result validation]
+  outcome: Fewer manual rewrites and consistent conversion quality.
+  quickstarts: [coco_skills_docs]
+- id: coco-etl-to-dbt
+  category: migration
+  title: Modernize legacy ETL (e.g. Informatica) to dbt
+  personas: [Migration engineer, Analytics engineer]
+  surfaces: [CLI, Agent SDK]
+  skills: [Custom skill harvested from your conversion patterns]
+  prompt: Convert the Informatica mapping m_load_customers.xml into a dbt model following our style guide.
+  steps: [Parses the mapping metadata, Maps transformations to SQL and dbt constructs, Generates models and tests, Batch-converts via the Agent SDK]
+  controls: [Golden-output comparison per mapping]
+  outcome: Partners report large reductions in conversion time with custom skills (anecdotal).
+  products: [dbt-projects]
+  quickstarts: [coco_sdk, coco_skills_docs]
+- id: coco-migration-validation
+  category: migration
+  title: Validate migrated data and reports
+  personas: [Migration engineer, QA]
+  surfaces: [CLI, Cloud agents]
+  skills: ['`migration-guide`']
+  prompt: Compare row counts, sums and sample hashes between SOURCE_MIRROR and the migrated MART for all wave-2 tables.
+  steps: [Generates reconciliation queries, Runs them and tabulates diffs, Investigates mismatches and proposes fixes]
+  controls: [Sign-off report per wave]
+  outcome: Faster cut-over with evidence.
+  quickstarts: [coco_skills_docs]
+- id: coco-semantic-view
+  category: analytics-engineering
+  title: Author a semantic view from existing marts
+  personas: [Analytics engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in semantic-view and agent skills]
+  prompt: Create a semantic view for revenue analytics over MART.ORDERS and MART.CUSTOMERS with ARR, NRR and churn metrics.
+  steps: [Profiles the tables and relationships, Drafts dimensions, facts, metrics and synonyms, Adds verified queries for top questions, Tests with Cortex Analyst]
+  controls: [Metric definitions approved by the data owner]
+  outcome: Accurate text-to-SQL foundations without hand-writing YAML.
+  products: [semantic-views, cortex-analyst]
+  quickstarts: [coco_foundations, analyst]
+- id: coco-verified-queries
+  category: analytics-engineering
+  title: Mine query history to suggest verified queries
+  personas: [Analytics engineer]
+  surfaces: [CLI, Automations]
+  skills: [Custom skill]
+  prompt: From the last 90 days of BI query history, propose the 25 most common business questions as verified queries for SV_SALES.
+  steps: [Clusters frequent queries, Translates them into NL questions plus SQL, Validates them against the semantic view]
+  controls: [Owner approves each verified query]
+  outcome: Higher Analyst accuracy on real questions.
+  products: [semantic-views, cortex-analyst]
+  quickstarts: [analyst]
+- id: coco-metric-consistency
+  category: analytics-engineering
+  title: Reconcile metric definitions across BI, dbt and semantic views
+  personas: [Analytics engineer, Data governance]
+  surfaces: [CLI, Desktop]
+  skills: [Custom skill]
+  prompt: Find every definition of 'active customer' across dbt models, semantic views and BI extracts and report the differences.
+  steps: [Searches code and object definitions, Diffs the logic, Proposes a canonical definition and refactor plan]
+  controls: [Decision recorded in a metrics catalog]
+  outcome: One version of the truth for key metrics.
+  products: [semantic-views, dbt-projects]
+  quickstarts: [coco_foundations]
+- id: coco-build-agent
+  category: ai-apps-agents
+  title: Build a Cortex Agent end to end from the terminal
+  personas: [AI engineer, Data engineer]
+  surfaces: [CLI, Snowsight]
+  skills: [Built-in agent-creation skill]
+  prompt: Build a sales assistant agent over SV_SALES and a search service on call notes, then test it with five questions.
+  steps: [Creates the search service and semantic view if missing, Writes the agent spec with instructions and tools, Runs test questions and iterates on descriptions]
+  controls: [Agent created in DEV with a scoped role]
+  outcome: A working agent in one session.
+  products: [cortex-agents, cortex-search, semantic-views]
+  quickstarts: [agents, coco_foundations]
+- id: coco-rag-service
+  category: ai-apps-agents
+  title: Create a RAG pipeline and Cortex Search service over documents
+  personas: [AI engineer]
+  surfaces: [CLI, Cloud agents]
+  skills: [Built-in AI skills]
+  prompt: Parse the PDFs in @DOCS.POLICIES, chunk them, and create a Cortex Search service filterable by department.
+  steps: [Runs AI_PARSE_DOCUMENT, Chunks with overlap, Creates the search service with attributes, Runs retrieval tests]
+  controls: [ACL attribute mapped to roles]
+  outcome: Production-shaped RAG in under an hour.
+  products: [cortex-search, ai-functions]
+  quickstarts: [coco_rag]
+- id: coco-mcp-server
+  category: ai-apps-agents
+  title: Expose an agent through a managed MCP server
+  personas: [AI engineer, Platform engineer]
+  surfaces: [CLI]
+  skills: [Built-in agent skills]
+  prompt: Create an MCP server exposing only the REVENUE agent and set up OAuth for Claude Desktop.
+  steps: [Creates the MCP server spec, Creates the OAuth security integration, Grants usage to roles, Prints client config]
+  controls: [No SYSTEM_EXECUTE_SQL tool, Per-user OAuth]
+  outcome: Governed access from external AI tools.
+  products: [managed-mcp, cortex-agents]
+  quickstarts: [mcp]
+- id: coco-streamlit-app
+  category: ai-apps-agents
+  title: Generate a Streamlit app on top of an agent or semantic view
+  personas: [Analyst, App developer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in app skills]
+  prompt: Build a Streamlit chat app for the SALES agent with charts and a feedback button.
+  steps: [Scaffolds the Streamlit app, Wires the Agents REST API with streaming, Adds charting and feedback logging, Deploys to Streamlit in Snowflake]
+  controls: [App role limited to agent usage]
+  outcome: Shareable AI app without frontend expertise.
+  products: [streamlit, cortex-agents, agents-rest-api]
+  quickstarts: [streamlit_ai, agents_react]
+- id: coco-agent-evals
+  category: ai-apps-agents
+  title: Create and run an agent evaluation suite
+  personas: [AI engineer]
+  surfaces: [CLI, Automations]
+  skills: [Custom skill]
+  prompt: Generate 50 evaluation questions with expected answers for the CLAIMS agent and run them nightly.
+  steps: [Generates golden and synthetic questions, Computes expected answers via SQL, Runs evaluations and tracks scores, Schedules nightly runs]
+  controls: [Gold answers reviewed by SMEs]
+  outcome: Regression protection for agent changes.
+  products: [ai-observability, cortex-agents]
+  quickstarts: [best_practices]
+- id: coco-ai-functions-pipeline
+  category: ai-apps-agents
+  title: Build an AI Functions enrichment pipeline
+  personas: [Data engineer, Analyst]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in AI skills]
+  prompt: Classify all support tickets by product area and sentiment incrementally, and store the results in MART.TICKET_AI.
+  steps: [Prototypes on a sample with several models, Picks the cheapest model meeting accuracy, Builds an incremental Dynamic Table, Adds cost monitoring]
+  controls: [Accuracy measured on a labelled sample]
+  outcome: SQL-native AI enrichment at controlled cost.
+  products: [ai-functions, dynamic-tables]
+  quickstarts: [review_hex]
+- id: coco-eda
+  category: data-science-ml
+  title: Exploratory data analysis in notebooks
+  personas: [Data scientist]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in ML skills]
+  prompt: 'Do EDA on TRANSACTIONS: distributions, missingness, leakage risks and candidate features for LTV.'
+  steps: [Profiles the data, Produces charts and summaries, Flags leakage and data issues]
+  controls: [Runs on sampled data by default]
+  outcome: EDA in minutes, not days.
+  products: [snowflake-ml]
+  quickstarts: [coco_ds_ml]
+- id: coco-train-register-deploy
+  category: data-science-ml
+  title: Train, register and deploy a model to SPCS
+  personas: [Data scientist, ML engineer]
+  surfaces: [CLI]
+  skills: [Built-in ML skills]
+  prompt: Train an LTV model, log it to the Model Registry and deploy a real-time endpoint on SPCS.
+  steps: [Feature engineering, Training and evaluation, Registry logging with metrics, SPCS service deployment and test call]
+  controls: [Model card and metrics stored in the registry]
+  outcome: End-to-end ML without leaving Snowflake.
+  products: [snowflake-ml, spcs]
+  quickstarts: [coco_ds_ml]
+- id: coco-forecasting
+  category: data-science-ml
+  title: Forecasting and anomaly detection with ML functions
+  personas: [Analyst, Data scientist]
+  surfaces: [Snowsight]
+  skills: [Built-in ML skills]
+  prompt: Forecast weekly demand per SKU for 12 weeks and flag anomalies in the last month.
+  steps: [Prepares series data, Creates FORECAST and ANOMALY_DETECTION models, Writes results tables and charts]
+  controls: [Backtest error reported]
+  outcome: Baseline forecasts without custom ML code.
+  products: [snowflake-ml]
+  quickstarts: [ml_forecast]
+- id: coco-feature-store
+  category: data-science-ml
+  title: Productionize features in the Feature Store
+  personas: [ML engineer]
+  surfaces: [CLI]
+  skills: [Built-in ML skills]
+  prompt: Move the churn notebook features into Feature Store entities and feature views with daily refresh.
+  steps: [Extracts feature logic, Creates entities and feature views, Backfills and validates point-in-time correctness]
+  controls: [Point-in-time tests]
+  outcome: Reusable, consistent features.
+  products: [snowflake-ml, dynamic-tables]
+  quickstarts: [coco_ds_ml]
+- id: coco-query-optimization
+  category: performance-cost
+  title: Diagnose and optimize slow queries
+  personas: [Data engineer, DBA]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in performance skills]
+  prompt: Why did query 01b2... take 40 minutes? Suggest fixes.
+  steps: [Reads the query profile, Identifies spilling, pruning or exploding joins, Proposes rewrites, clustering or search optimization, Benchmarks the fix]
+  controls: [Test on a clone before applying]
+  outcome: Faster queries and lower credits.
+  quickstarts: [coco_foundations]
+- id: coco-warehouse-rightsizing
+  category: performance-cost
+  title: Right-size warehouses and schedules
+  personas: [Platform engineer, FinOps]
+  surfaces: [CLI, Automations]
+  skills: [Built-in cost skills]
+  prompt: Analyze the last 30 days of warehouse usage and recommend size, auto-suspend and multi-cluster settings.
+  steps: [Queries ACCOUNT_USAGE metering and queueing, Finds idle and over-provisioned warehouses, Produces recommendations with estimated savings]
+  controls: [Changes applied via approved PR or ticket]
+  outcome: Typical double-digit percentage compute savings (environment-dependent).
+  quickstarts: [coco_foundations]
+- id: coco-dbt-performance
+  category: performance-cost
+  title: Speed up long-running dbt builds
+  personas: [Analytics engineer]
+  surfaces: [CLI, Cloud agents]
+  skills: [Custom dbt optimization skill]
+  prompt: Our nightly dbt build takes 10 hours. Find the bottlenecks and propose incremental strategies.
+  steps: [Parses run artifacts, Ranks slow models, Proposes incremental or Dynamic Table conversions, Tests changes]
+  controls: [Results compared to the full-refresh baseline]
+  outcome: Practitioners report multi-hour runtime reductions (anecdotal).
+  products: [dbt-projects]
+  quickstarts: [coco_skills_docs]
+- id: coco-ai-spend
+  category: performance-cost
+  title: Analyze and control AI spend
+  personas: [FinOps, Platform owner]
+  surfaces: [Snowsight, Automations]
+  skills: [Built-in cost skills]
+  prompt: Break down AI credits by user, agent and model for October, and suggest where auto routing or smaller models would save money.
+  steps: [Queries agent and AI gateway usage history, Attributes cost by tags, Identifies expensive patterns, Proposes budgets and routing changes]
+  controls: [Budget changes approved by the platform owner]
+  outcome: Owned, explainable AI costs.
+  products: [ai-gateway, cortex-agents]
+  quickstarts: [ai_cost]
+- id: coco-classify-mask
+  category: governance-security
+  title: Classify sensitive data and apply masking policies
+  personas: [Data steward, Security engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in governance skills]
+  prompt: Classify PII in the CUSTOMER database, tag it, and apply role-based masking for analysts.
+  steps: [Runs classification, Reviews tags, Generates tag-based masking policies, Tests as different roles]
+  controls: [Steward approves tags before policies]
+  outcome: Consistent PII protection across schemas.
+  products: [horizon]
+  quickstarts: [horizon]
+- id: coco-rbac-audit
+  category: governance-security
+  title: Audit roles, grants and least privilege
+  personas: [Security engineer]
+  surfaces: [CLI, Automations]
+  skills: [Built-in governance skills]
+  prompt: Find users with ACCOUNTADMIN, unused roles, and grants that violate least privilege. Draft a remediation script.
+  steps: [Queries the grants and login history, Builds the role hierarchy graph, Flags risks, Generates a revoke script]
+  controls: [Script reviewed, never auto-executed]
+  outcome: Faster access reviews.
+  products: [horizon]
+  quickstarts: [horizon]
+- id: coco-row-access
+  category: governance-security
+  title: Implement row-level security for multi-tenant data
+  personas: [Data engineer, Security engineer]
+  surfaces: [CLI]
+  skills: [Built-in governance skills]
+  prompt: Add tenant isolation to APP.EVENTS using a mapping table and generate cross-tenant leakage tests.
+  steps: [Designs the row access policy, Applies it to tables, Generates adversarial tests, Runs them]
+  controls: [Leakage tests in CI]
+  outcome: Verified tenant isolation.
+  products: [horizon]
+  quickstarts: [horizon]
+- id: coco-security-posture
+  category: governance-security
+  title: Account security posture review
+  personas: [Security engineer]
+  surfaces: [CLI, Automations]
+  skills: [Built-in security skills]
+  prompt: Check MFA coverage, network policies, key-pair usage and Trust Center findings, and prioritize fixes.
+  steps: [Queries security views and Trust Center, Scores findings, Produces a prioritized plan]
+  controls: [Weekly automation, read-only]
+  outcome: Continuous security hygiene.
+  products: [horizon]
+  quickstarts: [coco_foundations]
+- id: coco-guardrails-setup
+  category: governance-security
+  title: Enable AI guardrails and gateway policies
+  personas: [Platform owner]
+  surfaces: [CLI]
+  skills: [Built-in governance skills]
+  prompt: Enable prompt-injection guardrails, revoke AI gateway usage from PUBLIC, and grant it to the AI_APPS role.
+  steps: [Generates AI_SETTINGS and grant changes, Explains the impact, Applies with approval]
+  controls: [Change ticket required]
+  outcome: AI governance baseline in minutes.
+  products: [guardrails, ai-gateway]
+  quickstarts: [guardrails]
+- id: coco-task-failure-triage
+  category: operations-reliability
+  title: Root-cause failed tasks and pipelines
+  personas: [Data engineer, On-call]
+  surfaces: [Snowsight, CLI, Cloud agents]
+  skills: [Built-in data-engineering skills]
+  prompt: Why did the NIGHTLY_LOAD task fail last night? Fix it if it is safe.
+  steps: [Reads the task history and error, Checks upstream freshness and schema changes, Proposes and tests a fix on a clone, Opens a PR]
+  controls: [Production changes via PR only]
+  outcome: Lower MTTR.
+  quickstarts: [coco_foundations]
+  deep_dive: ../use-cases/self-healing-pipelines.md
+- id: coco-data-health-email
+  category: operations-reliability
+  title: Morning data-health digest automation
+  personas: [Data platform lead]
+  surfaces: [Automations]
+  skills: [Built-in data-engineering skills]
+  prompt: Every weekday at 7am, check freshness and DQ of executive dashboard tables and email a summary.
+  steps: [Scheduled automation runs read-only checks, Summarizes issues and impact, Sends an email or posts a message via a connected MCP server]
+  controls: [Read-only by default, MCP servers attached explicitly]
+  outcome: Issues surface before executives see stale dashboards.
+  quickstarts: [coco_foundations]
+- id: coco-incident-summary
+  category: operations-reliability
+  title: Incident timeline and post-mortem drafts
+  personas: [On-call, Data platform lead]
+  surfaces: [CLI, Desktop]
+  skills: [Custom skill]
+  prompt: Build an incident timeline for the 3 June revenue dashboard outage and draft a blameless post-mortem.
+  steps: [Collects query, task and login history, Correlates the events, Drafts the timeline and contributing factors]
+  controls: [Reviewed by the incident commander]
+  outcome: Post-mortems in hours instead of days.
+  quickstarts: [coco_cli]
+- id: coco-runbook-automation
+  category: operations-reliability
+  title: Turn run-books into skills
+  personas: [Platform engineer]
+  surfaces: [CLI, Desktop]
+  skills: [Custom skill / plugin]
+  prompt: Package our 'backfill a date range' run-book as a skill with guardrails.
+  steps: [Converts the run-book into a skill, Adds parameter validation and dry-run, Shares it as a plugin]
+  controls: [Max backfill window, Dry-run first]
+  outcome: Consistent operations across the team.
+  quickstarts: [coco_plugins_docs]
+- id: coco-pr-review
+  category: devops-cicd
+  title: Automated SQL and dbt PR review in CI
+  personas: [Analytics engineer, Platform engineer]
+  surfaces: [Agent SDK]
+  skills: [Custom review skill]
+  prompt: (CI job) Review this PR for performance anti-patterns, missing tests and naming violations.
+  steps: [CI calls the Agent SDK with the diff, CoCo checks the rules and runs dbt compile, Posts review comments]
+  controls: [Advisory only, humans approve merges]
+  outcome: Consistent reviews and faster cycle time.
+  products: [dbt-projects]
+  quickstarts: [coco_sdk, coco_sdk_docs]
+- id: coco-test-generation
+  category: devops-cicd
+  title: Generate unit and data tests for changed models
+  personas: [Analytics engineer]
+  surfaces: [Agent SDK, CLI]
+  skills: [Custom skill]
+  prompt: (CI job) For each changed model, add missing tests and fixtures.
+  steps: [Detects changed models, Generates tests, Runs them on a zero-copy clone]
+  controls: [Tests committed to the PR branch]
+  outcome: Higher test coverage without extra toil.
+  products: [dbt-projects]
+  quickstarts: [coco_sdk]
+- id: coco-pipeline-bugfix-sdk
+  category: devops-cicd
+  title: Agent that finds and fixes bugs in pipeline scripts
+  personas: [Data engineer]
+  surfaces: [Agent SDK]
+  skills: [Built-in data-engineering skills]
+  prompt: (SDK) Scan the pipelines/ folder, find bugs, fix them and run the tests.
+  steps: [SDK session opens the repo, Runs tests and locates failures, Applies fixes and re-runs]
+  controls: [Runs in CI sandbox, output as a PR]
+  outcome: Automated maintenance of pipeline code.
+  quickstarts: [coco_sdk_docs]
+- id: coco-deploy-environments
+  category: devops-cicd
+  title: Promote objects across DEV → TEST → PROD
+  personas: [Platform engineer]
+  surfaces: [CLI, Agent SDK]
+  skills: [Built-in DevOps skills]
+  prompt: Generate a deployment plan and scripts to promote the SALES schema changes from DEV to PROD.
+  steps: [Diffs the environments, Generates ordered DDL and grants, Produces a rollback script, Runs in TEST]
+  controls: [Approval gate before PROD]
+  outcome: Safer, repeatable deployments.
+  quickstarts: [coco_cli]
+- id: coco-account-bootstrap
+  category: platform-admin
+  title: Bootstrap a new account or environment
+  personas: [Platform engineer]
+  surfaces: [CLI]
+  skills: [Built-in admin skills]
+  prompt: Set up databases, warehouses, functional roles and resource monitors for a new analytics domain.
+  steps: [Generates a role hierarchy, Creates warehouses with monitors, Applies naming standards, Outputs Terraform or SQL]
+  controls: [Infrastructure-as-code review]
+  outcome: Standardized environments in minutes.
+  quickstarts: [coco_cli]
+- id: coco-user-onboarding
+  category: platform-admin
+  title: User and service-account lifecycle
+  personas: [Platform engineer]
+  surfaces: [CLI, Automations]
+  skills: [Built-in admin skills]
+  prompt: Create a service user for the claims app with key-pair auth, a network policy and a dedicated role.
+  steps: [Creates the user, role and network policy, Generates the key-pair setup, Documents ownership]
+  controls: [No passwords for service users]
+  outcome: Secure service identities and per-app cost attribution.
+  products: [horizon, ai-gateway]
+  quickstarts: [coco_foundations]
+- id: coco-replication-dr
+  category: platform-admin
+  title: Configure replication and failover
+  personas: [Platform engineer]
+  surfaces: [CLI]
+  skills: [Built-in admin skills]
+  prompt: Set up a failover group for the FINANCE databases to our secondary region and test failover.
+  steps: [Creates replication and failover groups, Schedules refresh, Writes a test plan]
+  controls: [DR test in a maintenance window]
+  outcome: Documented, tested DR.
+  quickstarts: [coco_cli]
+- id: coco-auto-docs
+  category: docs-knowledge
+  title: Generate documentation for schemas and pipelines
+  personas: [Data engineer, Data steward]
+  surfaces: [CLI, Automations]
+  skills: [Custom skill]
+  prompt: Document every table in MART with descriptions, grain, owners and lineage, and write the comments back.
+  steps: [Profiles the tables, Infers descriptions from code and data, Writes COMMENTs and a markdown catalog]
+  controls: [Owner review for critical tables]
+  outcome: A useful catalog that also improves agent accuracy.
+  products: [horizon]
+  quickstarts: [coco_foundations]
+- id: coco-lineage-explain
+  category: docs-knowledge
+  title: Explain lineage and impact of a change
+  personas: [Analytics engineer, Analyst]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in governance skills]
+  prompt: If I drop column DISCOUNT_CODE from STG_ORDERS, what breaks downstream?
+  steps: [Traverses lineage, Lists affected models, dashboards and agents, Suggests a safe deprecation path]
+  controls: [Read-only]
+  outcome: Safer changes.
+  products: [horizon]
+  quickstarts: [coco_foundations]
+- id: coco-onboarding-guide
+  category: docs-knowledge
+  title: New-joiner onboarding tour of the data platform
+  personas: [New engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Custom skill]
+  prompt: 'Give me a tour of our data platform: key domains, pipelines, conventions and where to start.'
+  steps: [Summarizes databases and owners, Explains conventions from the repo, Suggests starter tasks]
+  controls: [Respects the user's role visibility]
+  outcome: Faster ramp-up.
+  quickstarts: [coco_foundations]
+- id: coco-adhoc-sql
+  category: analyst-productivity
+  title: Natural-language to SQL in Workspaces
+  personas: [Analyst]
+  surfaces: [Snowsight]
+  skills: [Built-in SQL skills]
+  prompt: Top 10 customers by revenue growth this quarter vs last, excluding internal accounts.
+  steps: [Finds the relevant tables, Writes and runs SQL, Explains the logic and caveats]
+  controls: [Runs as the analyst's role]
+  outcome: Faster analysis with explainable SQL.
+  quickstarts: [coco_foundations]
+- id: coco-notebook-analysis
+  category: analyst-productivity
+  title: Build an analysis notebook with charts
+  personas: [Analyst, Data scientist]
+  surfaces: [Snowsight]
+  skills: [Built-in notebook skills]
+  prompt: Create a notebook analyzing cohort retention by acquisition channel with charts.
+  steps: [Creates notebook cells, Runs the queries, Adds visualizations and narrative]
+  controls: [Shared via role-based access]
+  outcome: Reproducible analyses.
+  quickstarts: [coco_foundations]
+- id: coco-scheduled-insights
+  category: analyst-productivity
+  title: Scheduled KPI insight reports
+  personas: [Analyst, Business lead]
+  surfaces: [Automations]
+  skills: [Built-in SQL skills]
+  prompt: Every Monday, summarize last week's KPIs vs target with the three biggest movers and email the team.
+  steps: [Runs the KPI queries, Computes variances, Writes the narrative, Delivers via email]
+  controls: [Read-only automation]
+  outcome: Proactive insights without manual reporting.
+  quickstarts: [coco_foundations]
+- id: coco-spreadsheet-to-model
+  category: analyst-productivity
+  title: Turn a spreadsheet model into governed tables
+  personas: [Analyst, Finance analyst]
+  surfaces: [Snowsight, Desktop]
+  skills: [Built-in data-engineering skills]
+  prompt: Load this pricing spreadsheet, normalize it into tables, and create a view the BI team can use.
+  steps: [Uploads and parses the file, Designs a normalized schema, Creates tables and views, Documents them]
+  controls: [Data owner sign-off]
+  outcome: Shadow spreadsheets become governed data.
+  quickstarts: [coco_foundations]
+- id: coco-spark-to-snowpark
+  category: migration
+  title: Migrate Spark / PySpark jobs to Snowpark
+  personas: [Data engineer]
+  surfaces: [CLI, Desktop]
+  skills: ['`migration-guide`', Built-in Snowpark skills]
+  prompt: Convert the PySpark jobs in ./jobs to Snowpark Python, keep the same outputs, and add tests comparing row counts and checksums.
+  steps: [Inventories jobs and dependencies, Maps DataFrame APIs to Snowpark equivalents, Rewrites UDFs and flags unsupported APIs, Generates comparison tests, Opens a PR with a migration report]
+  controls: [Run against DEV clones, Compare outputs before cutover]
+  outcome: Weeks of manual conversion reduced to reviewed PRs.
+  products: [dbt-projects]
+  quickstarts: [coco_cli]
+- id: coco-bi-migration
+  category: migration
+  title: Migrate BI semantic layers to semantic views
+  personas: [Analytics engineer]
+  surfaces: [CLI]
+  skills: [Built-in semantic-view skills]
+  prompt: Convert our LookML explores for sales into Snowflake semantic views with the same measures and joins.
+  steps: [Parses the BI model definitions, Generates semantic views with synonyms, Creates verified queries from popular dashboards, Diffs metric results against the BI tool]
+  controls: [Metric owners sign off each view]
+  outcome: Reuses existing BI logic for Cortex Analyst and agents.
+  products: [semantic-views, cortex-analyst]
+  quickstarts: [coco_cli]
+- id: coco-openflow-troubleshoot
+  category: data-engineering
+  title: Troubleshoot an Openflow connector
+  personas: [Data engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in Openflow skills]
+  prompt: Why is the Postgres CDC connector lagging 2 hours behind since yesterday?
+  steps: [Reads connector status and event logs, Checks source replication slots and throughput, Identifies the bottleneck (e.g. a large transaction), Recommends configuration changes]
+  controls: [Changes applied by the owner role only]
+  outcome: Faster recovery without deep connector expertise.
+  products: [openflow]
+  quickstarts: [coco_foundations]
+- id: coco-streaming-pipeline
+  category: data-engineering
+  title: Build a Snowpipe Streaming pipeline
+  personas: [Data engineer]
+  surfaces: [CLI]
+  skills: [Built-in data-engineering skills]
+  prompt: Create a Snowpipe Streaming ingest for our Kafka clickstream topic, with a 1-minute Dynamic Table sessionization.
+  steps: [Generates the streaming client or connector config, Creates target tables and channels, Builds sessionization Dynamic Tables, Adds freshness monitoring]
+  controls: [Secrets via a secret manager, Load-test in DEV]
+  outcome: Real-time pipeline scaffolded with best practices.
+  products: [snowpipe-streaming, dynamic-tables]
+  quickstarts: [coco_cli]
+- id: coco-semantic-view-tuning
+  category: analytics-engineering
+  title: Tune a semantic view from Cortex Analyst failures
+  personas: [Analytics engineer]
+  surfaces: [Snowsight, CLI]
+  skills: [Built-in semantic-view skills]
+  prompt: Look at last week's Cortex Analyst questions that failed or got thumbs-down and fix the semantic view.
+  steps: [Pulls the Analyst request history and feedback, Clusters failure reasons, 'Adds synonyms, descriptions and verified queries', Re-runs failed questions to confirm]
+  controls: [Changes through a PR, Eval set must not regress]
+  outcome: Steady accuracy gains driven by real usage.
+  products: [semantic-views, cortex-analyst, ai-observability]
+  quickstarts: [coco_cli]
+- id: coco-agent-security-review
+  category: ai-apps-agents
+  title: Security review of an agent definition
+  personas: [AI engineer, Security engineer]
+  surfaces: [CLI]
+  skills: [Built-in agent skills, Custom security-review skill]
+  prompt: Review AI.AGENTS.SALES_ASSISTANT for least privilege, risky tools and prompt-injection exposure.
+  steps: [Reads the agent spec and tool resources, Checks the grants each tool needs vs grants held, Flags owner's-rights tools that take free text, Generates red-team prompts and runs them in DEV, Writes findings with fixes]
+  controls: [Read-only role for review, Findings tracked as tickets]
+  outcome: Agents ship with a consistent security bar.
+  products: [cortex-agents, guardrails, horizon]
+  quickstarts: [coco_skills_docs]
+- id: coco-native-app-package
+  category: ai-apps-agents
+  title: Package an agent as a Native App
+  personas: [App developer]
+  surfaces: [CLI, Desktop]
+  skills: [Built-in Native App skills]
+  prompt: Package our pricing agent, its semantic view and its Streamlit UI as a Native App for the Marketplace.
+  steps: [Creates the application package and manifest, Defines application roles and required privileges, Moves objects into versioned setup scripts, Runs local install tests]
+  controls: [Provider security review, Listing approval]
+  outcome: Turns an internal agent into a distributable product.
+  products: [native-apps, cortex-agents, streamlit]
+  quickstarts: [coco_cli]
+- id: coco-ml-monitoring
+  category: data-science-ml
+  title: Set up model monitoring and drift alerts
+  personas: [Data scientist, ML engineer]
+  surfaces: [CLI, Snowsight]
+  skills: [Built-in ML skills]
+  prompt: 'Add monitoring for the churn model in the registry: drift, performance on labelled data, and a weekly alert.'
+  steps: [Creates model monitors on inference logs, Defines baselines and drift metrics, Schedules performance computation when labels arrive, Adds alerts and a dashboard]
+  controls: [Owners for each alert, Retraining stays a human decision]
+  outcome: Model decay caught before business impact.
+  products: [snowflake-ml, ai-observability]
+  quickstarts: [coco_ds_ml]
+- id: coco-cost-attribution
+  category: performance-cost
+  title: Build cost attribution by team and app
+  personas: [Platform engineer, FinOps]
+  surfaces: [Snowsight, Automations]
+  skills: [Built-in cost skills]
+  prompt: Attribute last month's credits to teams using query tags, warehouses and object tags, and create a showback dashboard.
+  steps: [Analyzes tagging coverage, Builds attribution views with allocation rules, Creates a Streamlit showback app, Proposes tagging fixes for untagged spend]
+  controls: [Finance agrees on allocation rules]
+  outcome: Transparent showback and fewer cost surprises.
+  products: [streamlit, horizon]
+  quickstarts: [coco_foundations]
+- id: coco-network-policy-rollout
+  category: governance-security
+  title: Roll out network and authentication policies
+  personas: [Security engineer]
+  surfaces: [CLI]
+  skills: [Built-in security skills]
+  prompt: Move all service users to key-pair auth with user-level network policies and block password sign-in for them.
+  steps: [Inventories users by type and authentication method, Generates key-pair rotation steps and policies, Creates a phased rollout plan, Verifies via login history]
+  controls: [Change window with rollback, Break-glass tested]
+  outcome: Removes a top source of credential risk.
+  products: [horizon]
+  quickstarts: [coco_foundations]
+- id: coco-pii-in-prompts
+  category: governance-security
+  title: Find PII leaking into AI prompts and logs
+  personas: [Security engineer, Privacy]
+  surfaces: [CLI, Automations]
+  skills: [Built-in governance skills]
+  prompt: Check whether any AI_COMPLETE calls or agent traces in the last 30 days included unmasked PII columns.
+  steps: [Joins access history with classification tags, Scans observability events for PII patterns, Lists apps and roles at risk, Proposes masking or redaction fixes]
+  controls: [Read-only role, Findings go to the privacy office]
+  outcome: Closes a common AI privacy gap.
+  products: [horizon, ai-observability, ai-functions]
+  quickstarts: [coco_foundations]
+- id: coco-alert-on-sla
+  category: operations-reliability
+  title: Create freshness SLAs and alerts
+  personas: [Data engineer]
+  surfaces: [Snowsight, Automations]
+  skills: [Built-in data-engineering skills]
+  prompt: Every gold table must be fresher than 2 hours on business days. Set that up with alerts to the owning team.
+  steps: [Discovers gold tables and owners from tags, Creates data metric functions for freshness, Creates alerts routed to each owner channel, Builds an SLA report]
+  controls: [Owner tags required]
+  outcome: SLA breaches detected before stakeholders notice.
+  products: [dynamic-tables, horizon]
+  quickstarts: [coco_foundations]
+- id: coco-terraform-iac
+  category: devops-cicd
+  title: Generate Terraform for Snowflake resources
+  personas: [Platform engineer]
+  surfaces: [CLI, Desktop]
+  skills: [Built-in IaC skills]
+  prompt: Generate Terraform for our warehouses, roles and grants from the current account state and open a PR.
+  steps: [Reads the current objects and grants, Generates provider resources and modules, Plans against the account to show zero drift, Opens a PR with docs]
+  controls: [Plan reviewed before apply, State stored securely]
+  outcome: Account configuration becomes reviewable code.
+  products: [horizon]
+  quickstarts: [coco_cli]
+- id: coco-data-contracts
+  category: docs-knowledge
+  title: Draft data contracts for shared tables
+  personas: [Data product owner]
+  surfaces: [CLI]
+  skills: [Built-in documentation skills]
+  prompt: 'Write data contracts for the tables we share with finance: schema, semantics, SLAs, quality checks and owners.'
+  steps: [Profiles the tables and their usage, Drafts contract YAML and docs, Generates matching data metric functions, Links contracts in the catalog]
+  controls: [Consumers review the contracts]
+  outcome: Fewer breaking changes for downstream teams.
+  products: [marketplace-sharing, horizon]
+  quickstarts: [coco_skills_docs]
+- id: coco-exec-briefing
+  category: analyst-productivity
+  title: Weekly executive KPI briefing
+  personas: [Business analyst]
+  surfaces: [Automations, Snowsight]
+  skills: [Built-in analytics skills]
+  prompt: Every Monday at 7am, summarize the business KPIs vs plan with 3 notable drivers and email the leadership list.
+  steps: [Queries semantic views for KPIs, Detects notable changes and drivers, Writes a narrative with a chart, Emails recipients via a notification integration]
+  controls: [Read-only role, Recipient list reviewed]
+  outcome: Consistent leadership briefings without manual prep.
+  products: [semantic-views, cortex-analyst]
+  quickstarts: [coco_foundations]

@@ -16,6 +16,7 @@ Contact-center and support use cases that span industries.
 | [Real-time agent assist & after-call summaries](#agent-assist) | [RAG over documents](../reference-architectures/patterns/rag.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [100% interaction QA & compliance scoring](#qa-compliance) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [`AI Functions`](../products/ai-functions.md) |
 | [Resolution agent with governed actions](#resolution-actions) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L3 · Act within limits | [`Cortex Agents`](../products/cortex-agents.md) |
+| [Voice-of-customer call analytics](#voice-analytics) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Real-time agent assist & after-call summaries { #agent-assist }
 
@@ -135,3 +136,41 @@ flowchart LR
 
 !!! tip "Deep dive"
     A detailed blueprint for this scenario is in [Advanced use cases](../use-cases/customer-360-actions.md).
+
+## Voice-of-customer call analytics { #voice-analytics }
+
+**Problem.** Supervisors listen to a small sample of calls.
+
+**Value.** Transcribe 100% of calls, auto-score them and reveal top contact drivers.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Call recordings<br/>• Case outcomes"]
+  ING["<b>② Ingest</b><br/>• Stage - audio"]
+  STO["<b>③ Store & transform</b><br/>• Contact analytics tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_TRANSCRIBE<br/>• AI_CLASSIFY - drivers<br/>• AI_SENTIMENT<br/>• Semantic view - contact center"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• QA dashboards"]
+  CON["<b>⑥ Consume</b><br/>• Service leaders"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
+| Cortex AI & ML | AI_TRANSCRIBE · AI_CLASSIFY - drivers · AI_SENTIMENT · Semantic view - contact center |
+| KPIs | QA coverage · Repeat contact rate |
+
+**Related quickstarts**
+
+- [Building an AI Assistant for Sales Calls in Snowflake Notebooks](https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/)

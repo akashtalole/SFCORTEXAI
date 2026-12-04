@@ -120,6 +120,10 @@ nav:
       - Automotive & Mobility: industries/automotive-mobility.md
       - Agriculture & Food: industries/agriculture-food.md
       - Gaming & Interactive Entertainment: industries/gaming.md
+      - Real estate & construction: industries/real-estate-construction.md
+      - Professional services: industries/professional-services.md
+      - Mining, oil & gas: industries/natural-resources.md
+      - Sports & live entertainment: industries/sports-entertainment.md
   - Functions:
       - functions/index.md
       - Finance & FP&A: functions/finance.md
@@ -130,6 +134,9 @@ nav:
       - IT, Security & SOC: functions/it-security.md
       - Supply Chain & Procurement: functions/supply-chain-ops.md
       - Data & Analytics Platform: functions/data-platform.md
+      - Procurement & sourcing: functions/procurement.md
+      - ESG & sustainability: functions/esg-sustainability.md
+      - Product & R&D: functions/product-rnd.md
   - Build AI apps:
       - build/index.md
       - 1. Governed knowledge assistant: build/governed-rag-app.md

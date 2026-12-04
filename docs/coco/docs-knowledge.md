@@ -12,6 +12,7 @@ Generate and keep current the documentation, lineage explanations and onboarding
 | [Generate documentation for schemas and pipelines](#coco-auto-docs) | Data engineer, Data steward | CLI, Automations |
 | [Explain lineage and impact of a change](#coco-lineage-explain) | Analytics engineer, Analyst | Snowsight, CLI |
 | [New-joiner onboarding tour of the data platform](#coco-onboarding-guide) | New engineer | Snowsight, CLI |
+| [Draft data contracts for shared tables](#coco-data-contracts) | Data product owner | CLI |
 
 ## Generate documentation for schemas and pipelines { #coco-auto-docs }
 
@@ -97,3 +98,32 @@ Generate and keep current the documentation, lineage explanations and onboarding
 **Learn & build**
 
 - [Snowflake CoCo Foundations (Snowsight, CLI, skills)](https://www.snowflake.com/en/developers/guides/coco-foundations/)
+
+## Draft data contracts for shared tables { #coco-data-contracts }
+
+| | |
+|---|---|
+| **Personas** | Data product owner |
+| **Surfaces** | CLI |
+| **Skills** | Built-in documentation skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Horizon Governance`](../products/horizon.md) |
+
+!!! example "Example prompt"
+    Write data contracts for the tables we share with finance: schema, semantics, SLAs, quality checks and owners.
+
+**What CoCo does**
+
+1. Profiles the tables and their usage
+2. Drafts contract YAML and docs
+3. Generates matching data metric functions
+4. Links contracts in the catalog
+
+**Controls**
+
+- Consumers review the contracts
+
+**Outcome.** Fewer breaking changes for downstream teams.
+
+**Learn & build**
+
+- [Docs: CoCo CLI bundled skills](https://docs.snowflake.com/en/user-guide/cortex-code/bundled-skills)

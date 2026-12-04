@@ -16,6 +16,8 @@ Agencies need sovereign, auditable AI. Patterns here favour region-pinned models
 | [Constituent services assistant](#constituent-services) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
 | [Grants & procurement document review](#grants-procurement) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Policy research & legislative analysis agent](#policy-research) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
+| [Benefits program integrity](#benefits-integrity) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [FOIA / public-records request processing](#foia-records) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L1 · Recommend | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Constituent services assistant { #constituent-services }
 
@@ -132,4 +134,80 @@ flowchart LR
 **Related quickstarts**
 
 - [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+- [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)
+
+## Benefits program integrity { #benefits-integrity }
+
+**Problem.** Improper payments are found long after money is gone.
+
+**Value.** Score applications for risk, explain anomalies and draft caseworker referrals, with humans deciding.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Applications<br/>• Supporting documents<br/>• Payments"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Stage - documents"]
+  STO["<b>③ Store & transform</b><br/>• Case tables with row access by agency"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - document facts<br/>• Snowflake ML - anomaly scoring<br/>• Cortex Agent - integrity analyst"]
+  SRV["<b>⑤ Serve</b><br/>• Caseworker Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Program integrity units"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Horizon Governance`](../products/horizon.md) |
+| Cortex AI & ML | AI_EXTRACT - document facts · Snowflake ML - anomaly scoring · Cortex Agent - integrity analyst |
+| KPIs | Improper payment rate · Referral precision |
+
+**Related quickstarts**
+
+- [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/)
+
+## FOIA / public-records request processing { #foia-records }
+
+**Problem.** Records requests take months of searching and manual redaction.
+
+**Value.** Find responsive records, propose PII redactions and draft response letters for officer review.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Email and document archives<br/>• Request intake"]
+  ING["<b>② Ingest</b><br/>• Openflow - archive<br/>• Stage"]
+  STO["<b>③ Store & transform</b><br/>• Records index"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Cortex Search - records<br/>• AI_EXTRACT - PII spans<br/>• AI_COMPLETE - response letter"]
+  SRV["<b>⑤ Serve</b><br/>• Records officer Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Records officers"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Horizon Governance`](../products/horizon.md) |
+| Cortex AI & ML | Cortex Search - records · AI_EXTRACT - PII spans · AI_COMPLETE - response letter |
+| KPIs | Backlog age · Hours per request |
+
+**Related quickstarts**
+
 - [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)

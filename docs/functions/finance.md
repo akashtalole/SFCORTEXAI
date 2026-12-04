@@ -17,6 +17,7 @@ Close, planning, spend and audit use cases that apply in every industry.
 | [Accounts payable invoice automation](#invoice-ap-automation) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
 | [Spend & contract compliance analytics](#spend-analytics) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
 | [Internal audit & SOX evidence assistant](#audit-evidence) | [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
+| [Cash application & collections](#cash-application) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L2 · Act with approval | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## FP&A planning co-pilot { #fpa-copilot }
 
@@ -174,3 +175,41 @@ flowchart LR
 **Related quickstarts**
 
 - [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+
+## Cash application & collections { #cash-application }
+
+**Problem.** Unmatched remittances delay cash posting and inflate DSO.
+
+**Value.** Extract remittance details, match them to open invoices and draft collector follow-ups.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Bank statements<br/>• Remittance emails / PDFs<br/>• AR ledger"]
+  ING["<b>② Ingest</b><br/>• Openflow - bank<br/>• Stage"]
+  STO["<b>③ Store & transform</b><br/>• AR tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_EXTRACT - remittance lines<br/>• Cortex Agent - matcher<br/>• AI_COMPLETE - dunning email"]
+  SRV["<b>⑤ Serve</b><br/>• AR Streamlit<br/>• ERP via MCP gateway"]
+  CON["<b>⑥ Consume</b><br/>• AR team"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L2 · Act with approval |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Managed MCP Servers`](../products/managed-mcp.md) [`MCP Gateway`](../products/mcp-gateway.md) |
+| Cortex AI & ML | AI_EXTRACT - remittance lines · Cortex Agent - matcher · AI_COMPLETE - dunning email |
+| KPIs | Auto-match rate · DSO |
+
+**Related quickstarts**
+
+- [Build an Agentic Application in Snowflake](https://quickstarts.snowflake.com/guide/build-agentic-application-in-snowflake/index.html)

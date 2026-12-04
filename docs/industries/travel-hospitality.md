@@ -16,6 +16,8 @@ Airlines, hotels and OTAs work with guest feedback, dynamic pricing and disrupti
 | [Guest review & feedback intelligence](#guest-feedback) | [Document & text intelligence](../reference-architectures/patterns/docintel.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`AI Functions`](../products/ai-functions.md) |
 | [Revenue management co-pilot](#revenue-copilot) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Disruption re-accommodation agent](#disruption-reaccommodation) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L3 · Act within limits | [`Cortex Agents`](../products/cortex-agents.md) |
+| [Loyalty personalization & offers](#loyalty-personalization) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md) | L2 · Act with approval | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Voice contact-center intelligence](#voice-contact-center) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## Guest review & feedback intelligence { #guest-feedback }
 
@@ -133,3 +135,79 @@ flowchart LR
 
 - [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
 - [Build Workflows That Think, Decide, and Act Across Systems (Prefect)](https://www.snowflake.com/en/developers/guides/getting-started-with-prefect-and-snowflake/)
+
+## Loyalty personalization & offers { #loyalty-personalization }
+
+**Problem.** Members get the same offers regardless of trip purpose or preferences.
+
+**Value.** Build traveler profiles from stays and reviews and generate next-best offers with guardrails.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Bookings and stays<br/>• Reviews<br/>• Loyalty ledger"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Snowpipe Streaming"]
+  STO["<b>③ Store & transform</b><br/>• Guest 360"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - propensity<br/>• AI_EXTRACT - preferences from reviews<br/>• AI_COMPLETE - offer copy"]
+  SRV["<b>⑤ Serve</b><br/>• Email / app via REST API"]
+  CON["<b>⑥ Consume</b><br/>• Loyalty marketing"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md) |
+| Autonomy | L2 · Act with approval |
+| Products | [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | Snowflake ML - propensity · AI_EXTRACT - preferences from reviews · AI_COMPLETE - offer copy |
+| KPIs | Offer conversion · Incremental revenue per member |
+
+**Related quickstarts**
+
+- [Build Real-Time Product Recommendations for Retail](https://www.snowflake.com/en/developers/guides/retail-realtime-recommendations/)
+
+## Voice contact-center intelligence { #voice-contact-center }
+
+**Problem.** Reservation calls are long and quality reviews sample under 2%.
+
+**Value.** Transcribe all calls, score them for quality and compliance and surface the drivers of long calls.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Call audio<br/>• Booking outcomes"]
+  ING["<b>② Ingest</b><br/>• Stage - audio"]
+  STO["<b>③ Store & transform</b><br/>• Call analytics tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_TRANSCRIBE<br/>• AI_CLASSIFY - call reason<br/>• AI_SENTIMENT<br/>• Semantic view - contact center"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• QA dashboards"]
+  CON["<b>⑥ Consume</b><br/>• Contact-center leaders"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) |
+| Autonomy | L0 · Inform |
+| Products | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
+| Cortex AI & ML | AI_TRANSCRIBE · AI_CLASSIFY - call reason · AI_SENTIMENT · Semantic view - contact center |
+| KPIs | Average handle time · QA coverage |
+
+**Related quickstarts**
+
+- [Building an AI Assistant for Sales Calls in Snowflake Notebooks](https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/)

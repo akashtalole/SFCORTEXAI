@@ -19,6 +19,7 @@ Retailers and CPG brands use Cortex AI to turn reviews, catalogs and transaction
 | [Product catalog search & enrichment](#catalog-enrichment) | [RAG over documents](../reference-architectures/patterns/rag.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md) | L2 · Act with approval | [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 | [Demand forecasting with explainable narratives](#demand-forecast) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Store operations assistant](#store-ops-assistant) | [RAG over documents](../reference-architectures/patterns/rag.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Cortex Search`](../products/cortex-search.md) |
+| [Markdown & promo pricing co-pilot](#markdown-pricing) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 
 ## Retail intelligence agent for business users { #retail-intelligence-agent }
 
@@ -255,3 +256,42 @@ flowchart LR
 
 - [Snowflake for Retail & Consumer Goods: AI & Data Engineering Guides](https://www.snowflake.com/en/developers/guides/retail/)
 - [Building AI Applications with Snowflake Cortex: RAG, Text-to-SQL & CoCo](https://www.snowflake.com/en/developers/guides/accelerate-app-dev-coco/)
+
+## Markdown & promo pricing co-pilot { #markdown-pricing }
+
+**Problem.** Merchants set markdowns by gut, leaving margin on the table.
+
+**Value.** Elasticity models plus an agent that simulates markdown scenarios and explains trade-offs.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Sales and inventory<br/>• Price history<br/>• Competitor prices (Marketplace)"]
+  ING["<b>② Ingest</b><br/>• Openflow<br/>• Marketplace"]
+  STO["<b>③ Store & transform</b><br/>• Pricing mart"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - elasticity<br/>• Semantic view - margin<br/>• Cortex Agent - pricing (code sandbox for simulation)"]
+  SRV["<b>⑤ Serve</b><br/>• CoWork<br/>• Price-approval Streamlit"]
+  CON["<b>⑥ Consume</b><br/>• Merchants<br/>• Pricing analysts"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Marketplace, Sharing & Clean Rooms`](../products/marketplace-sharing.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | Snowflake ML - elasticity · Semantic view - margin · Cortex Agent - pricing (code sandbox for simulation) |
+| KPIs | Gross margin return · Sell-through |
+
+**Related quickstarts**
+
+- [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+- [Retail Snowflake CoWork with Cortex Agents](https://snowflake.com/en/developers/guides/retail-snowflake-intelligence)

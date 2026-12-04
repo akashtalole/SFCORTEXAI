@@ -13,6 +13,7 @@ EDA, feature engineering, training, registry and deployment, end to end in Snowf
 | [Train, register and deploy a model to SPCS](#coco-train-register-deploy) | Data scientist, ML engineer | CLI |
 | [Forecasting and anomaly detection with ML functions](#coco-forecasting) | Analyst, Data scientist | Snowsight |
 | [Productionize features in the Feature Store](#coco-feature-store) | ML engineer | CLI |
+| [Set up model monitoring and drift alerts](#coco-ml-monitoring) | Data scientist, ML engineer | CLI, Snowsight |
 
 ## Exploratory data analysis in notebooks { #coco-eda }
 
@@ -122,6 +123,36 @@ EDA, feature engineering, training, registry and deployment, end to end in Snowf
 - Point-in-time tests
 
 **Outcome.** Reusable, consistent features.
+
+**Learn & build**
+
+- [Getting Started with CoCo CLI for Data Science & ML](https://www.snowflake.com/en/developers/guides/getting-started-with-coco-cli-for-data-science-ml/)
+
+## Set up model monitoring and drift alerts { #coco-ml-monitoring }
+
+| | |
+|---|---|
+| **Personas** | Data scientist, ML engineer |
+| **Surfaces** | CLI, Snowsight |
+| **Skills** | Built-in ML skills |
+| **Products** | [`Snowflake CoCo`](../products/coco.md) [`Snowflake ML`](../products/snowflake-ml.md) [`AI Observability & Evals`](../products/ai-observability.md) |
+
+!!! example "Example prompt"
+    Add monitoring for the churn model in the registry: drift, performance on labelled data, and a weekly alert.
+
+**What CoCo does**
+
+1. Creates model monitors on inference logs
+2. Defines baselines and drift metrics
+3. Schedules performance computation when labels arrive
+4. Adds alerts and a dashboard
+
+**Controls**
+
+- Owners for each alert
+- Retraining stays a human decision
+
+**Outcome.** Model decay caught before business impact.
 
 **Learn & build**
 

@@ -19,6 +19,9 @@ Banks, asset managers and capital-markets firms combine highly regulated structu
 | [Liquidity, risk & regulatory reporting assistant](#liquidity-regulatory) | [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md) | L0 · Inform | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) |
 | [Commercial credit memo generation](#credit-memo) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) |
 | [Complaints & conduct-risk analytics](#complaints-conduct) | [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Conversational analytics (text-to-SQL)](../reference-architectures/patterns/text2sql.md) | L0 · Inform | [`Snowflake CoWork`](../products/cowork.md) [`Cortex Analyst`](../products/cortex-analyst.md) [`Semantic Views`](../products/semantic-views.md) [`AI Functions`](../products/ai-functions.md) |
+| [Real-time payments fraud scoring & analyst co-pilot](#payments-fraud-rt) | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) |
+| [Communications & trade surveillance triage](#trade-surveillance) | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
+| [Collections & hardship assistant](#collections-assistant) | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) | L1 · Recommend | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) |
 
 ## AML / fraud alert investigation co-pilot { #aml-alert-triage }
 
@@ -260,3 +263,120 @@ flowchart LR
 
 - [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/)
 - [AI-Powered Product Review Intelligence with Cortex AI Functions and Hex](https://www.snowflake.com/en/developers/guides/cortex-ai-functions-hex-review-intelligence/)
+
+## Real-time payments fraud scoring & analyst co-pilot { #payments-fraud-rt }
+
+**Problem.** Instant payments leave seconds to stop fraud, and analysts drown in alerts.
+
+**Value.** Stream scoring with an ML model plus an agent that explains each alert and drafts the case.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Payment messages (ISO 20022)<br/>• Device and login events<br/>• Customer profile"]
+  ING["<b>② Ingest</b><br/>• Snowpipe Streaming<br/>• Openflow CDC"]
+  STO["<b>③ Store & transform</b><br/>• Dynamic Tables - features (1 min lag)"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML model - fraud score (Model Registry)<br/>• AI_COMPLETE - alert explanation<br/>• Cortex Agent - fraud analyst"]
+  SRV["<b>⑤ Serve</b><br/>• Case management Streamlit<br/>• REST API to payment hub"]
+  CON["<b>⑥ Consume</b><br/>• Fraud analysts<br/>• Payments ops"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Real-time / event-driven AI](../reference-architectures/patterns/streaming.md), [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) [`Snowpipe Streaming`](../products/snowpipe-streaming.md) [`Dynamic Tables`](../products/dynamic-tables.md) [`Streamlit in Snowflake`](../products/streamlit.md) [`Agents REST API`](../products/agents-rest-api.md) |
+| Cortex AI & ML | Snowflake ML model - fraud score (Model Registry) · AI_COMPLETE - alert explanation · Cortex Agent - fraud analyst |
+| KPIs | Fraud loss bps · False-positive rate · Time to decision |
+
+**Related quickstarts**
+
+- [Getting Started with Snowflake ML Forecasting and Classification](https://quickstarts.snowflake.com/guide/getting-started-with-snowflake-cortex-ml-forecasting-and-classification/index.html)
+- [Getting Started with Cortex Agents](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/)
+
+## Communications & trade surveillance triage { #trade-surveillance }
+
+**Problem.** Surveillance teams review thousands of lexicon hits that are mostly noise.
+
+**Value.** Transcribe and classify voice and chat, link them to trades, and rank true-risk alerts with a narrative.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Voice recordings<br/>• Chat / email archives<br/>• Order and trade blotter"]
+  ING["<b>② Ingest</b><br/>• Stage - audio<br/>• Openflow - archive connector"]
+  STO["<b>③ Store & transform</b><br/>• Comms and trades graph tables"]
+  AI["<b>④ Cortex AI & ML</b><br/>• AI_TRANSCRIBE - voice<br/>• AI_CLASSIFY - misconduct typology<br/>• Cortex Search - comms<br/>• Cortex Agent - surveillance"]
+  SRV["<b>⑤ Serve</b><br/>• Surveillance workbench (Streamlit)"]
+  CON["<b>⑥ Consume</b><br/>• Compliance surveillance"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Multimodal (audio, image, video)](../reference-architectures/patterns/multimodal.md), [Document & text intelligence](../reference-architectures/patterns/docintel.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Openflow`](../products/openflow.md) [`Streamlit in Snowflake`](../products/streamlit.md) |
+| Cortex AI & ML | AI_TRANSCRIBE - voice · AI_CLASSIFY - misconduct typology · Cortex Search - comms · Cortex Agent - surveillance |
+| KPIs | Alert precision · Review hours per alert |
+
+**Related quickstarts**
+
+- [Build an AI Assistant for FSI with AI SQL and Snowflake CoWork](https://www.snowflake.com/en/developers/guides/build-an-ai-assistant-for-fsi-with-aisql-and-snowflake-intelligence/)
+- [Building an AI Assistant for Sales Calls in Snowflake Notebooks](https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/)
+
+## Collections & hardship assistant { #collections-assistant }
+
+**Problem.** Collectors use one script for every customer, and hardship cases are missed.
+
+**Value.** Segment by propensity-to-pay, detect hardship in conversations and suggest compliant treatment.
+
+```mermaid
+flowchart LR
+  SRC["<b>① Sources</b><br/>• Loan ledger<br/>• Call transcripts<br/>• Hardship policy"]
+  ING["<b>② Ingest</b><br/>• Openflow CDC<br/>• Stage - call audio"]
+  STO["<b>③ Store & transform</b><br/>• Collections mart"]
+  AI["<b>④ Cortex AI & ML</b><br/>• Snowflake ML - propensity to pay<br/>• AI_SENTIMENT - hardship signals<br/>• Cortex Search - policy<br/>• Cortex Agent - collections"]
+  SRV["<b>⑤ Serve</b><br/>• Agent desktop<br/>• CoWork"]
+  CON["<b>⑥ Consume</b><br/>• Collectors<br/>• Collections strategy"]
+  SRC --> ING --> STO --> AI --> SRV --> CON
+  GOV["<b>Governance plane</b><br/>Horizon RBAC & policies · Cortex AI Guardrails<br/>AI Gateway · AI Observability"]
+  GOV -.- AI
+  style SRC fill:#eceff1,stroke:#90a4ae,text-align:left
+  style ING fill:#e3f2fd,stroke:#64b5f6,text-align:left
+  style STO fill:#e8f5e9,stroke:#81c784,text-align:left
+  style AI fill:#ede7f6,stroke:#9575cd,text-align:left
+  style SRV fill:#fff3e0,stroke:#ffb74d,text-align:left
+  style CON fill:#fce4ec,stroke:#f06292,text-align:left
+  style GOV fill:#fffde7,stroke:#fbc02d,stroke-dasharray: 4 3
+```
+
+| Aspect | Detail |
+|---|---|
+| Patterns | [Predictive ML + GenAI](../reference-architectures/patterns/predictive.md), [RAG over documents](../reference-architectures/patterns/rag.md), [Agentic multi-tool](../reference-architectures/patterns/agentic.md) |
+| Autonomy | L1 · Recommend |
+| Products | [`Cortex Agents`](../products/cortex-agents.md) [`Snowflake CoWork`](../products/cowork.md) [`Cortex Search`](../products/cortex-search.md) [`AI Functions`](../products/ai-functions.md) [`Snowflake ML`](../products/snowflake-ml.md) [`Openflow`](../products/openflow.md) |
+| Cortex AI & ML | Snowflake ML - propensity to pay · AI_SENTIMENT - hardship signals · Cortex Search - policy · Cortex Agent - collections |
+| KPIs | Cure rate · Complaints per 1k contacts |
+
+**Related quickstarts**
+
+- [Getting Started with Cortex Analyst: Augment BI with AI](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-analyst/)
+- [Building an AI Assistant for Sales Calls in Snowflake Notebooks](https://quickstarts.snowflake.com/guide/ai_assistant_for_sales_calls/)
