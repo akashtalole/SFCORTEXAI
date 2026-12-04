@@ -1,0 +1,44 @@
+# Dynamic Tables
+
+Declarative, incrementally refreshed pipelines.
+
+[:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=dynamic-tables)
+
+**17 use cases** use Dynamic Tables.
+
+## Industry use cases (7)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Outage response & customer communications](../industries/energy-utilities.md#outage-comms) | Energy & Utilities | Cortex Agents, AI Functions, Snowpipe Streaming, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
+| [AML / fraud alert investigation co-pilot](../industries/financial-services.md#aml-alert-triage) | Financial Services (Banking & Capital Markets) | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [Shipment exception management agent](../industries/logistics-transportation.md#shipment-exceptions) | Logistics & Transportation | Cortex Agents, AI Functions, Snowflake ML, Openflow, Snowpipe Streaming |
+| [Predictive maintenance & technician co-pilot](../industries/manufacturing.md#predictive-maintenance) | Manufacturing & Industrial | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
+| [Retail intelligence agent for business users](../industries/retail-cpg.md#retail-intelligence-agent) | Retail & Consumer Goods | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
+| [AI control tower (FinOps & security for agents)](../industries/technology-saas.md#ai-control-tower) | Technology & SaaS | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex AI Gateway |
+| [Disruption re-accommodation agent](../industries/travel-hospitality.md#disruption-reaccommodation) | Travel & Hospitality | Cortex Agents, Snowpipe Streaming, Managed MCP Servers, MCP Gateway |
+
+## Function use cases (2)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Accounts payable invoice automation](../functions/finance.md#invoice-ap-automation) | Finance & FP&A | Cortex Agents, AI Functions, Openflow, Streamlit in Snowflake, Managed MCP Servers |
+| [AI usage control tower](../functions/it-security.md#ai-governance-tower) | IT, Security & SOC | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex AI Gateway |
+
+## CoCo use cases (5)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Build an AI Functions enrichment pipeline](../coco/ai-apps-agents.md#coco-ai-functions-pipeline) | CoCo · AI apps & agents | Snowflake CoCo, AI Functions |
+| [Build an ingestion pipeline from a source description](../coco/data-engineering.md#coco-ingest-pipeline) | CoCo · Data engineering | Snowflake CoCo, Snowpipe Streaming |
+| [Convert task-and-stream pipelines to Dynamic Tables](../coco/data-engineering.md#coco-dynamic-tables) | CoCo · Data engineering | Snowflake CoCo |
+| [Productionize features in the Feature Store](../coco/data-science-ml.md#coco-feature-store) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML |
+| [Speed up long-running dbt builds](../coco/performance-cost.md#coco-dbt-performance) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, dbt Projects on Snowflake |
+
+## Blueprint use cases (3)
+
+| Use case | Domain | Also uses |
+|---|---|---|
+| [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
+| [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake, Cortex AI Guardrails |
+| [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Cortex AI Gateway, MCP Gateway, Cortex AI Guardrails |
