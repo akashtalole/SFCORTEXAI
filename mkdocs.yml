@@ -1,0 +1,106 @@
+site_name: Snowflake Agentic AI — Deep Research
+site_description: Research guide to Snowflake Cortex Agents, agent orchestration, Cortex AI Gateway, managed MCP, CoWork, CoCo and AI governance.
+site_url: https://akashtalole.github.io/SFCORTEXAI/
+repo_url: https://github.com/akashtalole/SFCORTEXAI
+repo_name: akashtalole/SFCORTEXAI
+edit_uri: edit/main/docs/
+copyright: Independent research notes. Not affiliated with or endorsed by Snowflake Inc.
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: light blue
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: light blue
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    logo: material/snowflake
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Platform:
+      - Agentic stack overview: platform/stack.md
+      - Timeline 2025–2026: platform/timeline.md
+      - CoWork & CoCo (agent surfaces): platform/cowork-coco.md
+  - Agents:
+      - Cortex Agents fundamentals: agents/cortex-agents.md
+      - Agent specification (CREATE AGENT): agents/specification.md
+      - Tools catalogue: agents/tools.md
+      - REST API, threads & runs: agents/rest-api.md
+  - Orchestration:
+      - The orchestrator loop: orchestration/orchestrator.md
+      - Multi-agent orchestration: orchestration/multi-agent.md
+      - Managed MCP servers: orchestration/mcp.md
+      - Interop (Foundry, A2A, frameworks): orchestration/interop.md
+  - AI Gateway:
+      - Cortex AI Gateway: gateway/cortex-ai-gateway.md
+      - Dynamic model routing: gateway/model-routing.md
+      - MCP gateway & Natoma: gateway/mcp-gateway.md
+  - Governance:
+      - Security & guardrails: governance/security.md
+      - Observability & evaluations: governance/observability.md
+      - Cost & pricing: governance/cost.md
+  - Patterns:
+      - Reference architectures: patterns/reference-architectures.md
+      - Best practices checklist: patterns/best-practices.md
+      - Competitive landscape: patterns/landscape.md
+  - Reference:
+      - Glossary: reference/glossary.md
+      - Sources & methodology: reference/sources.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
