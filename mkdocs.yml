@@ -64,6 +64,18 @@ nav:
       - Security & guardrails: governance/security.md
       - Observability & evaluations: governance/observability.md
       - Cost & pricing: governance/cost.md
+  - Use cases:
+      - use-cases/index.md
+      - 1. Financial close & variance: use-cases/financial-close.md
+      - 2. KYC / AML investigations: use-cases/kyc-aml.md
+      - 3. Customer 360 with actions: use-cases/customer-360-actions.md
+      - 4. Supply-chain war room: use-cases/supply-chain.md
+      - 5. Self-healing pipelines: use-cases/self-healing-pipelines.md
+      - 6. Claims & clinical documents: use-cases/claims-documents.md
+      - 7. Multi-tenant embedded SaaS: use-cases/embedded-saas.md
+      - 8. AI control tower: use-cases/ai-control-tower.md
+      - 9. Cross-platform copilot: use-cases/cross-platform-copilot.md
+      - 10. Marketplace agent products: use-cases/marketplace-agents.md
   - Patterns:
       - Reference architectures: patterns/reference-architectures.md
       - Best practices checklist: patterns/best-practices.md

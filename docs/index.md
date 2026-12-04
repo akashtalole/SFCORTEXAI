@@ -88,6 +88,7 @@ flowchart TB
 - **New to the topic?** Start with the [Agentic stack overview](platform/stack.md) and the [Timeline](platform/timeline.md).
 - **Building agents?** Read [Cortex Agents fundamentals](agents/cortex-agents.md), then the [Specification](agents/specification.md) and [REST API](agents/rest-api.md).
 - **Designing multi-agent systems?** See [The orchestrator loop](orchestration/orchestrator.md) and [Multi-agent orchestration](orchestration/multi-agent.md).
+- **Looking for production blueprints?** See the [Advanced use cases](use-cases/index.md): financial close, AML, Customer 360 actions, supply chain, self-healing pipelines, claims, embedded SaaS, AI control tower and more.
 - **Platform, security or FinOps owner?** Go to [Cortex AI Gateway](gateway/cortex-ai-gateway.md), [Security](governance/security.md) and [Cost](governance/cost.md).
 
 Status labels used on this site: <span class="status ga">GA</span> generally available ·
