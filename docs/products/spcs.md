@@ -4,7 +4,7 @@ Run containers (model serving, custom services) inside Snowflake.
 
 [:octicons-book-24: Learn more](../build/spcs-genai-app.md) · [:material-filter: Open in explorer](../explorer.md#product=spcs)
 
-**4 use cases** use Snowpark Container Services.
+**5 use cases** use Snowpark Container Services.
 
 ## Industry use cases (2)
 
@@ -19,8 +19,9 @@ Run containers (model serving, custom services) inside Snowflake.
 |---|---|---|
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML, AI Observability & Evals |
 
-## Blueprint use cases (1)
+## Blueprint use cases (2)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: custom model service on SPCS](../build/spcs-genai-app.md) | Build guide | Snowflake ML, Horizon Governance |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |

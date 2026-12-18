@@ -4,7 +4,7 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/predictive.md) · [:material-filter: Open in explorer](../explorer.md#product=snowflake-ml)
 
-**58 use cases** use Snowflake ML.
+**61 use cases** use Snowflake ML.
 
 ## Industry use cases (43)
 
@@ -77,9 +77,12 @@ Model training, Feature Store, Model Registry and ML functions (FORECAST, ANOMAL
 | [Set up model monitoring and drift alerts](../coco/data-science-ml.md#coco-ml-monitoring) | CoCo · Data science & ML | Snowflake CoCo, AI Observability & Evals |
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowpark Container Services, AI Observability & Evals |
 
-## Blueprint use cases (2)
+## Blueprint use cases (5)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: custom model service on SPCS](../build/spcs-genai-app.md) | Build guide | Snowpark Container Services, Horizon Governance |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowpipe Streaming, Dynamic Tables |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Marketplace, Sharing & Clean Rooms |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowpipe Streaming, Dynamic Tables, Streamlit in Snowflake |

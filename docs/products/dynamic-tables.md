@@ -4,7 +4,7 @@ Declarative, incrementally refreshed pipelines.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=dynamic-tables)
 
-**25 use cases** use Dynamic Tables.
+**28 use cases** use Dynamic Tables.
 
 ## Industry use cases (12)
 
@@ -42,11 +42,14 @@ Declarative, incrementally refreshed pipelines.
 | [Create freshness SLAs and alerts](../coco/operations-reliability.md#coco-alert-on-sla) | CoCo · Operations & reliability | Snowflake CoCo, Horizon Governance |
 | [Speed up long-running dbt builds](../coco/performance-cost.md#coco-dbt-performance) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, dbt Projects on Snowflake |
 
-## Blueprint use cases (4)
+## Blueprint use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Streamlit in Snowflake, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Streamlit in Snowflake, Cortex AI Guardrails |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Openflow, Streamlit in Snowflake |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Cortex AI Gateway, MCP Gateway, Cortex AI Guardrails |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowflake ML, Snowpipe Streaming, Streamlit in Snowflake |

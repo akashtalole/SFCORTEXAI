@@ -4,7 +4,7 @@ Traces, monitoring and LLM-judge evaluations.
 
 [:octicons-book-24: Learn more](../governance/observability.md) · [:material-filter: Open in explorer](../explorer.md#product=ai-observability)
 
-**12 use cases** use AI Observability & Evals.
+**15 use cases** use AI Observability & Evals.
 
 ## Industry use cases (2)
 
@@ -29,11 +29,14 @@ Traces, monitoring and LLM-judge evaluations.
 | [Train, register and deploy a model to SPCS](../coco/data-science-ml.md#coco-train-register-deploy) | CoCo · Data science & ML | Snowflake CoCo, Snowflake ML, Snowpark Container Services |
 | [Find PII leaking into AI prompts and logs](../coco/governance-security.md#coco-pii-in-prompts) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Horizon Governance |
 
-## Blueprint use cases (4)
+## Blueprint use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Snowflake CoCo, Semantic Views, Streamlit in Snowflake, Horizon Governance |
+| [Enterprise deep-research & market-intelligence platform](../use-cases/deep-research-platform.md) | Cross-industry | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Openflow, Dynamic Tables |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, MCP Gateway |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowflake ML, Snowpipe Streaming, Dynamic Tables |

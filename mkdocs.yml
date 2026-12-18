@@ -169,6 +169,12 @@ nav:
       - 9. Cross-platform copilot: use-cases/cross-platform-copilot.md
       - 10. Marketplace agent products: use-cases/marketplace-agents.md
       - 11. Insurance distribution (IMO): use-cases/insurance-distribution.md
+      - 12. Payments fraud & scams: use-cases/payments-fraud-scams.md
+      - 13. Prior authorization: use-cases/prior-authorization.md
+      - 14. Deep-research platform: use-cases/deep-research-platform.md
+      - 15. Retail media clean room: use-cases/retail-media-clean-room.md
+      - 16. Autonomous network ops: use-cases/autonomous-network-ops.md
+      - 17. Sovereign multi-region AI: use-cases/sovereign-multi-region-ai.md
   - Deep research:
       - Platform:
           - Agentic stack overview: platform/stack.md

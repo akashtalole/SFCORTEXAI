@@ -4,7 +4,7 @@ Managed ingestion with connectors, CDC and push Endpoints.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=openflow)
 
-**121 use cases** use Openflow.
+**122 use cases** use Openflow.
 
 ## Industry use cases (87)
 
@@ -137,12 +137,13 @@ Managed ingestion with connectors, CDC and push Endpoints.
 | [Configure Openflow CDC from an operational database](../coco/data-engineering.md#coco-openflow-connector) | CoCo · Data engineering | Snowflake CoCo |
 | [Troubleshoot an Openflow connector](../coco/data-engineering.md#coco-openflow-troubleshoot) | CoCo · Data engineering | Snowflake CoCo |
 
-## Blueprint use cases (5)
+## Blueprint use cases (6)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Dynamic Tables, Streamlit in Snowflake, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Dynamic Tables, Streamlit in Snowflake |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
 | [Supply-chain disruption war room](../use-cases/supply-chain.md) | Manufacturing | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Cortex AI Gateway |

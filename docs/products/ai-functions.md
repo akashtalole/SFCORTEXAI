@@ -4,7 +4,7 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/docintel.md) · [:material-filter: Open in explorer](../explorer.md#product=ai-functions)
 
-**109 use cases** use AI Functions.
+**113 use cases** use AI Functions.
 
 ## Industry use cases (74)
 
@@ -125,12 +125,16 @@ SQL-native LLM functions (AI_COMPLETE, AI_EXTRACT, AI_CLASSIFY, AI_TRANSCRIBE...
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, Cortex AI Gateway, Cortex AI Guardrails |
 | [Find PII leaking into AI prompts and logs](../coco/governance-security.md#coco-pii-in-prompts) | CoCo · Governance & security | Snowflake CoCo, AI Observability & Evals, Horizon Governance |
 
-## Blueprint use cases (5)
+## Blueprint use cases (9)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | Openflow, Dynamic Tables, Streamlit in Snowflake, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, Openflow, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
+| [Enterprise deep-research & market-intelligence platform](../use-cases/deep-research-platform.md) | Cross-industry | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Openflow |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, Snowflake ML, Snowpipe Streaming, Dynamic Tables |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, Cortex AI Guardrails, Horizon Governance |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, Snowflake ML |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, Semantic Views, Snowflake ML, Marketplace, Sharing & Clean Rooms |

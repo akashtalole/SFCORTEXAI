@@ -4,7 +4,7 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 
 [:octicons-book-24: Learn more](../gateway/mcp-gateway.md) · [:material-filter: Open in explorer](../explorer.md#product=mcp-gateway)
 
-**20 use cases** use MCP Gateway.
+**22 use cases** use MCP Gateway.
 
 ## Industry use cases (9)
 
@@ -31,12 +31,14 @@ Identity and policy for agents' outbound tool calls (Natoma-based).
 | [SOC threat-hunting co-pilot](../functions/it-security.md#soc-copilot) | IT, Security & SOC | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowpipe Streaming |
 | [Vulnerability prioritization agent](../functions/it-security.md#vuln-prioritization) | IT, Security & SOC | Cortex Agents, Cortex Search, Snowflake ML, Openflow, Marketplace, Sharing & Clean Rooms |
 
-## Blueprint use cases (5)
+## Blueprint use cases (7)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, Streamlit in Snowflake |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, Cortex AI Guardrails |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowflake ML, Snowpipe Streaming, Dynamic Tables |

@@ -24,6 +24,12 @@ guardrails, observability and cost controls. Each is a production-shaped bluepri
 | 9 | [Cross-platform enterprise copilot](cross-platform-copilot.md) | Microsoft-centric enterprises | Foundry / M365 Copilot orchestrator → Snowflake agents through MCP | Managed MCP + per-user OAuth | Read + light actions |
 | 10 | [Agent products in the Marketplace](marketplace-agents.md) | Data providers | Native App packaging agents + MCP servers | Consumer-side gateway | Read-only |
 | 11 | [Insurance distribution (IMO / FMO) agent network](insurance-distribution.md) | Insurance distribution | Six specialist agents for independent agents at national scale | Signed agent context · hierarchy row access · deterministic routing | L1–L3 |
+| 12 | [Real-time payments fraud & scam interdiction](payments-fraud-scams.md) | Banking & payments | Streaming features → hot-path model; triage, scam and mule-network agents | MCP gateway to case systems | L3 holds within limits, L1 narratives |
+| 13 | [Payer prior authorization automation](prior-authorization.md) | Healthcare payers | Policy-as-criteria rows, per-criterion evidence, SQL routing | Guardrails, PHI scope | L2 auto-approve only |
+| 14 | [Enterprise deep-research platform](deep-research-platform.md) | Cross-industry | Planner + parallel specialists + evidence store + critic loop | Gateway budgets per depth | L0 |
+| 15 | [Retail media network with clean-room AI](retail-media-clean-room.md) | Retail & advertising | Agents over aggregate-only clean-room templates | Aggregation & projection policies | L0–L1 |
+| 16 | [Autonomous network operations](autonomous-network-ops.md) | Telecom & infrastructure | Detect → correlate → diagnose → tiered action → verify/rollback | MCP gateway to orchestrators | L1–L3 |
+| 17 | [Sovereign, multi-region AI platform](sovereign-multi-region-ai.md) | Regulated multinationals | Per-jurisdiction accounts, federated aggregate agents, failover groups | In-region inference, allow-lists | Platform |
 
 ## Common building blocks
 

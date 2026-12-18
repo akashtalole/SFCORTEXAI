@@ -4,7 +4,7 @@ Python apps running inside Snowflake.
 
 [:octicons-book-24: Learn more](../reference-architectures/framework.md) · [:material-filter: Open in explorer](../explorer.md#product=streamlit)
 
-**46 use cases** use Streamlit in Snowflake.
+**50 use cases** use Streamlit in Snowflake.
 
 ## Industry use cases (31)
 
@@ -62,7 +62,7 @@ Python apps running inside Snowflake.
 | [Package an agent as a Native App](../coco/ai-apps-agents.md#coco-native-app-package) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Marketplace, Sharing & Clean Rooms |
 | [Build cost attribution by team and app](../coco/performance-cost.md#coco-cost-attribution) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, Horizon Governance |
 
-## Blueprint use cases (5)
+## Blueprint use cases (9)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -70,4 +70,8 @@ Python apps running inside Snowflake.
 | [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, MCP Gateway |
 | [Build: document review workbench](../build/document-review-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Cortex AI Guardrails |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Openflow, Dynamic Tables |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowflake ML, Snowpipe Streaming, Dynamic Tables |

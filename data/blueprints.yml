@@ -120,3 +120,45 @@
   products: [cortex-agents, agents-rest-api, cortex-search, cortex-analyst, semantic-views, ai-functions, snowflake-ml, dynamic-tables, openflow, snowpipe-streaming, streamlit, horizon, guardrails, ai-gateway, mcp-gateway]
   patterns: [agentic, rag, text2sql, docintel, predictive]
   autonomy: L2
+- title: Real-time payments fraud & scam interdiction
+  domain: Financial services
+  md: use-cases/payments-fraud-scams.md
+  summary: Streaming features and registered models feed the payment hub, while investigation agents triage alerts, scam typologies and mule networks.
+  products: [snowpipe-streaming, dynamic-tables, snowflake-ml, spcs, cortex-agents, ai-functions, cortex-search, streamlit, horizon, guardrails, mcp-gateway]
+  patterns: [streaming, predictive, agentic, docintel]
+  autonomy: L3
+- title: Payer prior authorization automation (FHIR + agents)
+  domain: Healthcare payers
+  md: use-cases/prior-authorization.md
+  summary: Medical policy decomposed into criteria rows, evidence extracted per criterion with verbatim quotes, auto-approve only, clinicians decide denials.
+  products: [openflow, ai-functions, cortex-search, cortex-agents, dynamic-tables, streamlit, horizon, guardrails, ai-observability]
+  patterns: [docintel, rag, agentic]
+  autonomy: L2
+- title: Enterprise deep-research & market-intelligence platform
+  domain: Cross-industry
+  md: use-cases/deep-research-platform.md
+  summary: Planner plus parallel specialist agents write claims to an evidence store, then a synthesizer and critic produce cited, requester-scoped reports.
+  products: [cortex-agents, cowork, cortex-search, cortex-analyst, semantic-views, marketplace-sharing, ai-functions, ai-observability, ai-gateway]
+  patterns: [agentic, rag, text2sql]
+  autonomy: L0
+- title: Retail media network with clean-room AI
+  domain: Retail & advertising
+  md: use-cases/retail-media-clean-room.md
+  summary: Campaign planning, audience and incrementality agents over aggregate-only clean-room data, with aggregation and projection policies.
+  products: [marketplace-sharing, native-apps, cortex-agents, cortex-analyst, semantic-views, snowflake-ml, ai-functions, horizon, streamlit]
+  patterns: [text2sql, predictive, agentic]
+  autonomy: L1
+- title: Autonomous network operations (closed-loop AIOps)
+  domain: Telecom & infrastructure
+  md: use-cases/autonomous-network-ops.md
+  summary: Streaming KPIs, anomaly detection and topology correlation feed a diagnosis agent; a tiered action catalogue executes with verification and auto-rollback.
+  products: [snowpipe-streaming, dynamic-tables, snowflake-ml, cortex-search, cortex-agents, mcp-gateway, streamlit, ai-observability]
+  patterns: [streaming, predictive, agentic, rag]
+  autonomy: L3
+- title: Sovereign, multi-region AI platform
+  domain: Platform (regulated multinationals)
+  md: use-cases/sovereign-multi-region-ai.md
+  summary: One account per jurisdiction, in-region inference, same-jurisdiction failover groups, aggregates-only global analytics and federated agents.
+  products: [cortex-agents, cortex-search, semantic-views, horizon, marketplace-sharing, ai-gateway]
+  patterns: [agentic, text2sql]
+  autonomy: L0

@@ -50,7 +50,7 @@
 
     ---
 
-    Filter all 227 use cases by **Snowflake product**, type, domain, pattern and autonomy.
+    Filter all 246 use cases by **Snowflake product**, type, domain, pattern and autonomy.
 
     [:octicons-arrow-right-24: Open explorer](explorer.md)
 
@@ -82,7 +82,7 @@
 
     ---
 
-    11 production-shaped blueprints with code, controls and KPIs.
+    17 production-shaped blueprints with code, controls and KPIs.
 
     [:octicons-arrow-right-24: Read blueprints](use-cases/index.md)
 

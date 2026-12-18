@@ -4,7 +4,7 @@ Low-latency row ingestion for events and IoT.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/streaming.md) · [:material-filter: Open in explorer](../explorer.md#product=snowpipe-streaming)
 
-**41 use cases** use Snowpipe Streaming.
+**43 use cases** use Snowpipe Streaming.
 
 ## Industry use cases (34)
 
@@ -61,8 +61,10 @@ Low-latency row ingestion for events and IoT.
 | [Build a Snowpipe Streaming pipeline](../coco/data-engineering.md#coco-streaming-pipeline) | CoCo · Data engineering | Snowflake CoCo, Dynamic Tables |
 | [Build an ingestion pipeline from a source description](../coco/data-engineering.md#coco-ingest-pipeline) | CoCo · Data engineering | Snowflake CoCo, Dynamic Tables |
 
-## Blueprint use cases (1)
+## Blueprint use cases (3)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Dynamic Tables |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Cortex Search, Snowflake ML, Dynamic Tables, Streamlit in Snowflake |

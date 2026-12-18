@@ -4,7 +4,7 @@ Third-party data, secure sharing and privacy-safe collaboration.
 
 [:octicons-book-24: Learn more](../use-cases/marketplace-agents.md) · [:material-filter: Open in explorer](../explorer.md#product=marketplace-sharing)
 
-**45 use cases** use Marketplace, Sharing & Clean Rooms.
+**48 use cases** use Marketplace, Sharing & Clean Rooms.
 
 ## Industry use cases (32)
 
@@ -65,8 +65,11 @@ Third-party data, secure sharing and privacy-safe collaboration.
 | [Package an agent as a Native App](../coco/ai-apps-agents.md#coco-native-app-package) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views, Streamlit in Snowflake |
 | [Draft data contracts for shared tables](../coco/docs-knowledge.md#coco-data-contracts) | CoCo · Documentation & knowledge | Snowflake CoCo, Horizon Governance |
 
-## Blueprint use cases (1)
+## Blueprint use cases (4)
 
 | Use case | Domain | Also uses |
 |---|---|---|
+| [Enterprise deep-research & market-intelligence platform](../use-cases/deep-research-platform.md) | Cross-industry | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Snowflake CoWork, Semantic Views, Cortex Search, Managed MCP Servers |
+| [Sovereign, multi-region AI platform](../use-cases/sovereign-multi-region-ai.md) | Platform (regulated multinationals) | Cortex Agents, Semantic Views, Cortex Search, Cortex AI Gateway, Horizon Governance |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |

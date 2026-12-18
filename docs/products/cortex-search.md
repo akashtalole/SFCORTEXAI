@@ -4,7 +4,7 @@ Managed hybrid vector and keyword retrieval for RAG.
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/rag.md) · [:material-filter: Open in explorer](../explorer.md#product=cortex-search)
 
-**83 use cases** use Cortex Search.
+**88 use cases** use Cortex Search.
 
 ## Industry use cases (52)
 
@@ -93,18 +93,23 @@ Managed hybrid vector and keyword retrieval for RAG.
 | [Build a Cortex Agent end to end from the terminal](../coco/ai-apps-agents.md#coco-build-agent) | CoCo · AI apps & agents | Cortex Agents, Snowflake CoCo, Cortex Analyst, Semantic Views |
 | [Create a RAG pipeline and Cortex Search service over documents](../coco/ai-apps-agents.md#coco-rag-service) | CoCo · AI apps & agents | Snowflake CoCo, AI Functions |
 
-## Blueprint use cases (11)
+## Blueprint use cases (16)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: agent with governed actions](../build/agent-with-actions.md) | Build guide | Cortex Agents, Snowflake CoWork, Cortex Analyst, Streamlit in Snowflake, MCP Gateway |
 | [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Semantic Views, Agents REST API, Horizon Governance |
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake, Cortex AI Guardrails |
+| [Enterprise deep-research & market-intelligence platform](../use-cases/deep-research-platform.md) | Cross-industry | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, AI Functions |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, MCP Gateway |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Snowflake CoCo, dbt Projects on Snowflake, Cortex AI Gateway, Horizon Governance |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Snowflake CoWork, Semantic Views, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex AI Gateway |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Openflow |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, AI Functions, Snowflake ML, Snowpipe Streaming, Dynamic Tables |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, AI Functions, Cortex AI Guardrails, Horizon Governance |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
 | [Supply-chain disruption war room](../use-cases/supply-chain.md) | Manufacturing | Cortex Agents, Snowflake CoWork, Semantic Views, Openflow, Cortex AI Gateway |
+| [Sovereign, multi-region AI platform](../use-cases/sovereign-multi-region-ai.md) | Platform (regulated multinationals) | Cortex Agents, Semantic Views, Marketplace, Sharing & Clean Rooms, Cortex AI Gateway, Horizon Governance |
+| [Autonomous network operations (closed-loop AIOps)](../use-cases/autonomous-network-ops.md) | Telecom & infrastructure | Cortex Agents, Snowflake ML, Snowpipe Streaming, Dynamic Tables, Streamlit in Snowflake |

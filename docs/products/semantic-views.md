@@ -4,7 +4,7 @@ Governed business semantics (dimensions, metrics, synonyms, verified queries) fo
 
 [:octicons-book-24: Learn more](../reference-architectures/patterns/text2sql.md) · [:material-filter: Open in explorer](../explorer.md#product=semantic-views)
 
-**94 use cases** use Semantic Views.
+**97 use cases** use Semantic Views.
 
 ## Industry use cases (57)
 
@@ -105,12 +105,13 @@ Governed business semantics (dimensions, metrics, synonyms, verified queries) fo
 | [Tune a semantic view from Cortex Analyst failures](../coco/analytics-engineering.md#coco-semantic-view-tuning) | CoCo · Analytics engineering & semantics | Snowflake CoCo, Cortex Analyst, AI Observability & Evals |
 | [Migrate BI semantic layers to semantic views](../coco/migration.md#coco-bi-migration) | CoCo · Migration & modernization | Snowflake CoCo, Cortex Analyst |
 
-## Blueprint use cases (10)
+## Blueprint use cases (13)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: LLMOps (CI/CD, evals & promotion)](../build/llmops-cicd.md) | Build guide | Cortex Agents, Snowflake CoCo, Streamlit in Snowflake, AI Observability & Evals, Horizon Governance |
 | [Build: customer-facing agent app (REST API)](../build/external-agent-app.md) | Build guide | Cortex Agents, Cortex Analyst, Cortex Search, Agents REST API, Horizon Governance |
+| [Enterprise deep-research & market-intelligence platform](../use-cases/deep-research-platform.md) | Cross-industry | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, AI Functions |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, MCP Gateway |
 | [Agent products in the Marketplace](../use-cases/marketplace-agents.md) | Data providers | Cortex Agents, Snowflake CoWork, Cortex Search, Marketplace, Sharing & Clean Rooms, Managed MCP Servers |
 | [Autonomous financial close & variance analysis](../use-cases/financial-close.md) | Finance | Cortex Agents, Snowflake CoWork, Cortex Analyst, Cortex Search, Cortex AI Gateway |
@@ -118,4 +119,6 @@ Governed business semantics (dimensions, metrics, synonyms, verified queries) fo
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Cortex Search, AI Functions, Cortex AI Guardrails, Horizon Governance |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Cortex Search, AI Functions, Snowflake ML |
 | [Supply-chain disruption war room](../use-cases/supply-chain.md) | Manufacturing | Cortex Agents, Snowflake CoWork, Cortex Search, Openflow, Cortex AI Gateway |
+| [Sovereign, multi-region AI platform](../use-cases/sovereign-multi-region-ai.md) | Platform (regulated multinationals) | Cortex Agents, Cortex Search, Marketplace, Sharing & Clean Rooms, Cortex AI Gateway, Horizon Governance |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, AI Functions, Snowflake ML, Marketplace, Sharing & Clean Rooms |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Cortex Analyst, Agents REST API, Horizon Governance |

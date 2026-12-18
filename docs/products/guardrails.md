@@ -4,7 +4,7 @@ Prompt, jailbreak and indirect injection protection.
 
 [:octicons-book-24: Learn more](../security/agent-tool-security.md) · [:material-filter: Open in explorer](../explorer.md#product=guardrails)
 
-**17 use cases** use Cortex AI Guardrails.
+**19 use cases** use Cortex AI Guardrails.
 
 ## Industry use cases (7)
 
@@ -32,13 +32,15 @@ Prompt, jailbreak and indirect injection protection.
 | [Enable AI guardrails and gateway policies](../coco/governance-security.md#coco-guardrails-setup) | CoCo · Governance & security | Snowflake CoCo, AI Functions, Cortex AI Gateway |
 | [Turn run-books into skills](../coco/operations-reliability.md#coco-runbook-automation) | CoCo · Operations & reliability | Snowflake CoCo |
 
-## Blueprint use cases (6)
+## Blueprint use cases (8)
 
 | Use case | Domain | Also uses |
 |---|---|---|
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Customer 360 resolution agent with actions](../use-cases/customer-360-actions.md) | Customer service | Cortex Agents, Snowflake CoWork, Cortex Analyst, Semantic Views, Cortex Search |
 | [KYC / AML investigation co-pilot](../use-cases/kyc-aml.md) | Financial services | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Openflow, Dynamic Tables |
 | [Enterprise AI control tower](../use-cases/ai-control-tower.md) | IT & security | Cortex Agents, Snowflake CoWork, Dynamic Tables, Cortex AI Gateway, MCP Gateway |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Horizon Governance |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |

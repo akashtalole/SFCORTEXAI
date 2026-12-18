@@ -4,7 +4,7 @@ RBAC, masking, row access, tags, lineage and classification.
 
 [:octicons-book-24: Learn more](../security/index.md) · [:material-filter: Open in explorer](../explorer.md#product=horizon)
 
-**45 use cases** use Horizon Governance.
+**49 use cases** use Horizon Governance.
 
 ## Industry use cases (13)
 
@@ -55,7 +55,7 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Build cost attribution by team and app](../coco/performance-cost.md#coco-cost-attribution) | CoCo · Performance & cost (FinOps) | Snowflake CoCo, Streamlit in Snowflake |
 | [User and service-account lifecycle](../coco/platform-admin.md#coco-user-onboarding) | CoCo · Platform administration | Snowflake CoCo, Cortex AI Gateway |
 
-## Blueprint use cases (11)
+## Blueprint use cases (15)
 
 | Use case | Domain | Also uses |
 |---|---|---|
@@ -67,6 +67,10 @@ RBAC, masking, row access, tags, lineage and classification.
 | [Build: governed knowledge assistant (ACL-aware RAG)](../build/governed-rag-app.md) | Build guide | Cortex Search, AI Functions, Openflow, Dynamic Tables, Streamlit in Snowflake |
 | [Cross-platform enterprise copilot](../use-cases/cross-platform-copilot.md) | Cross-industry | Cortex Agents, Managed MCP Servers |
 | [Self-healing data pipelines](../use-cases/self-healing-pipelines.md) | Data platform | Cortex Agents, Snowflake CoCo, Cortex Search, dbt Projects on Snowflake, Cortex AI Gateway |
+| [Real-time payments fraud & scam interdiction](../use-cases/payments-fraud-scams.md) | Financial services | Cortex Agents, Cortex Search, AI Functions, Snowflake ML, Snowpipe Streaming |
+| [Payer prior authorization automation (FHIR + agents)](../use-cases/prior-authorization.md) | Healthcare payers | Cortex Agents, Cortex Search, AI Functions, Openflow, Dynamic Tables |
 | [Claims & clinical document intelligence](../use-cases/claims-documents.md) | Insurance / Healthcare | Cortex Agents, Semantic Views, Cortex Search, AI Functions, Cortex AI Guardrails |
 | [Insurance distribution (IMO / FMO) agent network](../use-cases/insurance-distribution.md) | Insurance distribution | Cortex Agents, Cortex Analyst, Semantic Views, Cortex Search, AI Functions |
+| [Sovereign, multi-region AI platform](../use-cases/sovereign-multi-region-ai.md) | Platform (regulated multinationals) | Cortex Agents, Semantic Views, Cortex Search, Marketplace, Sharing & Clean Rooms, Cortex AI Gateway |
+| [Retail media network with clean-room AI](../use-cases/retail-media-clean-room.md) | Retail & advertising | Cortex Agents, Cortex Analyst, Semantic Views, AI Functions, Snowflake ML |
 | [Multi-tenant embedded analytics agent](../use-cases/embedded-saas.md) | Technology & SaaS | Cortex Agents, Cortex Analyst, Semantic Views, Agents REST API |
